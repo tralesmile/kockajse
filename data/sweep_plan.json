@@ -1,47 +1,47 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "slots": [
     {
-      "id": "soccer_germany_liga3@2026-11-28T13:00:00Z",
-      "sport_key": "soccer_germany_liga3",
-      "first": "2026-11-28T13:00:00Z",
-      "last": "2026-11-28T13:00:00Z",
+      "id": "soccer_germany_bundesliga2@2026-11-29T12:30:00Z",
+      "sport_key": "soccer_germany_bundesliga2",
+      "first": "2026-11-29T12:30:00Z",
+      "last": "2026-11-29T12:30:00Z",
+      "events": 3
+    },
+    {
+      "id": "soccer_sweden_allsvenskan@2026-11-29T14:00:00Z",
+      "sport_key": "soccer_sweden_allsvenskan",
+      "first": "2026-11-29T14:00:00Z",
+      "last": "2026-11-29T14:00:00Z",
+      "events": 8
+    },
+    {
+      "id": "soccer_norway_eliteserien@2026-11-29T16:00:00Z",
+      "sport_key": "soccer_norway_eliteserien",
+      "first": "2026-11-29T16:00:00Z",
+      "last": "2026-11-29T16:00:00Z",
+      "events": 3
+    },
+    {
+      "id": "basketball_ncaab@2026-11-29T18:00:00Z",
+      "sport_key": "basketball_ncaab",
+      "first": "2026-11-29T18:00:00Z",
+      "last": "2026-11-29T18:30:00Z",
       "events": 5
     },
     {
-      "id": "soccer_england_league2@2026-11-28T15:00:00Z",
-      "sport_key": "soccer_england_league2",
-      "first": "2026-11-28T15:00:00Z",
-      "last": "2026-11-28T15:00:00Z",
-      "events": 10
+      "id": "basketball_nba@2026-11-29T20:40:00Z",
+      "sport_key": "basketball_nba",
+      "first": "2026-11-29T20:40:00Z",
+      "last": "2026-11-29T21:10:00Z",
+      "events": 3
     },
     {
-      "id": "soccer_england_league1@2026-11-28T15:00:00Z",
-      "sport_key": "soccer_england_league1",
-      "first": "2026-11-28T15:00:00Z",
-      "last": "2026-11-28T15:00:00Z",
-      "events": 9
-    },
-    {
-      "id": "soccer_efl_champ@2026-11-28T15:00:00Z",
-      "sport_key": "soccer_efl_champ",
-      "first": "2026-11-28T15:00:00Z",
-      "last": "2026-11-28T15:00:00Z",
-      "events": 7
-    },
-    {
-      "id": "soccer_spl@2026-11-28T15:00:00Z",
-      "sport_key": "soccer_spl",
-      "first": "2026-11-28T15:00:00Z",
-      "last": "2026-11-28T15:00:00Z",
+      "id": "soccer_chile_campeonato@2026-11-29T23:30:00Z",
+      "sport_key": "soccer_chile_campeonato",
+      "first": "2026-11-29T23:30:00Z",
+      "last": "2026-11-29T23:30:00Z",
       "events": 4
-    },
-    {
-      "id": "soccer_france_coupe_de_france@2026-11-28T17:00:00Z",
-      "sport_key": "soccer_france_coupe_de_france",
-      "first": "2026-11-28T17:00:00Z",
-      "last": "2026-11-28T17:30:00Z",
-      "events": 6
     }
   ]
 }
