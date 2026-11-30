@@ -982,7 +982,8 @@ SHADOW_CLV = ("value_single", "kaunitz_single", "value_ticket", "taxed_value", "
 SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_best", "ai_own",
                    "actual", "likely_ticket", "tax_best", "tax_market", "veto_ticket",
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
-                   "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist")
+                   "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
+                   "tight_ticket", "tight_ticket_best")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1575,6 +1576,8 @@ SHADOW_NAMES = {
     "veto_ticket_best": "AI as veto only, at the best bookmaker prices",
     "h2h_ticket": "Moneyline-only ticket, best return after tax (no handicaps or totals, no AI)",
     "h2h_ticket_best": "Moneyline-only ticket at the best bookmaker prices (no AI)",
+    "tight_ticket": "Tight ticket: the real rule with total odds 2.50-2.65 when the AI's verdicts allow it",
+    "tight_ticket_best": "Tight ticket at the best bookmaker prices (compare with the real rule at the best prices)",
     "old_shortlist": "Moneyline-only ticket from the matches the AI would have rated before 27 Nov (no AI)",
     "lead_ticket": "Lead-book ticket: the moneyline-only ticket, chances moved towards BetOnline and the exchanges (no AI)",
     "lead_ticket_best": "Lead-book ticket at the best bookmaker prices (no AI)",
@@ -1768,6 +1771,14 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
                                       book=short[i]["best_book"])
                                  if short[i].get("best_odds") else dict(short[i], book="average")
                                  for i in ids]))
+    # "tight_ticket(_best)": the live rule with total odds capped near the minimum (see ai_pick).
+    for name, key, at_best in (("tight_ticket", "tight_ids", False),
+                               ("tight_ticket_best", "tight_best_ids", True)):
+        ids = info.get(key)
+        if short and ids and all(i in short for i in ids):
+            out.append((name, [dict(short[i], odds=short[i]["best_odds"], book=short[i]["best_book"])
+                               if at_best and short[i].get("best_odds")
+                               else dict(short[i], book="average") for i in ids]))
     # The previous real-ticket rule (best return after tax over all bet types), kept as a twin so
     # the market-tier rule of 17 Nov can be compared on the same days.
     ids = info.get("prev_tax_ids")
@@ -2577,17 +2588,22 @@ def ai_pick(cands, today):
     def in_tier(ids, markets):
         return markets is None or all(short[i].get("market", "h2h") in markets for i in ids)
 
-    def search_tax(markets):
+    def total_of(ids, odds_key="odds"):
+        return round(math.prod(short[i].get(odds_key) or short[i]["odds"] for i in ids), 2)
+
+    def search_tax(markets, cap=None):
+        """Best allowed ticket by taxed return at the average and at the best prices;
+        cap leaves out tickets with higher total odds (the "tight_ticket" shadows)."""
         t_ids, t_score, b_ids, b_value = [], None, [], None
         for size in range(1, CONFIG["max_legs"] + 1):
             for combo in itertools.combinations(tax_pool, size):
                 if not in_tier(combo, markets):
                     continue
-                if usable(combo):
+                if usable(combo) and not (cap and total_of(combo) > cap):
                     value = taxed(combo)
                     if t_score is None or value > t_score:
                         t_ids, t_score = list(combo), value
-                if usable_best(combo):
+                if usable_best(combo) and not (cap and total_of(combo, "best_odds") > cap):
                     value = taxed(combo, "best_odds")
                     if b_value is None or value > b_value:
                         b_ids, b_value = list(combo), value
@@ -2633,6 +2649,20 @@ def ai_pick(cands, today):
     else:
         chosen = best
         source = "AI verdicts, ticket built by the rules"
+
+    # "tight_ticket" (30 Nov evening review): the real rule, but total odds near the minimum
+    # when the AI's verdicts allow it. Replays: about 0.5-1 point more win chance, because the
+    # extra return the rule sees at longer totals mostly fades by kick-off. Where the real
+    # ticket is already inside the cap, or nothing allowed fits it, the shadow equals the
+    # usual ticket, so the two are compared on the same days.
+    cap = CONFIG.get("tight_max_total_odds", 0)
+    if cap and CONFIG.get("ticket_objective", "taxed_ev") == "taxed_ev" and chosen:
+        capped_ids, _, capped_best, _ = search_tax(tier_used, cap)
+        tight = list(chosen) if total_of(chosen) <= cap or not capped_ids else capped_ids
+        tight_best = (best_ids if not capped_best
+                      or (best_ids and total_of(best_ids, "best_odds") <= cap)
+                      else capped_best)
+        RESEARCH["ai_ticket"].update(tight_ids=tight, tight_best_ids=tight_best)
 
     lines, last = [], None
     for i, c in short.items():

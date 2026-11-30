@@ -462,7 +462,7 @@ TICKET_STRATEGIES = ("actual", "actual_best", "ai_own", "market", "tax_best", "t
                      "power_ticket", "h2h_ticket", "h2h_ticket_best", "lead_ticket", "lead_ticket_best",
                      "floor_ticket", "late_floor",
                      "old_shortlist", "banker_double", "late_ticket", "late_ticket_best", "veto_ticket", "veto_ticket_best",
-                     "prev_rule")
+                     "prev_rule", "tight_ticket", "tight_ticket_best")
 
 
 def ticket_joint_calibration(shadow_rows, edges=(0.0, 0.30, 0.45, 0.60, 0.75, 1.01), min_n=5):
@@ -628,6 +628,83 @@ def odds_floor_menu(odds_dir, floors=(1.3, 1.6, 2.0, 2.5), span=1.4):
     return out
 
 
+# How much of a price's apparent value disappears by kick-off (27 Nov review: the sharp chance
+# moved 0.32 points, se 0.16, against each point the average price paid above it).
+CURSE_SLOPE = 0.32
+
+
+def odds_ceiling_check(odds_dir, caps=(2.8, 2.65), since="2026-12-01"):
+    """Does keeping the ticket's total odds near the minimum win more often? Each archived day:
+    the ticket rule (match winners, no AI) with the full odds range against the same rule with
+    a lower ceiling, falling back to the full range when nothing fits. Chances: the morning
+    sharp (power) chance, and a corrected one (moved towards the lead books, minus CURSE_SLOPE
+    x the amount the price pays above the sharp price). Days from `since` came after the rule
+    was chosen, so they are the fair test. Returns [(period, price, cap, days, days differing,
+    chance points, corrected chance points, its se, corrected return after tax points)]."""
+    import bot
+    days = []
+    for path in sorted(Path(odds_dir).glob("*.json.gz")):
+        cands = []
+        for event in _events_from_snapshot(path):
+            cands += [c for c in bot.candidates_from_event(event) if c["market"] == "h2h"]
+        days.append((path.name[:10], cands))
+
+    def measure(ticket):
+        legs = ticket["legs"]
+        total = math.prod(l["odds"] for l in legs)
+        power = math.prod(l["power_prob"] for l in legs)
+        corrected = math.prod(l["lead_prob"] - CURSE_SLOPE * (l["power_prob"] - 1 / l["odds"])
+                              for l in legs)
+        ids = frozenset((l["event_id"], l["sel"]) for l in legs)
+        return power, corrected, bot.taxed_return(corrected, total), ids
+
+    saved = bot.CONFIG["max_total_odds"]
+    rows = []
+    try:
+        for price, key in (("average", "odds"), ("best", "best_odds")):
+            for cap in caps:
+                found = []
+                for date, cands in days:
+                    bot.CONFIG["max_total_odds"] = saved
+                    full = bot.build_taxed_ticket(cands, odds_key=key)
+                    if not full:
+                        continue
+                    bot.CONFIG["max_total_odds"] = cap
+                    tight = bot.build_taxed_ticket(cands, odds_key=key) or full
+                    a, b = measure(full), measure(tight)
+                    found.append((date, a[3] != b[3], b[0] - a[0], b[1] - a[1], b[2] - a[2]))
+                for period, part in (("all days", found),
+                                     (f"from {since}", [f for f in found if f[0] >= since])):
+                    if not part:
+                        continue
+                    corr, se = _mean_se([f[3] for f in part])
+                    rows.append((period, price, cap, len(part), sum(f[1] for f in part),
+                                 _mean_se([f[2] for f in part])[0] * 100, corr * 100,
+                                 None if se is None else se * 100,
+                                 _mean_se([f[4] for f in part])[0] * 100))
+    finally:
+        bot.CONFIG["max_total_odds"] = saved
+    return rows
+
+
+def ceiling_markdown(rows):
+    if not rows:
+        return []
+    out = ["## Does a lower ceiling on total odds win more often?", "",
+           "The ticket rule (match winners, no AI) with total odds from your minimum up to the "
+           "ceiling, falling back to the full range when nothing fits, against the full range "
+           "on the same days. Changes are in percentage points per ticket (plus is better). "
+           "\"Corrected\" allows for price moves before kick-off. The side test "
+           "\"tight_ticket\" applies the same cap after the AI's ratings.", "",
+           "| Period | Price | Ceiling | Days | Days differing | Win chance | Corrected win chance | se | Corrected return after tax |",
+           "|---|---|---|---|---|---|---|---|---|"]
+    out += [f"| {period} | {price} | {cap:.2f} | {n} | {d} | {p:+.2f} | {c:+.2f} | "
+            f"{'-' if se is None else f'{se:.2f}'} | {r:+.2f} |"
+            for period, price, cap, n, d, p, c, se, r in rows]
+    out.append("")
+    return out
+
+
 def success_rate_markdown(menu=None, check=None):
     out = []
     if menu:
@@ -660,7 +737,7 @@ def success_rate_markdown(menu=None, check=None):
 
 
 def markdown(ai, lead, gng=None, sim=None, mb=None, cal=None, leaders=None, joint=None,
-             moves=None, menu=None, check=None):
+             moves=None, menu=None, check=None, ceiling=None):
     out = ["# Standing audits", "", "Built by audit.py from recorded data; nothing here changes "
            "a recorded result.", ""]
     if gng:
@@ -674,6 +751,7 @@ def markdown(ai, lead, gng=None, sim=None, mb=None, cal=None, leaders=None, join
                 "(cannot place another ticket). Small sample, so read it as a rough guide to the "
                 "size of the swings, not a forecast.", ""]
     out += success_rate_markdown(menu, check)
+    out += ceiling_markdown(ceiling)
     if mb:
         out += ["## Which bet types pay after tax?", "",
                 "Settled picks at the average price, flat stake, after the tax. Handicaps and "
@@ -807,13 +885,18 @@ def write(data_dir=None, ai_weight=0.2):
         menu = odds_floor_menu(data_dir / "odds")
     except Exception:  # noqa: BLE001 - optional
         menu = None
+    ceiling = None
+    try:
+        ceiling = odds_ceiling_check(data_dir / "odds")
+    except Exception:  # noqa: BLE001 - optional
+        ceiling = None
     check = None
     try:
         check = closing_calibration(_read(data_dir / "shadow.csv"),
                                     _read(data_dir / "closing.csv"))
     except Exception:  # noqa: BLE001 - optional
         check = None
-    text = markdown(ai, lead, gng, sim, mb, cal, leaders, joint, moves, menu, check)
+    text = markdown(ai, lead, gng, sim, mb, cal, leaders, joint, moves, menu, check, ceiling)
     (data_dir / "audit.md").write_text(text)
     return ai, lead, text
 

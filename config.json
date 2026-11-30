@@ -44,6 +44,7 @@
   "max_leg_odds": 2.0,
   "min_bookmakers_lines": 4,
   "ai_options": 6,
+  "tight_max_total_odds": 2.65,
   "ai_weight": 0.2,
   "ticket_market_tiers": [["h2h"], ["h2h", "dc"], null],
   "ticket_objective": "taxed_ev",

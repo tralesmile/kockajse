@@ -6,6 +6,22 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ## Live or measuring
 
+- [BUILT 30 Nov evening, shadows tight_ticket / tight_ticket_best; unconventional: the "optimizer's curse" from decision analysis (Smith and Winkler 2006)] cap the live
+  rule's total odds at 2.65, full range when nothing allowed fits (selection, 3/3/2). Live replay with the AI's verdicts, 28 days, average price: differs 8 days; win chance +0.55 +- 0.27
+  (morning power), +0.71 +- 0.34 (price-move corrected), +0.84 +- 0.35 (consensus); corrected return -0.22 +- 0.24; won 13 v 14 of 26 settled. Best price: +1.2..+1.4, return level.
+  Moneyline replay without AI: +0.9..+1.0 (corrected return +0.0). Post hoc (several variants tried). SWITCH RULE: from 1 Dec, after about 10 days where tight_ticket differs from actual, make
+  it live if its win chance at close is higher and its closing expected return is no more than 1 point per ticket worse (average over those days), once old_shortlist is decided; drop
+  it if the win chance is not higher. audit.md "lower ceiling" table tracks the no-AI version, new days apart.
+- Brainstorm 30 Nov evening (impact/confidence/effort). TESTED on the 28-day odds archive: one outright single at 2.50-3.50 instead of 2-3 legs (bet types, 3/2/1) DROPPED: average
+  price win chance -4.1 +- 1.0 (best taxed single) or -1.7 +- 0.8 (likeliest single), return -3.8 / -4.6; the average price pays 0.93 of fair at 2.5-3.0 v 0.95-0.98 below 2.0.
+  Two-leg cap (2/2/1) DROPPED: -0.2 chance, -0.4 return (average price). min_leg_odds 1.05-1.10 (2/2/1) NOT BUILT: average price +0.3..+0.4 by Pinnacle, -0.4 by consensus (alone, 1.10).
+  max_leg_odds 2.5 (1/1/1) no effect. 4 legs (1/1/1) no effect at the average price.
+  NOT BUILT: choose legs by a shrunk chance power - 0.32 x price premium (unconventional, Bayesian shrinkage, 3/2/1: the slope is only 2 se and judging it by itself is circular;
+  revisit with more closing data); include the capped ticket's matches in math_matches so the cap fits on more days (workflow, 2/3/1, after the switch rule);
+  goto_conversion de-vigging (maths, 2/2/2: the package page claims it beats power on 6,000 matches but shows the numbers only as images; needs results history);
+  weighted multi-sharp blend as in mlb-kalshi-bot (Pinnacle/LowVig/BetOnline 0.55/0.30/0.15) (data, 2/1/2: lead_ticket covers it and its out-of-sample slope is -0.11 +- 0.47 on 35);
+  tennis tournament-level calibration (leagues, 2/1/3: the search showed nothing measured to adapt).
+
 - [BUILT 30 Nov, measurement; unconventional: a lower-variance estimator, as in quant finance and forecast scoring] win chance at close per strategy, paired with the real ticket (5/4/2).
   Result: calibrated (245 legs 158 won v 151.3 expected); every 2.50+ ticket rule 31-40%, floor_ticket 64%, banker_double 80%.
 - [BUILT 30 Nov, audit] minimum-total-price menu replayed on the odds archive (4/4/2): 1.60-2.24 gives 59% v 38% at 2.50-3.50 (average price, morning chances, flattered a few points). Recommended to owner.

@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-11-30 (evening): a new test with total odds kept close to 2.50
+
+- You want the ticket to win as often as possible. Your ticket may have total odds from 2.50 to 3.50, and when it goes higher than needed, it mostly wins less often without a reliably better return: the extra value seen in the morning tends to fade by kick-off.
+- New side test "tight_ticket": the same rules and the same AI ratings, but total odds 2.50-2.65 whenever a ticket the rules allow fits there; otherwise it is the usual ticket. A second version uses the best bookmaker prices.
+- Replaying 28 past days with the AI's ratings, it differed on 8 days and raised the win chance by about 0.5 to 1 point per ticket (averaged over all days, from about 35%), with about the same expected return. Past results do not show it: the capped ticket won 13 of 26 settled days against 14. I chose the cap after trying several variants, so it must prove itself on new days.
+- Your real ticket is unchanged. I will switch it only if the test does better on about 10 new days where the two differ, and after the 27 November shortlist test is decided, so the two are not mixed up.
+- I also tested a single pick at total odds 2.50 or more instead of 2-3 picks: on saved prices it was worse (lower win chance and return, at the average price), so I dropped it. Paper mode should stay on; the ticket is still expected to lose after tax. No extra Gemini use.
+
 ## 2026-11-30: how often each strategy should win, and what your 2.50 minimum costs
 
 - The scoreboard now shows each strategy's "win chance at close": how often its bets should win, judged by the prices just before kick-off. It tells strategies apart much sooner than results do. On 245 past bets it expected 151 wins and 158 happened.

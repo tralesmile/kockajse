@@ -6,7 +6,7 @@ cfg = json.loads((ROOT / "config.json").read_text())
 assert cfg["ticket_market_tiers"] == [["h2h"], ["h2h", "dc"], None], cfg["ticket_market_tiers"]
 assert cfg["paper_mode"] is True and cfg["tax_rate"] == 0.15 and cfg["paper_stake"] == 100
 src = (ROOT / "bot.py").read_text()
-assert "def search_tax(markets)" in src and '"prev_rule"' in src
+assert "def search_tax(markets, cap=None)" in src and '"prev_rule"' in src
 import bot
 assert "prev_rule" in bot.SHADOW_LEGS_CLV and "prev_rule" in bot.LABELS if hasattr(bot, "LABELS") else True
 # tier logic mirrored: first tier with a ticket wins, None means anything

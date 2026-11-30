@@ -35,6 +35,17 @@ Bets with a price within an hour of kick-off, late strategies left out: 245 diff
 | 45-70% | 109 | 68 | 61.8 |
 | 70-100% | 95 | 82 | 77.0 |
 
+## Does a lower ceiling on total odds win more often?
+
+The ticket rule (match winners, no AI) with total odds from your minimum up to the ceiling, falling back to the full range when nothing fits, against the full range on the same days. Changes are in percentage points per ticket (plus is better). "Corrected" allows for price moves before kick-off. The side test "tight_ticket" applies the same cap after the AI's ratings.
+
+| Period | Price | Ceiling | Days | Days differing | Win chance | Corrected win chance | se | Corrected return after tax |
+|---|---|---|---|---|---|---|---|---|
+| all days | average | 2.80 | 28 | 5 | +0.85 | +0.94 | 0.40 | +0.17 |
+| all days | average | 2.65 | 28 | 6 | +0.93 | +1.02 | 0.42 | +0.01 |
+| all days | best | 2.80 | 28 | 14 | +3.12 | +3.10 | 0.72 | -0.19 |
+| all days | best | 2.65 | 28 | 18 | +3.78 | +3.78 | 0.76 | -0.53 |
+
 ## Which bet types pay after tax?
 
 Settled picks at the average price, flat stake, after the tax. Handicaps and totals are coin flips that only cost margin and tax; moneyline favourites are the one group near break-even (a return of 0 would be break-even).
@@ -134,11 +145,11 @@ A slope of 1 means Pinnacle moves all the way to the signal by the close, 0 that
 
 | Signal | Matches or picks | Slope | se |
 |---|---|---|---|
-| Lead books minus Pinnacle, all matches | 189 | +0.71 | 0.27 |
-| Lead books minus Pinnacle, first priced from 2026-11-27 (out of sample, 28 so far) | 28 | -0.08 | 0.46 |
-| AI chance minus sharp chance (logged picks, all bet types) | 372 | +0.03 | 0.03 |
+| Lead books minus Pinnacle, all matches | 196 | +0.67 | 0.26 |
+| Lead books minus Pinnacle, first priced from 2026-11-27 (out of sample, 35 so far) | 35 | -0.11 | 0.47 |
+| AI chance minus sharp chance (logged picks, all bet types) | 392 | +0.02 | 0.03 |
 
-Mean move of the favourite's chance (points): lead books at or above Pinnacle +0.57 +- 0.38 (58); lead books below Pinnacle -0.48 +- 0.27 (131).
+Mean move of the favourite's chance (points): lead books at or above Pinnacle +0.46 +- 0.36 (62); lead books below Pinnacle -0.51 +- 0.27 (134).
 
 Which strategies' match-winner legs lose sharp support after they are picked (closing minus that morning's Pinnacle power chance; negative = the chance used to choose them was too high):
 
@@ -146,55 +157,56 @@ Which strategies' match-winner legs lose sharp support after they are picked (cl
 |---|---|---|---|
 | power_value | 12 | -1.25 | 1.28 |
 | tax_market | 24 | -1.22 | 0.88 |
+| lead_ticket_best | 8 | -1.18 | 0.60 |
 | banker | 8 | -0.96 | 0.62 |
-| power_ticket | 28 | -0.88 | 0.79 |
+| h2h_ticket_best | 19 | -0.81 | 0.55 |
+| power_ticket | 29 | -0.80 | 0.77 |
 | fav_wide | 32 | -0.77 | 0.25 |
 | market | 22 | -0.74 | 1.03 |
 | floor_ticket | 9 | -0.72 | 0.55 |
-| banker_double | 18 | -0.72 | 0.34 |
-| ai_own | 23 | -0.67 | 0.91 |
+| veto_ticket_best | 20 | -0.69 | 0.67 |
+| ai_own | 24 | -0.69 | 0.87 |
+| banker_double | 19 | -0.67 | 0.33 |
 | fav_flat | 34 | -0.64 | 0.24 |
-| h2h_ticket_best | 18 | -0.58 | 0.53 |
-| veto_ticket_best | 19 | -0.47 | 0.67 |
 | edge_first | 12 | -0.43 | 0.86 |
-| prev_rule | 12 | -0.33 | 0.89 |
+| prev_rule | 13 | -0.39 | 0.83 |
 | h2h_ticket | 22 | -0.30 | 0.42 |
-| value_single | 36 | -0.21 | 0.35 |
-| veto_ticket | 16 | -0.16 | 0.75 |
-| actual | 38 | +0.02 | 0.55 |
-| actual_best | 38 | +0.02 | 0.55 |
-| tax_best | 39 | +0.33 | 0.48 |
-| likely_ticket | 21 | +0.48 | 0.72 |
+| veto_ticket | 17 | -0.22 | 0.71 |
+| value_single | 38 | -0.15 | 0.33 |
+| actual | 39 | -0.10 | 0.55 |
+| actual_best | 39 | -0.10 | 0.55 |
+| tax_best | 40 | +0.20 | 0.48 |
+| likely_ticket | 22 | +0.24 | 0.73 |
 | value_ticket | 9 | +0.78 | 0.52 |
 
 ## Which bookmaker's first price best predicts Pinnacle's closing chance?
 
-216 match sides. RMSE of the first-seen chance against the closing power chance: Pinnacle 0.0309, average of all books 0.0323; paired absolute-error gain of the average over Pinnacle -0.0034 +- 0.0008.
+225 match sides. RMSE of the first-seen chance against the closing power chance: Pinnacle 0.0306, average of all books 0.0321; paired absolute-error gain of the average over Pinnacle -0.0035 +- 0.0008.
 
 | Bookmaker | Matches | Bias | RMSE |
 |---|---|---|---|
-| betanysports | 67 | -0.0070 | 0.0252 |
-| betonlineag | 190 | -0.0006 | 0.0298 |
-| pinnacle | 216 | +0.0024 | 0.0309 |
-| matchbook | 138 | -0.0023 | 0.0332 |
-| winamax_de | 176 | -0.0029 | 0.0340 |
-| betsson | 206 | -0.0005 | 0.0344 |
-| nordicbet | 205 | -0.0005 | 0.0345 |
-| sport888 | 228 | -0.0023 | 0.0347 |
-| onexbet | 220 | -0.0023 | 0.0347 |
-| williamhill | 191 | -0.0003 | 0.0347 |
-| codere_it | 154 | -0.0054 | 0.0348 |
-| mybookieag | 94 | +0.0020 | 0.0351 |
-| betclic_fr | 147 | +0.0021 | 0.0353 |
-| coolbet | 155 | -0.0063 | 0.0358 |
-| gtbets | 137 | -0.0003 | 0.0359 |
-| everygame | 67 | +0.0092 | 0.0359 |
-| marathonbet | 157 | -0.0002 | 0.0364 |
-| winamax_fr | 162 | +0.0049 | 0.0366 |
-| unibet_se | 218 | -0.0028 | 0.0373 |
-| unibet_nl | 214 | -0.0053 | 0.0376 |
-| leovegas_se | 224 | +0.0003 | 0.0376 |
-| betfair_ex_eu | 188 | -0.0015 | 0.0384 |
-| unibet_fr | 137 | +0.0157 | 0.0393 |
-| pmu_fr | 141 | +0.0102 | 0.0407 |
-| tipico_de | 125 | +0.0087 | 0.0417 |
+| betanysports | 70 | -0.0060 | 0.0254 |
+| betonlineag | 199 | -0.0002 | 0.0295 |
+| pinnacle | 225 | +0.0027 | 0.0306 |
+| matchbook | 147 | -0.0016 | 0.0327 |
+| winamax_de | 185 | -0.0019 | 0.0339 |
+| betsson | 215 | -0.0001 | 0.0341 |
+| nordicbet | 214 | +0.0000 | 0.0342 |
+| williamhill | 198 | -0.0001 | 0.0344 |
+| sport888 | 233 | -0.0024 | 0.0344 |
+| onexbet | 227 | -0.0020 | 0.0345 |
+| codere_it | 161 | -0.0048 | 0.0346 |
+| mybookieag | 95 | +0.0018 | 0.0349 |
+| coolbet | 164 | -0.0056 | 0.0352 |
+| gtbets | 143 | -0.0002 | 0.0353 |
+| everygame | 70 | +0.0089 | 0.0354 |
+| betclic_fr | 156 | +0.0030 | 0.0354 |
+| marathonbet | 166 | +0.0004 | 0.0360 |
+| winamax_fr | 171 | +0.0058 | 0.0365 |
+| unibet_se | 227 | -0.0020 | 0.0372 |
+| unibet_nl | 222 | -0.0046 | 0.0374 |
+| leovegas_se | 233 | +0.0011 | 0.0376 |
+| betfair_ex_eu | 197 | -0.0011 | 0.0378 |
+| unibet_fr | 146 | +0.0163 | 0.0396 |
+| pmu_fr | 150 | +0.0111 | 0.0410 |
+| tipico_de | 134 | +0.0097 | 0.0415 |

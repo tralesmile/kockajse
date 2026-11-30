@@ -1350,3 +1350,36 @@ test_late_ticket now switch retirement off to test the logging itself. All test 
 
 To measure next: (1) win chance at close of actual v old_shortlist on differing days (the 27 Nov kill rule can now use both columns); (2) research_retries: how often a retry recovers (remove it if
 under 1 in 3 after about 10 retries); (3) floor_ticket v actual at about 15 days; (4) whether late_wide's flow changes; (5) lead_gap out-of-sample slope (28 matches so far, -0.08 +- 0.46).
+
+## 2026-11-30 (evening review): does the ticket need to go far above 2.50? (tight_ticket shadow)
+
+Measured: nothing new has settled since the morning review (ticket 53 pending; no newly lost pick). Ticket legs so far: moneyline 72% won v 68% sharp chance (54), handicaps 50% v 51% (8),
+totals 63% v 55% (8). AI v no-AI is unchanged from the morning (ai_own -2.1 +- 0.9 and edge_first -4.7 +- 1.5 points of closing win chance v actual; market +2.6 +- 1.4); Brier gain of the
+AI shift -3.6 +- 1.8 (x0.0001, 1,207 picks). Lead-book gap out of sample: slope -0.11 +- 0.47 on 35 matches (not confirming yet). Odds credits: keys 1-3 empty, key 4 338; The Odds API FAQ
+says free credits reset on the 1st (no time of day given), so check data/odds_credits.json after the 1 Dec run. Prompts unchanged: no new evidence on them.
+
+LEADERS: win rate (closing chance) banker singles 91%, then fav_flat / fav_wide / late_wide 83-87%; among tickets with total odds 1.6+, floor_ticket 64% (4 scored). Settled legs:
+floor_ticket 12 of 12, fav_wide 47 of 50. Return after tax at closing prices: kick-off sweep +4.4% (3 bets, too small), late tax-proof singles +1.5% (15, undecided). Nothing beats the tax: NO-GO.
+
+Experiments on the 28 archived days (moneyline rule, no AI, morning Pinnacle power chance; "corrected" = lead-book gap and -0.32 x price premium; consensus = all-book chance):
+- One single at total odds 2.50-3.50 (one margin instead of 2-3): REJECTED. Average price: win chance 34.2% (best taxed single) or 36.6% (likeliest) v 38.3%; return -13.0 / -13.7% v -9.1%.
+  Reason: price x fair chance falls with odds (average price: 0.976 at 1.05-1.30, 0.951 at 1.5-2.0, 0.940 at 2.0-2.5, 0.929 at 2.5-3.0, 0.918 at 3.0-3.5), and few singles sit in the range.
+- Ceiling 2.65 on total odds: win chance +0.93 +- 0.38 (power), +1.02 +- 0.42 (corrected), +0.98 +- 0.41 (consensus), 6 days better, 0 worse; return -0.27 / 0.00 / +0.30. Best price +4.0..+4.4.
+  2.80: smaller, about +0.85. Two-leg cap worse; min leg 1.05-1.10 mixed between yardsticks; max leg 2.5 and 4 legs nothing.
+- The same cap after the AI's real verdicts (picks.csv + archive, live tiers and taxed objective, 28 days): average price differs 8 days, +0.55 +- 0.27 / +0.71 +- 0.34 / +0.84 +- 0.35,
+  corrected return -0.22 +- 0.24; best price +1.18 +- 0.45 / +1.33 +- 0.48 / +1.41 +- 0.52, return -0.02 +- 0.12. Closing chance (13 days complete, only 2 differ at the average price): +3.3 points on
+  those 2. Realised: average price 13 v 14 of 26, best price 14 v 15 of 27; no support from results, far too few to judge.
+Why it can be nearly free: reading of the figures, not proven: going above the floor gains morning "value" that mostly comes from prices above Pinnacle's, which move back by the close
+(optimizer's curse). The win-chance gain itself is largely arithmetic (lower total odds). It is small: this does not move the 36% ticket far; the large lever remains the owner's 2.50 floor.
+
+Researched: Whelan, parlays paper (May 2026 draft, https://www.karlwhelan.com/Papers/Parlays.pdf, read through a helper): E[return] = r^N - 1, win chance p^N; singles preferred below leg chance 1/3,
+at most 2 legs between 1/3 and 1/2. It assumes equal margin per leg, which is not what the bot's average prices show, hence the rejected single. mmoore07129/mlb-kalshi-bot
+(https://github.com/mmoore07129/mlb-kalshi-bot): Pinnacle-led blend with LowVig and BetOnline; its ML model lost its veto; no live results. goto_conversion
+(https://pypi.org/project/goto-conversion/0.3.0): a standard-error de-vig, claimed better than power, numbers not readable. The Odds API FAQ (https://the-odds-api.com/manage/faqs.html): reset on the 1st.
+plwp/mma-betting could not be fetched (rate limit). Searches on the optimizer's curse, tennis calibration and betting-bot repositories: titles only beyond the above; nothing else used.
+
+Changed: bot.py shadows tight_ticket and tight_ticket_best (config tight_max_total_odds 2.65, 0 switches off; closing prices captured), audit.py "lower ceiling" table (no-AI replay, days from
+1 Dec shown apart), tests/test_tight_ticket.py; tests/test_tiers.py source check follows search_tax's new signature. All test files pass. The real ticket's rules are unchanged; no preview run.
+
+To measure next: tight_ticket v actual on differing days (switch rule in IDEAS.md); old_shortlist kill rule; research_retries recovery; lead-gap slope near 150 matches; floor_ticket v actual.
+More different strategies to try next: choosing legs by a price-move-shrunk chance once closing data can judge it out of sample; the capped ticket's matches on the AI shortlist.
