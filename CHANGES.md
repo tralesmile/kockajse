@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-11-30: how often each strategy should win, and what your 2.50 minimum costs
+
+- The scoreboard now shows each strategy's "win chance at close": how often its bets should win, judged by the prices just before kick-off. It tells strategies apart much sooner than results do. On 245 past bets it expected 151 wins and 158 happened.
+- Your current kind of ticket should win about 36% of the time (it has won 10 of the 28 days tracked in the side-by-side log). Other ways of choosing a ticket at 2.50 or more mostly land between 31% and 40%, so better picking alone will not change this much.
+- Recommendation, your decision: if winning more often matters most, lower the ticket's total price range from 2.50-3.50 to about 1.60-2.24. A replay of 28 days gives a 59% win chance against 38% (in practice probably a few points lower for both). You would win more often but less each time, and it still loses on average after tax (about -5% a ticket against -9% at average prices, probably worse in practice), so paper mode should stay on. The full table is in data/audit.md. I have not changed the setting.
+- If the AI's research on a match comes back completely empty, the bot now searches once more (at most 3 extra searches a day). Today 3 of 12 matches came back empty, including one on your ticket.
+- Three side tests that start just before kick-off and did not help are stopped (late value singles and the two late tickets). Their recorded results are kept. The late favourite tests continue.
+
 ## 2026-11-27: the maths now picks some of the matches the AI checks
 
 - The AI chooses which matches get checked, and it looks for the "safest" ones. These are mostly very short favourites, so the ticket often needed three legs to reach your minimum odds of 2.5, and each leg adds the bookmaker's margin.

@@ -1306,3 +1306,47 @@ picks beat their price by similar amounts (+2.1 and +3.6 points). (4) Lead-book 
 
 Preview run (27 Nov 09:27 UTC, not counted): ran cleanly (13 research calls, same as before; one 503 retry on the decision). The AI rated both maths legs AGREE and its own ticket matched: Gummersbach 1.27 + Göppingen 1.97
 (total 2.50, 2 legs, power chance 42%) against 34.9% for the old_shortlist ticket (Werder 1.66 + West Virginia 1.65). One day, measured by the morning price the rule selects on; not evidence of a better result.
+
+## 2026-11-30 (review): win chance at close as the success-rate yardstick, and the price of the 2.50 floor
+
+Measured: real ledger 18 of 52 settled tickets won (ticket 51 won; 50 and 52 lost; 53 open). Same-day ticket results (shadow.csv, 28 days for actual): actual 10 of 28 vs market 11, ai_own 13;
+vs tax_market 10 v 12 of 23, veto_ticket 6 v 9 of 13, h2h_ticket 8 v 10 of 18, floor_ticket 4 v 6 of 6, late_floor 4 v 3 of 6, old_shortlist 1 v 2 of 2 (kill rule needs about 20 days). lead_ticket 1 of 3.
+Lost legs: ticket 50 Werder Bremen 1.70 (3:3 v the bottom club) and ticket 52 Denver 1.58 (105:118 at Toronto). Both research files had GOOD data and nothing decisive against the pick (Denver played Friday,
+Sunday and again Monday, which the notes list and the price had); ordinary losses at 56% and 60% chances. The ticket-legs closing chance for Werder fell from 56.5% to 55.2% (power), no real signal.
+AI v no-AI: by closing win chance on the same days ai_own is -2.1 +- 0.9 points below actual and edge_first -4.7 +- 1.5, market (no AI) +2.6 +- 1.4, veto_ticket -0.9 +- 1.6: the AI's own choice
+and its ranking do not help, in line with the Brier audit. Prompts for the decision are unchanged. Today 3 of 12 research replies said DATA QUALITY NONE (both new NBA maths matches among them; one
+is a leg of ticket 53, rated RISKY only for lack of data); about 12 such blocks in a month before today.
+
+NEW YARDSTICK (the main work): the mean closing chance that a strategy's bets win ("win chance at close"). Why: realised win rate on about 28 tickets has a standard error of about 9 points; the
+paired closing win chance has 1-5. Check against results: 245 different legs with a near-kick-off price (late strategies left out) won 158 v 151.3 expected (0-45% band 8 v 12.5, 45-70% 68 v 61.8,
+70-100% 82 v 77.0); 211 different fully settled tickets won 121 v 107.8 (they share legs). No sign of a bias large enough to matter to the ranking; it is a yardstick for chance, not for profit.
+It rests on the same sharp price the strategies select with, so it cannot show whether Pinnacle itself is wrong.
+Reading: every ticket rule at 2.50+ sits at 31-40% (actual 36%, best moneyline variants 38-40% on few scored tickets); the low-floor ticket 64% (4 scored), late_floor 54% (6), banker_double 80%,
+fav_flat 87%, banker 91%.
+LEADERS: win rate (closing) banker singles 91%, then fav_flat/fav_wide/late_wide 83-87%; among tickets with total odds 1.6+, floor_ticket 64%. Return after tax at closing prices: late tax-proof
+singles +1.5% (15 scored, undecided; the 3-bet sweep row is too small). Nothing beats the tax: NO-GO.
+
+Price of the floor (audit.md, new): 28 archived days, live ticket rule on moneylines (no AI), average price: total odds 1.30-1.82 72% / -2.9%; 1.60-2.24 59% / -4.9%; 2.00-2.80 47% / -7.3%;
+2.50-3.50 38% / -9.1% (win chance / return after tax per ticket). Best price: 72/60/48/38% and +1.2/+0.6/-0.0/-0.3%. These use morning chances and the rule picks the best-looking prices, so both
+columns are flattered: compare actual's closing 36% and -13.5% with the replay's 38% and -9.1%. The best-price positives are not evidence of an edge (scoreboard at close: floor_ticket -2.9%,
+banker_double -5.3%). The win-chance steps are mostly arithmetic (about 1 / total odds) and robust; recommended to the owner in CHANGES.md as his decision, config unchanged.
+
+Researched (4 pages read through a helper, plus searches): Whelan, "The truth about closing line value" (3,670 NBA games: bets with +5% mean CLV earned only 0.2%, only the top decile clearly
+profitable, so CLV must clear the margin; https://www.karlwhelan.com/?p=2595); guillemustafa-ux/sports-betting-quant-proof (synthetic league: realised ROI of the same honest model ranged -10% to +12%
+over ten seeds; closing-price leaks inflate backtests; https://github.com/guillemustafa-ux/sports-betting-quant-proof); JonahXA/closingline (5,286 matches: best ensemble Brier 0.5854 v de-vigged
+close 0.5734, model v line-move correlation -0.02; https://github.com/JonahXA/closingline); edushinka/sports-closing-price-studies (open no-vig closing chances v results, 2026 seasons;
+https://github.com/edushinka/sports-closing-price-studies). None ranks selection strategies by closing win chance. Two selective-abstention papers (arXiv 2603.09947, 2510.20242) are not about betting:
+abstention helps only where the confidence score orders errors, which here is the price itself (the odds floor). Gemini: the model decides whether to search; a forum reply says missing
+groundingMetadata.webSearchQueries suggests none ran, and no forced-search setting was found (https://discuss.ai.google.dev/t/how-to-tell-if-a-web-search-actually-happened-when-using-grounding-with-web-search/80925).
+Searches on LLM betting bots, accumulator legs and early-season college basketball returned titles only; nothing new used.
+Also checked: NCAAB moneyline favourites in the pick log won 8 of 11 v 7.2 expected (too few to say the early season is soft). The football history mirror was not used (GitHub access is limited to
+the owner's repositories).
+
+Changed: scoreboard.py (two columns: win chance at close, and the paired difference to the real ticket; the first is also in the email), audit.py (success-rate/minimum-price table and the
+closing-chance check), bot.py (an empty research reply is searched once more, at most 3 a day, logged as research_retries; "retired_shadows" stops late_value, late_ticket and late_ticket_best:
+late_value and late_ticket carry formal "loses after tax" verdicts, late_ticket_best too, and the late tickets' win chance was no better than actual's, -1.8 +- 1.6 and 0.0 +- 1.7). value_single also
+has that verdict but was KEPT: its logged bets make the closing watcher fetch extra leagues, which feeds late_wide, late_power and late_floor. tests/test_win_rate.py added; test_closing and
+test_late_ticket now switch retirement off to test the logging itself. All test files pass. The ticket rules are unchanged; no preview run (it would email an extra ticket and the retry only fires on an empty reply).
+
+To measure next: (1) win chance at close of actual v old_shortlist on differing days (the 27 Nov kill rule can now use both columns); (2) research_retries: how often a retry recovers (remove it if
+under 1 in 3 after about 10 retries); (3) floor_ticket v actual at about 15 days; (4) whether late_wide's flow changes; (5) lead_gap out-of-sample slope (28 matches so far, -0.08 +- 0.46).

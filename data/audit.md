@@ -10,6 +10,31 @@ NO-GO: none of 10 strategies with 20+ scored bets beats the tax; best is late_wi
 
 Resampling the 52 settled tickets (win rate 35%) at the live stake rule from a bankroll of 400: after 30 tickets the median bankroll is 35, 89% of runs end below the start and 72% fall under the minimum stake (cannot place another ticket). Small sample, so read it as a rough guide to the size of the swings, not a forecast.
 
+## Success rate against the minimum total price
+
+Each archived day replayed with the ticket rule on match-winner bets (no AI), for total odds in the range shown (your setting today is 2.50 to 3.50). Win chance is the morning sharp chance, so the real figure is likely a little lower. Return after tax is per ticket (below 0 loses money) and is flattered more than the win chance, most of all at the best price: prices that look good in the morning tend to look less good by kick-off (the scoreboard's figures at closing prices are the stricter ones).
+
+| Total odds | Price | Days | Mean legs | Mean odds | Win chance | Return after tax |
+|---|---|---|---|---|---|---|
+| 1.30-1.82 | average | 28 | 1.2 | 1.42 | 72% | -2.9% |
+| 1.60-2.24 | average | 28 | 1.4 | 1.72 | 59% | -4.9% |
+| 2.00-2.80 | average | 28 | 1.9 | 2.16 | 47% | -7.3% |
+| 2.50-3.50 | average | 28 | 2.3 | 2.63 | 38% | -9.1% |
+| 1.30-1.82 | best | 28 | 1.2 | 1.49 | 72% | +1.2% |
+| 1.60-2.24 | best | 28 | 1.7 | 1.81 | 60% | +0.6% |
+| 2.00-2.80 | best | 28 | 2.4 | 2.27 | 48% | -0.0% |
+| 2.50-3.50 | best | 28 | 2.6 | 2.89 | 38% | -0.3% |
+
+## Do closing chances predict results? (the win-rate yardstick)
+
+Bets with a price within an hour of kick-off, late strategies left out: 245 different legs won 158 times against 151.3 expected; 211 different fully settled tickets won 121 against 107.8 (tickets share legs, so they are not independent).
+
+| Leg chance at close | Legs | Won | Expected |
+|---|---|---|---|
+| 0-45% | 41 | 8 | 12.5 |
+| 45-70% | 109 | 68 | 61.8 |
+| 70-100% | 95 | 82 | 77.0 |
+
 ## Which bet types pay after tax?
 
 Settled picks at the average price, flat stake, after the tax. Handicaps and totals are coin flips that only cost margin and tax; moneyline favourites are the one group near break-even (a return of 0 would be break-even).

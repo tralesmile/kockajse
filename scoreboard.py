@@ -21,6 +21,10 @@ and the always-valid p-value p_n = min(p_{n-1}, 1 / Lambda_n). Unlike a fixed-sa
 it may be read after every bet (as the email does) without inflating false alarms, so a
 strategy can be declared better or worse as soon as the evidence is enough.
 
+The same closing chance also scores the owner's other goal, the success rate (30 Nov): the
+mean P_close of a strategy's bets is its expected win rate, known from every scored bet
+long before the results settle it (checked in audit.py: closing chances against results).
+
 Nothing here changes which ticket is emailed; it only reads the logs.
 Run: python scoreboard.py   (writes data/scoreboard.md and prints it)
 """
@@ -111,7 +115,8 @@ def score_bets(shadow_rows, closing_rows, tax):
         else:
             real = payout - 1
         out.append({"shadow_id": sid, "date": date, "strategy": strategy,
-                    "odds": odds, "xroi": xroi, "real": real})
+                    "odds": odds, "xroi": xroi, "real": real,
+                    "chance": chance if scored else None})
     return out
 
 
@@ -144,6 +149,21 @@ def _phi(z):
     return 0.5 * (1 + math.erf(z / math.sqrt(2)))
 
 
+def _paired(items, actual, field):
+    """Mean difference to the real ticket on the same days (each day one observation):
+    (mean, standard error, days), or None with fewer than two shared days."""
+    days = {}
+    for b in items:
+        if b.get(field) is not None and b["date"] in actual:
+            days.setdefault(b["date"], []).append(b[field])
+    diffs = [sum(v) / len(v) - sum(actual[d]) / len(actual[d]) for d, v in days.items()]
+    if len(diffs) < 2:
+        return None
+    md = sum(diffs) / len(diffs)
+    sd = math.sqrt(sum((d - md) ** 2 for d in diffs) / (len(diffs) - 1))
+    return md, sd / math.sqrt(len(diffs)), len(diffs)
+
+
 def strategy_stats(bets, min_bets=MIN_BETS, alpha=ALPHA):
     """Per strategy: bets logged, scored share, mean xROI, its se, P(mean > 0) under a flat
     prior (the Thompson-sampling weight a bandit would use), always-valid p, verdict, and
@@ -151,10 +171,12 @@ def strategy_stats(bets, min_bets=MIN_BETS, alpha=ALPHA):
     groups = {}
     for b in sorted(bets, key=lambda b: (b["date"], b["shadow_id"])):
         groups.setdefault(b["strategy"], []).append(b)
-    actual = {}
+    actual, actual_chance = {}, {}
     for b in groups.get("actual", []):
         if b["xroi"] is not None:
             actual.setdefault(b["date"], []).append(b["xroi"])
+        if b.get("chance") is not None:
+            actual_chance.setdefault(b["date"], []).append(b["chance"])
     out = {}
     for strategy, items in groups.items():
         xs = [b["xroi"] for b in items if b["xroi"] is not None]
@@ -162,7 +184,11 @@ def strategy_stats(bets, min_bets=MIN_BETS, alpha=ALPHA):
         n = len(xs)
         s = {"logged": len(items), "scored": n, "mean": None, "se": None, "p_pos": None,
              "p_value": None, "verdict": "undecided", "settled": len(reals),
-             "real": sum(reals) / len(reals) if reals else None, "paired": None}
+             "real": sum(reals) / len(reals) if reals else None, "paired": None,
+             "chance": None, "chance_paired": None}
+        chances = [b["chance"] for b in items if b.get("chance") is not None]
+        if chances:
+            s["chance"] = sum(chances) / len(chances)
         if n:
             m = sum(xs) / n
             s["mean"] = m
@@ -175,15 +201,8 @@ def strategy_stats(bets, min_bets=MIN_BETS, alpha=ALPHA):
                 if n >= min_bets and s["p_value"] < alpha:
                     s["verdict"] = "beats the tax" if m > 0 else "loses after tax"
         if strategy != "actual":  # same days, day by day, against the real ticket
-            days = {}
-            for b in items:
-                if b["xroi"] is not None and b["date"] in actual:
-                    days.setdefault(b["date"], []).append(b["xroi"])
-            diffs = [sum(v) / len(v) - sum(actual[d]) / len(actual[d]) for d, v in days.items()]
-            if len(diffs) >= 2:
-                md = sum(diffs) / len(diffs)
-                sd = math.sqrt(sum((d - md) ** 2 for d in diffs) / (len(diffs) - 1))
-                s["paired"] = (md, sd / math.sqrt(len(diffs)), len(diffs))
+            s["paired"] = _paired(items, actual, "xroi")
+            s["chance_paired"] = _paired(items, actual_chance, "chance")
         out[strategy] = s
     return out
 
@@ -201,17 +220,24 @@ def table_rows(stats, names):
         if s["paired"]:
             md, se, days = s["paired"]
             paired = f"{md * 100:+.1f} ± {se * 100:.1f} ({days} d)"
+        by_chance = "-"
+        if s.get("chance_paired"):
+            md, se, days = s["chance_paired"]
+            by_chance = f"{md * 100:+.1f} ± {se * 100:.1f} ({days} d)"
         rows.append([names.get(k, k), str(s["logged"]), str(s["scored"]), _pct(s["mean"]),
                      "-" if s["se"] is None else f"{s['se'] * 100:.1f}",
                      "-" if s["p_pos"] is None else f"{s['p_pos']:.0%}",
                      "-" if s["p_value"] is None else f"{s['p_value']:.2f}",
-                     s["verdict"], paired, _pct(s["real"], 0), str(s["settled"])])
+                     s["verdict"], paired, _pct(s["real"], 0), str(s["settled"]),
+                     "-" if s.get("chance") is None else f"{s['chance'] * 100:.0f}%",
+                     by_chance])
     return rows
 
 
 HEADER = ["Strategy", "Bets", "Scored at close", "Expected return after tax", "se (points)",
           "Chance it beats the tax", "Always-valid p", "Verdict", "vs real ticket, same days",
-          "Realised return", "Settled"]
+          "Realised return", "Settled", "Win chance at close",
+          "Win chance vs real ticket (points)"]
 
 
 def markdown(stats, names):
@@ -219,7 +245,9 @@ def markdown(stats, names):
              "Each bet is scored when its closing price is captured: expected return per unit "
              "after the 15% tax if the margin-free closing chance is the true chance. Verdicts "
              f"use an always-valid sequential test (mSPRT, alpha {ALPHA}, at least {MIN_BETS} "
-             "scored bets), so the table may be read every day. Built by scoreboard.py.", "",
+             "scored bets), so the table may be read every day. Win chance at close is the mean "
+             "closing chance that a bet (all its legs) wins: the success rate to expect, "
+             "known far sooner than from results. Built by scoreboard.py.", "",
              "| " + " | ".join(HEADER) + " |", "|" + "---|" * len(HEADER)]
     lines += ["| " + " | ".join(r) + " |" for r in table_rows(stats, names)]
     return "\n".join(lines) + "\n"
@@ -228,7 +256,7 @@ def markdown(stats, names):
 def html(stats, names):
     if not any(s["scored"] for s in stats.values()):
         return ""
-    keep = [0, 1, 2, 3, 5, 7, 9]  # a compact subset for the email
+    keep = [0, 11, 1, 2, 3, 5, 7, 9]  # a compact subset for the email
     head = "".join(f"<th>{HEADER[i]}</th>" for i in keep)
     body = "".join("<tr>" + "".join(f"<td>{r[i]}</td>" for i in keep) + "</tr>"
                    for r in table_rows(stats, names))
@@ -237,7 +265,8 @@ def html(stats, names):
             + "</tr>" + body + "</table><p><small>Each bet is scored as soon as its price "
             "shortly before kick-off is known: what it would return on average after tax if "
             "that closing price is right. This settles which strategy is better within weeks "
-            "instead of months; a verdict appears once the evidence is strong enough.</small></p>")
+            "instead of months; a verdict appears once the evidence is strong enough. Win "
+            "chance at close is how often such a bet should win.</small></p>")
 
 
 PICK_NAMES = {"pick:AGREE": "Picks the AI rated AGREE (singles, average price)",

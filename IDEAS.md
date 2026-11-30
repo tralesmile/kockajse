@@ -6,6 +6,18 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ## Live or measuring
 
+- [BUILT 30 Nov, measurement; unconventional: a lower-variance estimator, as in quant finance and forecast scoring] win chance at close per strategy, paired with the real ticket (5/4/2).
+  Result: calibrated (245 legs 158 won v 151.3 expected); every 2.50+ ticket rule 31-40%, floor_ticket 64%, banker_double 80%.
+- [BUILT 30 Nov, audit] minimum-total-price menu replayed on the odds archive (4/4/2): 1.60-2.24 gives 59% v 38% at 2.50-3.50 (average price, morning chances, flattered a few points). Recommended to owner.
+- [BUILT 30 Nov, workflow, measuring] one extra search when research says DATA QUALITY NONE, max 3 a day (2/3/1). Drop if under 1 in 3 retries recover after about 10.
+- [DROPPED 30 Nov, retired] late_value, late_ticket, late_ticket_best (formal "loses after tax"; late tickets no higher win chance than the morning ticket). value_single kept only because it makes the
+  watcher fetch the leagues that feed the late favourite shadows.
+- Brainstorm 30 Nov, not built (impact/confidence/effort): decouple the late shadows' league choice from value_single, e.g. a plain "fetch list", then retire value_single (2/3/3);
+  unconventional: "synthetic known-truth" simulation of the whole selection pipeline to measure its winner's curse directly (from guillemustafa-ux, 3/3/3); unconventional: Hedge /
+  Thompson allocation over strategies fed by closing win chance and xROI (2/2/3: ticket rules differ by too little to matter); Gemini grounding-metadata check to detect replies without a search (2/2/2);
+  NCAAB early-season softness filter (2/1/2: 8 of 11 v 7.2, wait); drop the max-1-RISKY cap when RISKY is only for missing data (2/2/2: wait for research_retries first);
+  per-leg winner's-curse shrinkage in the menu (2/3/2).
+
 - [BUILT 27 Nov, LIVE with shadow old_shortlist] maths matches on the AI shortlist (workflow x selection, 4/3/2): the matches of the 2 best taxed moneyline tickets (disjoint) are rated
   first; 12 matches as before, the AI still vetoes. Replay 20 days: ticket chance +2.2..+2.9 at morning Pinnacle power chance, +1.2..+1.4 after winner's-curse + lead correction,
   +1.1..+1.2 by consensus chance; legs 2.65 -> 2.3. Realised results on the few fully settled replay days favour the old list (0 better / 2 worse). KILL RULE: after about 20

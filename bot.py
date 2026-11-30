@@ -1156,6 +1156,13 @@ LATE_TICKETS = ("late_ticket", "late_ticket_best", "late_floor")
 PASS_EVENTS = []  # every event fetched in the current closing pass (captures and sweep)
 
 
+def active_shadows(items, strategy=lambda item: item[0]):
+    """Drop strategies the data has rejected ("retired_shadows" in config.json): nothing
+    new is logged for them, so their closing captures stop too; recorded rows stay."""
+    retired = set(CONFIG.get("retired_shadows") or ())
+    return [item for item in items if strategy(item) not in retired]
+
+
 def late_ticket_bets(events, now, shadow=None):
     """The tax-aware ticket built from near-kick-off prices, as (strategy, legs).
 
@@ -1205,7 +1212,7 @@ def log_late_tickets(events, now):
     """Log today's late tickets from this pass's feed; returns how many were logged."""
     try:
         shadow = read_shadow()
-        tickets = late_ticket_bets(events, now, shadow)
+        tickets = active_shadows(late_ticket_bets(events, now, shadow))
         if not tickets:
             return 0
         day = now.astimezone(TZ).date().isoformat()
@@ -1475,7 +1482,7 @@ def capture_closing(now=None, window_minutes=None):
         shadow = read_shadow()
         day = now.astimezone(TZ).date().isoformat()
         new = []
-        for strategy in ("late_value", "late_power", "late_wide"):
+        for strategy in active_shadows(("late_value", "late_power", "late_wide"), str):
             bets = [c for s, c in late if s == strategy]
             count = sum(1 for r in shadow if r["strategy"] == strategy and r["date"] == day)
             rows_ = shadow_rows(day, [(strategy, [c]) for c in bets])
@@ -1546,7 +1553,7 @@ SHADOW_NAMES = {
     "value_ticket": "Value ticket at the best bookmaker price",
     "value_single": "Value singles at the best bookmaker price",
     "kaunitz_single": "Kaunitz singles (best price far above the average)",
-    "late_value": "Late value singles (best price minutes before kick-off)",
+    "late_value": "RETIRED 30 Nov. Late value singles (best price minutes before kick-off)",
     "late_power": "Late tax-proof singles, power chance (best price minutes before kick-off)",
     "late_wide": "Late wide favourites: fav_wide rule minutes before kick-off (to 2.00, chance 60%+, best price)",
     "actual_best": "The real ticket at the best bookmaker price (price shopping)",
@@ -1572,8 +1579,8 @@ SHADOW_NAMES = {
     "lead_ticket": "Lead-book ticket: the moneyline-only ticket, chances moved towards BetOnline and the exchanges (no AI)",
     "lead_ticket_best": "Lead-book ticket at the best bookmaker prices (no AI)",
     "late_sweep": "Kick-off sweep: late tax-proof singles in other leagues' busiest slots",
-    "late_ticket": "Late ticket: the ticket rule minutes before kick-off (no AI, average price)",
-    "late_ticket_best": "Late ticket at the best bookmaker prices (no AI)",
+    "late_ticket": "RETIRED 30 Nov. Late ticket: the ticket rule minutes before kick-off (no AI, average price)",
+    "late_ticket_best": "RETIRED 30 Nov. Late ticket at the best bookmaker prices (no AI)",
     "late_floor": "Late low-floor ticket: floor_ticket rule minutes before kick-off (1-2 moneyline favourites, total odds 1.60-2.50, best price)",
 }
 
@@ -2430,6 +2437,21 @@ def valid_combo(legs):
             and CONFIG["min_total_odds"] <= round(odds, 2) <= CONFIG["max_total_odds"])
 
 
+RETRY_HINT = ("\n\nA first attempt came back with no information at all. Run web searches "
+              "now before answering: search each team's name with \"injury report\", "
+              "\"last game result\" and \"standings\", and search the match with "
+              "\"preview\". A start time after midnight in Skopje can be the previous day "
+              "where the match is played, so search both dates. Report only what the "
+              "searches show.")
+
+
+def research_empty(text):
+    """True when a research reply says it found nothing (DATA QUALITY: NONE). Such matches
+    tend to get a RISKY verdict for lack of news, not for a reason against the bet, and only
+    one RISKY leg is allowed on the ticket (30 Nov: 3 of 12 matches, one of them on it)."""
+    return bool(re.search(r"DATA QUALITY\W*NONE\b", text or "", re.IGNORECASE))
+
+
 def ai_pick(cands, today):
     """Let Gemini research the shortlist and choose the ticket.
 
@@ -2445,10 +2467,18 @@ def ai_pick(cands, today):
     day = f"{today:%A %d %B %Y, %H:%M}"
     # One search-backed call per match: a single call for all of them only covers a few.
     template = (ROOT / "prompts" / "research.txt").read_text()
-    notes, found = [], 0
+    notes, found, retries = [], 0, []
     for event_id in dict.fromkeys(c["event_id"] for c in short.values()):
         part = {i: c for i, c in short.items() if c["event_id"] == event_id}
-        text = gemini(template.format(today=day, candidates=describe(part)), search=True)
+        prompt = template.format(today=day, candidates=describe(part))
+        text = gemini(prompt, search=True)
+        if text and research_empty(text) and len(retries) < CONFIG.get("research_retry_none", 0):
+            time.sleep(7)
+            again = gemini(prompt + RETRY_HINT, search=True)
+            better = bool(again) and not research_empty(again)
+            retries.append({"event_id": event_id, "recovered": better})
+            if better:
+                text = again
         found += bool(text)
         notes.append(text or f"IDs {', '.join(map(str, part))}: NO RESEARCH AVAILABLE. "
                              "Data quality: NONE.")
@@ -2457,6 +2487,7 @@ def ai_pick(cands, today):
         return None
     research = "\n\n".join(notes)
     RESEARCH["notes"] = research
+    RESEARCH["research_retries"] = retries
     scouted_only = {c["event_id"] for c in shortlist(cands, math_tickets=0).values()}
     RESEARCH["math_added"] = [e for e in dict.fromkeys(c["event_id"] for c in short.values())
                               if e not in scouted_only]
@@ -2735,6 +2766,7 @@ def run(now=None, force=False, resend=False, preview=False):
                                      else None, ticket, wide=wide_candidates())
         except Exception as exc:  # the experiment must never stop the daily ticket
             print(f"Shadow tickets failed: {exc}")
+        shadows = active_shadows(shadows)
         SHADOW_TODAY[:] = shadows
         if not preview:
             try:

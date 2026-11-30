@@ -34,6 +34,8 @@
   ],
   "ai_shortlist": 12,
   "ai_shortlist_math_tickets": 2,
+  "retired_shadows": ["late_value", "late_ticket", "late_ticket_best"],
+  "research_retry_none": 3,
   "skip_keys_containing": [
     "preseason",
     "summer_league",

@@ -499,8 +499,168 @@ def ticket_joint_calibration(shadow_rows, edges=(0.0, 0.30, 0.45, 0.60, 0.75, 1.
     return out
 
 
+def closing_calibration(shadow_rows, closing_rows, edges=(0.0, 0.45, 0.70, 1.01)):
+    """Do closing chances predict results? The scoreboard ranks strategies by win chance at
+    close, so this checks that yardstick against what happened. Late strategies are left out
+    (their own price stands in for the close). Legs are counted once each; tickets once per
+    day and set of legs, because strategies share them. Returns None without data, else
+    {"legs": (n, won, expected), "tickets": (...), "bands": [(lo, hi, n, won, expected)]}."""
+    import scoreboard
+    fair = scoreboard.closing_fair(closing_rows)
+    bets = {}
+    for r in shadow_rows:
+        if not r["strategy"].startswith("late_"):
+            bets.setdefault(r["shadow_id"], []).append(r)
+    legs, tickets = {}, {}
+    for items in bets.values():
+        live = [l for l in items if l["result"] != "void"]
+        keys, chances = [], []
+        for l in live:
+            key = scoreboard._key(l["event_id"], l["market"], l["sel"], l["point"])
+            hit = fair.get(key)
+            if not hit or hit[1] > scoreboard.NEAR_MINUTES:
+                break
+            keys.append(key)
+            chances.append(hit[0])
+            if l["result"] in ("won", "lost"):
+                legs[key] = (hit[0], l["result"] == "won")
+        # A ticket counts only once every leg is settled: counting it as soon as one leg
+        # has lost would over-count losses while other days are still open.
+        if live and len(keys) == len(live) and all(l["result"] in ("won", "lost") for l in live):
+            chance = 1.0
+            for p in chances:
+                chance *= p
+            tickets[(live[0]["date"], frozenset(keys))] = (
+                chance, all(l["result"] == "won" for l in live))
+    if not legs:
+        return None
+
+    def total(values):
+        values = list(values)
+        return len(values), sum(w for _, w in values), sum(p for p, _ in values)
+
+    bands = [(lo, hi) + total(v for v in legs.values() if lo <= v[0] < hi)
+             for lo, hi in zip(edges, edges[1:])]
+    return {"legs": total(legs.values()), "tickets": total(tickets.values()),
+            "bands": [b for b in bands if b[2]]}
+
+
+def _events_from_snapshot(path, power_after=60):
+    """The archived feed of one day (data/odds) back in the Odds API's shape, without
+    matches already starting within power_after minutes of the fetch."""
+    import datetime as dt
+    with gzip.open(path, "rt") as fh:
+        data = json.load(fh)
+
+    def when(text):
+        return dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+    try:
+        earliest = when(data["fetched"]) + dt.timedelta(minutes=power_after)
+    except (KeyError, ValueError):
+        earliest = None
+    events = {}
+    for e in data.get("events", []):
+        if earliest and e.get("start") and when(e["start"]) < earliest:
+            continue
+        events[e["id"]] = {
+            "id": e["id"], "sport_key": e.get("sport_key", ""), "home_team": e.get("home"),
+            "away_team": e.get("away"), "commence_time": e.get("start"),
+            "bookmakers": [{"key": book, "markets": [
+                {"key": market, "outcomes": [
+                    dict({"name": n, "price": price},
+                         **({} if point is None else {"point": point}))
+                    for n, point, price in outcomes]}
+                for market, outcomes in markets.items()]}
+                for book, markets in e.get("books", {}).items()]}
+    return list(events.values())
+
+
+def odds_floor_menu(odds_dir, floors=(1.3, 1.6, 2.0, 2.5), span=1.4):
+    """What each minimum total price costs in success rate (the owner's setting).
+
+    Every archived day is replayed with the live ticket rule (match-winner bets only, best
+    expected return after tax, no AI) for total odds from the floor to floor x span (2.5 to
+    3.5 today), at the average price and at the best listed price. The chance is the
+    morning sharp (power-method) chance, so it flatters a little: favourites picked in the
+    morning have tended to lose up to about a point per leg by kick-off. Only days on which
+    every floor finds a ticket are compared. Returns [(floor, ceiling, price, days, legs,
+    odds, win chance, return after tax)]."""
+    import bot
+    events_by_day = []
+    for path in sorted(Path(odds_dir).glob("*.json.gz")):
+        cands = []
+        for event in _events_from_snapshot(path):
+            cands += [c for c in bot.candidates_from_event(event) if c["market"] == "h2h"]
+        events_by_day.append(cands)
+    saved = bot.CONFIG["min_total_odds"], bot.CONFIG["max_total_odds"]
+    out = []
+    try:
+        for label, key in (("average", "odds"), ("best", "best_odds")):
+            found = []
+            for cands in events_by_day:
+                day = {}
+                for floor in floors:
+                    bot.CONFIG["min_total_odds"] = floor
+                    bot.CONFIG["max_total_odds"] = round(floor * span, 2)
+                    day[floor] = bot.build_taxed_ticket(cands, odds_key=key)
+                if all(day.values()):
+                    found.append(day)
+            if not found:
+                continue
+            for floor in floors:
+                chances, odds, legs, returns = [], [], [], []
+                for day in found:
+                    t = day[floor]
+                    chance, total = 1.0, 1.0
+                    for leg in t["legs"]:
+                        chance *= leg["power_prob"]
+                        total *= leg["odds"]
+                    chances.append(chance)
+                    odds.append(total)
+                    legs.append(len(t["legs"]))
+                    returns.append(bot.taxed_return(chance, total))
+                n = len(found)
+                out.append((floor, round(floor * span, 2), label, n, sum(legs) / n,
+                            sum(odds) / n, sum(chances) / n, sum(returns) / n))
+    finally:
+        bot.CONFIG["min_total_odds"], bot.CONFIG["max_total_odds"] = saved
+    return out
+
+
+def success_rate_markdown(menu=None, check=None):
+    out = []
+    if menu:
+        out += ["## Success rate against the minimum total price", "",
+                "Each archived day replayed with the ticket rule on match-winner bets (no AI), "
+                "for total odds in the range shown (your setting today is 2.50 to 3.50). Win "
+                "chance is the morning sharp chance, so the real figure is likely a little "
+                "lower. Return after tax is per ticket (below 0 loses money) and is "
+                "flattered more than the win chance, most of all at the best price: prices "
+                "that look good in the morning tend to look less good by kick-off (the "
+                "scoreboard's figures at closing prices are the stricter ones).", "",
+                "| Total odds | Price | Days | Mean legs | Mean odds | Win chance | Return after tax |",
+                "|---|---|---|---|---|---|---|"]
+        out += [f"| {lo:.2f}-{hi:.2f} | {price} | {n} | {legs:.1f} | {odds:.2f} | "
+                f"{p * 100:.0f}% | {r * 100:+.1f}% |"
+                for lo, hi, price, n, legs, odds, p, r in menu]
+        out.append("")
+    if check:
+        (ln, lw, le), (tn, tw, te) = check["legs"], check["tickets"]
+        out += ["## Do closing chances predict results? (the win-rate yardstick)", "",
+                f"Bets with a price within an hour of kick-off, late strategies left out: "
+                f"{ln} different legs won {lw} times against {le:.1f} expected; {tn} different "
+                f"fully settled tickets won {tw} against {te:.1f} (tickets share legs, so they "
+                "are not independent).", "",
+                "| Leg chance at close | Legs | Won | Expected |", "|---|---|---|---|"]
+        out += [f"| {lo * 100:.0f}-{min(hi, 1) * 100:.0f}% | {n} | {w} | {e:.1f} |"
+                for lo, hi, n, w, e in check["bands"]]
+        out.append("")
+    return out
+
+
 def markdown(ai, lead, gng=None, sim=None, mb=None, cal=None, leaders=None, joint=None,
-             moves=None):
+             moves=None, menu=None, check=None):
     out = ["# Standing audits", "", "Built by audit.py from recorded data; nothing here changes "
            "a recorded result.", ""]
     if gng:
@@ -513,6 +673,7 @@ def markdown(ai, lead, gng=None, sim=None, mb=None, cal=None, leaders=None, join
                 f"runs end below the start and {sim['p_broke']*100:.0f}% fall under the minimum stake "
                 "(cannot place another ticket). Small sample, so read it as a rough guide to the "
                 "size of the swings, not a forecast.", ""]
+    out += success_rate_markdown(menu, check)
     if mb:
         out += ["## Which bet types pay after tax?", "",
                 "Settled picks at the average price, flat stake, after the tax. Handicaps and "
@@ -641,7 +802,18 @@ def write(data_dir=None, ai_weight=0.2):
                                        _read(data_dir / "shadow.csv"), power_devig)
     except Exception:  # noqa: BLE001 - optional
         moves = None
-    text = markdown(ai, lead, gng, sim, mb, cal, leaders, joint, moves)
+    menu = None
+    try:
+        menu = odds_floor_menu(data_dir / "odds")
+    except Exception:  # noqa: BLE001 - optional
+        menu = None
+    check = None
+    try:
+        check = closing_calibration(_read(data_dir / "shadow.csv"),
+                                    _read(data_dir / "closing.csv"))
+    except Exception:  # noqa: BLE001 - optional
+        check = None
+    text = markdown(ai, lead, gng, sim, mb, cal, leaders, joint, moves, menu, check)
     (data_dir / "audit.md").write_text(text)
     return ai, lead, text
 

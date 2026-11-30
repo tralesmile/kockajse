@@ -16,6 +16,7 @@ bot.CLOSING_BUDGET_PATH = tmp / "closing_budget.json"
 bot.ODDS_USAGE_PATH = tmp / "odds_credits.json"
 bot.CONFIG.update(late_ticket_window_minutes=90, late_ticket_min_events=3,
                   late_sweep_credits_per_day=0, max_closing_credits_per_day=20)
+bot.CONFIG["retired_shadows"] = []  # all three are built and logged first; retirement below
 bot.write_picks([])
 bot.write_shadow([])
 
@@ -113,4 +114,9 @@ scored = [b for b in scoreboard.score_bets(bot.read_shadow(), [], 0.15)
 assert len(scored) == 3 and all(b["xroi"] is not None for b in scored), scored
 assert "late_ticket" in bot.SHADOW_NAMES and "late_ticket_best" in bot.SHADOW_NAMES
 
+# retired strategies (30 Nov) are no longer logged; late_floor still is
+bot.CONFIG["retired_shadows"] = ["late_ticket", "late_ticket_best"]
+bot.write_shadow([])
+assert bot.log_late_tickets(events, NOW) == 1
+assert {r["strategy"] for r in bot.read_shadow()} == {"late_floor"}
 print("late ticket tests passed")
