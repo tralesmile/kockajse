@@ -1,25 +1,25 @@
 {
-  "when": "2026-11-29T07:05:30Z",
+  "when": "2026-11-30T07:05:30Z",
   "ai_log": [
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 123s, 1764 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 24s, 4633 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 21s, 3760 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 15s, 5337 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 23s, 11149 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 15s, 3123 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 27s, 9505 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 5s, 1226 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 14s, 4766 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 13s, 3584 chars",
-    "research (gemini-2.5-flash, key 1): ok on attempt 1, 26s, 11142 chars",
-    "research (gemini-2.5-flash, key 1) attempt 1 failed: HTTP Error 429: Too Many Requests {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-2.5-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 47m26.242965054s.\",\n    \"status\": \"RESOURCE_EXHAU",
-    "research (gemini-2.5-flash, key 2): ok on attempt 1, 16s, 7100 chars",
-    "research (gemini-2.5-flash, key 2): ok on attempt 1, 22s, 11074 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 104s, 2520 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 5s, 1502 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 14s, 4127 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 17s, 4877 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 7s, 1610 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 22s, 8713 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 25s, 9045 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 26s, 11399 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 17s, 5333 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 16s, 5284 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 14s, 3821 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 25s, 10685 chars",
+    "research (gemini-2.5-flash, key 1): ok on attempt 1, 29s, 3907 chars",
     "decision (gemini-3.8-flash, key 1) attempt 1 failed: HTTP Error 503: Service Unavailable {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
-    "decision (gemini-3.8-flash, key 1) attempt 2 failed: The read operation timed out ",
+    "decision (gemini-3.8-flash, key 1) attempt 2 failed: HTTP Error 503: Service Unavailable {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
     "decision (gemini-3.8-flash, key 2) attempt 1 failed: HTTP Error 503: Service Unavailable {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
     "decision (gemini-3.8-flash): busy 3 times, trying the next model",
-    "decision (gemini-3.6-flash, key 1): ok on attempt 1, 56s, 9485 chars"
+    "decision (gemini-3.6-flash, key 1) attempt 1 failed: HTTP Error 503: Service Unavailable {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+    "decision (gemini-3.6-flash, key 1): ok on attempt 2, 56s, 9129 chars"
   ],
-  "odds_requests_left": 412
+  "odds_requests_left": 338
 }
