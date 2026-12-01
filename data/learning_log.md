@@ -1426,3 +1426,15 @@ To measure next: (1) max_chance v actual by win chance at close (how much the AI
 legs as a side test first); (2) tight_ticket switch rule, old_shortlist kill rule, research_retries; (3) price sanity table stays "ok"; (4) lead-gap slope (38 out of sample, +0.39 +- 0.51).
 Next different strategies: quiet-day favourites (test on history when reachable); NHL/NFL as extra leagues (needs a margin check first).
 
+
+## 2026-12-01 (evening review): nothing new settled; busy-day idea tested and dropped; no code change
+
+Measured: no new results since the morning review (ticket 54 open; ticket 53 won); only closing-price commits arrived. Credits 466/500/500/500 after the monthly reset. All 38 test files pass.
+Tested: do favourites underperform on busy days (Ypder12's same-day parlay finding)? Settled h2h favourites (sharp chance 55%+): 116 of 154 won (75.3% v 69.9% expected) on days with up to 10 events;
+only 9 on days with 11-20: no penalty visible, too thin to say more. By sport: football 74.4% v 67.3% (78), basketball 72.1% v 71.1% (68), handball 8 of 8, tennis 7 of 9: noise.
+Ideas considered (8): busy-day penalty (dropped), quiet-day favourites (needs history), price-move-shrunk chance (needs data), sport calibration (noise), abstention below a daily win-chance floor
+(new, needs owner's agreement), double-chance hedges (previously rejected), two-run Gemini ensembling (quota), calibration-based selection (already our method).
+Researched: georgedouzas/sports-betting, the 2024 accuracy-v-calibration paper (supports choosing by calibration, as the bot does), sabiscore, BetEdge: no new selection rule.
+LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60%; real ticket 36%. Return after tax: late_wide -2.1% and banker -2.2% best; NOTHING beats the tax.
+Changed: IDEAS.md and this log only; the bot and CHANGES.md are untouched (nothing settled since this morning, so a further change could not be measured).
+To measure next: max_chance v actual, tight_ticket switch rule, old_shortlist kill rule, research_retries, lead-gap slope. Next different strategy: daily-floor abstention shadow.

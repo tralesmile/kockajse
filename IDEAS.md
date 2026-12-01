@@ -498,6 +498,18 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
   how often code overrides the AI; ticket hit rate against win_prob. The "ai_own" shadow now
   settles the AI's own choice next to it.
 
+## New (added 1 Dec evening review; impact/confidence/effort)
+- [DROPPED 1 Dec] Busy-day congestion penalty for favourites (from Ypder12's same-day parlay finding; 3/1/2): settled h2h favourites (sharp chance 55%+) on days with 10 or fewer
+  events won 116 of 154 (75.3%) v 69.9% expected; days with 11-20 events 6 of 9 (too few). No sign of a busy-day penalty; too few busy days to test further.
+- Quiet-day favourites only (3/2/3, waits for history mirror, which this session cannot reach). Price-move-shrunk chance for leg choice (3/2/3, waits for closing data volume).
+- Sport-calibration of favourites: football favourites 74.4% v 67.3% expected (78), basketball 72.1% v 71.1% (68), handball 8/8: nothing exploitable, noise at these sizes (2/1/1).
+- Conformal-style abstention: skip a day when the best ticket's joint chance is below a threshold (unconventional, from selective prediction; 2/2/2): raises the win rate only by
+  not betting, so it needs the owner's agreement; log as a shadow "abstain" when a day-level win-chance floor is chosen (new).
+- Hedged double-chance legs for football favourites (3/2/3): the 24 Nov DNB drop and the double chance -9.9% table suggest the margin cancels the gain; not retried without new evidence.
+- Ensembling 2 Gemini runs at temperature 0.7 (self-consistency; 2/2/3): Gemini quota (20 search requests a day per key) makes it costly; the AI shift already adds nothing (Brier -3.4 +- 1.8 x0.0001).
+- Sources looked at: sports-betting toolbox (georgedouzas, https://georgedouzas.github.io/sports-betting), "ML for sports betting: accuracy or calibration?" (Machine Learning with Applications 2024,
+  calibration-based selection beat accuracy-based selection), sabiscore and BetEdge repos (only titles read). Nothing there is a rule that raises hit rate out of sample beyond what we run.
+
 ## New
 
 - [BUILT 13 Nov, audit] Calibration by chance band (modelling, 2/2/1): slope 1.31, 75%+ favourites +8.4
