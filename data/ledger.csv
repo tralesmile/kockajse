@@ -51,3 +51,4 @@ ticket_no,date,picks,total_odds,stake,result,payout,tax,net_profit,bankroll_afte
 50,2026-11-27,VfL Gummersbach v HC Erlangen: VfL Gummersbach to win @1.27 (won) | Bergischer HC v THW Kiel: THW Kiel to win @1.2 (won) | Werder Bremen v Borussia Monchengladbach: Werder Bremen to win @1.7 (lost),2.59,100,lost,0.0,0.0,-100,-596.1,paper
 51,2026-11-28,Frosinone v Parma: Frosinone to win @1.41 (won) | Rosenborg v Molde: Rosenborg to win @1.8 (won),2.54,100,won,254.0,23.1,130.9,-465.2,paper
 52,2026-11-29,TVB Stuttgart v SG Flensburg-Handewitt: SG Flensburg-Handewitt to win @1.31 (won) | MT Melsungen v HSV Hamburg: MT Melsungen to win @1.29 (won) | Toronto Raptors v Denver Nuggets: Denver Nuggets to win @1.58 (lost),2.67,100,lost,0.0,0.0,-100,-565.2,paper
+53,2026-11-30,Lillestrom v HamKam: Lillestrom to win @1.58 (won) | Sacramento Kings v New Orleans Pelicans: New Orleans Pelicans to win @1.69 (won),2.67,100,won,267.0,25.05,141.95,-423.25,paper
