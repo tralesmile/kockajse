@@ -1,12 +1,12 @@
 {
-  "measured": "2026-12-01T07:17:03+00:00",
+  "measured": "2026-12-01T07:53:13+00:00",
   "private": false,
   "cycle_start": "2026-12-01",
-  "minutes": 38,
-  "closing_today": 26,
+  "minutes": 75,
+  "closing_today": 63,
   "day": "2026-12-01",
   "per_workflow": {
-    "Closing prices": 26,
+    "Closing prices": 63,
     "Daily ticket": 12
   }
 }
