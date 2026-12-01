@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-01: fixed a handball pricing mistake that made weak bets look like good value
+
+- The sharp bookmaker (Pinnacle) priced handball without a draw, and under its rules you get your stake back on a draw. All other bookmakers in the price data price the draw. The bot read Pinnacle's figure as the chance to win, so on 23 matches it rated favourites about 5 points too high on average (76% instead of about 70%).
+- Because of this, normal handball prices looked like unusually good value. Five such picks were on your tickets on 22, 27 and 29 November. All five won (those three tickets lost on other picks), but they were rated 6 to 7 points too high. From the next run handball is judged like other sports, so expect fewer handball picks. Other sports are not affected.
+- This also removes the best news so far. The late favourite singles that seemed to beat the tax (+1.5%) now show -3.0%, and the extra kick-off checks go from +4.4% to -2.7%. No strategy beats the tax, so paper mode should stay on. Your recorded results are unchanged; only the reports correct the old figures.
+- Your ticket's expected win rate is still about 36%. The 27 November change still looks helpful on corrected prices. The benefit of keeping total odds near 2.50 looks smaller without AI ratings (about 0.4 points instead of 0.9); with them it is still about 0.9.
+- New side test "max_chance": the most likely ticket from every match the bot fetched, without AI, to show how much win rate the AI's list and rejections cost. It uses a few more price requests. I also added a standing check that flags a sport whose prices look too good to be true.
+
 ## 2026-11-30 (evening): a new test with total odds kept close to 2.50
 
 - You want the ticket to win as often as possible. Your ticket may have total odds from 2.50 to 3.50, and when it goes higher than needed, it mostly wins less often without a reliably better return: the extra value seen in the morning tends to fade by kick-off.

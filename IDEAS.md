@@ -6,6 +6,19 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ## Live or measuring
 
+- [BUILT 1 Dec, BUG FIX, live] handball draw: Pinnacle's two-way handball price voids a draw and was read as the chance to win (about 6 points too high on favourites), creating false "value"
+  that the ticket and the late singles chased (data/maths, 5/5/2). Fixed in candidates_from_event; old rows corrected on read (draw_void.py). It removed the apparent after-tax leaders
+  (late_power -3.0%, kick-off sweep -2.7%). Lesson: a sport whose price x sharp chance is near or above 1 is a data error until proven otherwise.
+- [BUILT 1 Dec, audit; unconventional: a reconciliation-break control, as in trading operations] price sanity table by sport in audit.md (measurement, 4/4/1).
+- [BUILT 1 Dec, shadow max_chance] most likely moneyline ticket from every fetched match, total 2.50-2.65, no AI (selection, 3/3/2): the success-rate ceiling under the owner's floor.
+  Judge by win chance at close against actual and h2h_ticket; if actual trails by over 2 points after about 15 days, side-test maths legs without the AI veto.
+- Brainstorm 1 Dec (impact/confidence/effort). TESTED, NOT CHANGED: ai_weight 0 and/or dropping the verdict rules (AI workflow, 2/3/1; the ~800-pick trigger is passed at 1,253; replay shows no
+  success-rate gain: -0.2 +- 0.3 points). DROPPED: Kalshi/Polymarket as a second fair price (data, 2/3/3; public tests show no better than Pinnacle). NOT BUILT: NHL/NFL as extra leagues to widen
+  the board (leagues, 2/2/3; credits, margins unknown); quiet-day favourite filter (unconventional, 2/1/2; post hoc in the source, needs history); skip days with a low ticket chance (timing,
+  2/2/1; ticket chances hardly differ between days); handball draw-no-bet as a bet type (2/1/2; no soft DNB prices in the feed); Shin de-vig (maths, 1/2/2; power already calibrated on football);
+  unconventional: invariant tests across markets (double chance at least the win price, as data-engineering gates, 3/3/2) beyond the sanity table.
+- [EVIDENCE REVISED 1 Dec] tight_ticket: no-AI ceiling gain +0.90 -> +0.38 points after the handball fix; with AI verdicts +0.9 (power). 27 Nov maths matches: still positive.
+
 - [BUILT 30 Nov evening, shadows tight_ticket / tight_ticket_best; unconventional: the "optimizer's curse" from decision analysis (Smith and Winkler 2006)] cap the live
   rule's total odds at 2.65, full range when nothing allowed fits (selection, 3/3/2). Live replay with the AI's verdicts, 28 days, average price: differs 8 days; win chance +0.55 +- 0.27
   (morning power), +0.71 +- 0.34 (price-move corrected), +0.84 +- 0.35 (consensus); corrected return -0.22 +- 0.24; won 13 v 14 of 26 settled. Best price: +1.2..+1.4, return level.

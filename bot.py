@@ -252,6 +252,39 @@ def power_devig(prices):
     return [x / total for x in out]
 
 
+def h2h_standard(event):
+    """What the match-winner market of this event normally offers, and its draw chance.
+
+    Returns (outcome names quoted by most bookmakers, (proportional, power) draw chance
+    among them or None). On 1 Dec every handball match had Pinnacle quoting two outcomes
+    and all other books three. Pinnacle voids a two-way bet on a draw (General Rule 8), so
+    its 76% for a handball favourite meant about 70% to win, and the soft books' 1X2 prices
+    looked like value. A tie in the count goes to the set with more outcomes."""
+    quotes = []
+    for book in event.get("bookmakers", []):
+        for market in book.get("markets", []):
+            outs = [o for o in market.get("outcomes", []) if o.get("price", 0) > 1]
+            if market.get("key") == "h2h" and len(outs) >= 2:
+                quotes.append(outs)
+    if not quotes:
+        return None, None
+    counts = {}
+    for outs in quotes:
+        names = frozenset(o["name"] for o in outs)
+        counts[names] = counts.get(names, 0) + 1
+    standard = max(counts, key=lambda names: (counts[names], len(names)))
+    if "Draw" not in standard:
+        return set(standard), None
+    props, pows = [], []
+    for outs in quotes:
+        if frozenset(o["name"] for o in outs) != standard:
+            continue
+        i = next(i for i, o in enumerate(outs) if o["name"] == "Draw")
+        props.append((1 / outs[i]["price"]) / sum(1 / o["price"] for o in outs))
+        pows.append(power_devig([o["price"] for o in outs])[i])
+    return set(standard), (sum(props) / len(props), sum(pows) / len(pows))
+
+
 def candidates_from_event(event, strict=True, max_odds=None, min_odds=None):
     """Turn one event into candidate bets with a fair chance for each.
 
@@ -289,6 +322,19 @@ def candidates_from_event(event, strict=True, max_odds=None, min_odds=None):
         if bkey not in EXCHANGES:
             g["offers"].append((price, bkey))
 
+    def add_draw_void(market_sel, prob, ppow):
+        """A two-way price of a three-way match: only its sharp and lead-book chances are
+        used (never its price, which is for a different bet)."""
+        g = groups.setdefault(market_sel, {"probs": [], "pows": [], "prices": [], "sharp": {},
+                                           "sharp_pow": {}, "lead": [], "offers": []})
+        if bkey in LEAD_BOOKS:
+            g["lead"].append(ppow)
+        if bkey in SHARP_BOOKS:
+            g["sharp"][bkey] = prob
+            g["sharp_pow"][bkey] = ppow
+
+    standard, draw = h2h_standard(event)
+
     for book in event.get("bookmakers", []):
         bkey = book.get("key", "")
         for market in book.get("markets", []):
@@ -300,6 +346,16 @@ def candidates_from_event(event, strict=True, max_odds=None, min_odds=None):
             price = {o["name"]: o["price"] for o in outs}
             pw = dict(zip([o["name"] for o in outs], power_devig([o["price"] for o in outs])))
             if market["key"] == "h2h":
+                if standard and set(fair) != standard:
+                    # No draw price where the draw is normally priced: the stake comes back
+                    # on a draw, so its chances are "win if there is no draw". Times the
+                    # chance of no draw they are the chance to win. Any other set of
+                    # outcomes is a different bet and is left out.
+                    if draw and set(fair) == standard - {"Draw"}:
+                        for name in fair:
+                            add_draw_void(("h2h", name, None), fair[name] * (1 - draw[0]),
+                                          pw[name] * (1 - draw[1]))
+                    continue
                 for name in fair:
                     add("h2h", name, None, fair[name], price[name], pw[name])
                 if len(outs) == 3 and {home, away, "Draw"} <= set(fair):
@@ -882,9 +938,16 @@ def settle_picks(now):
     write_picks(rows)
 
 
+def for_report(rows, kind):
+    """Logged rows as reports must read them (old handball chances corrected, see
+    draw_void.py). Only for reading: never write these back to the logs."""
+    import draw_void
+    return draw_void.correct(rows, kind, STATE_PATH.parent / "odds")
+
+
 def scorecard_html():
     """How the AI's judgements compare with what actually happened."""
-    rows = [r for r in read_picks() if r["result"] in ("won", "lost")]
+    rows = [r for r in for_report(read_picks(), "picks") if r["result"] in ("won", "lost")]
     if len(rows) < 10:
         return (f"<h3>AI scorecard</h3><p>{len(rows)} judged picks settled so far; the "
                 "scorecard starts at 10.</p>")
@@ -983,7 +1046,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "actual", "likely_ticket", "tax_best", "tax_market", "veto_ticket",
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
-                   "tight_ticket", "tight_ticket_best")
+                   "tight_ticket", "tight_ticket_best", "max_chance")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1500,7 +1563,7 @@ def capture_closing(now=None, window_minutes=None):
 def clv_html():
     """Closing line value summary for the email: the earliest sign of a real edge."""
     latest = {}
-    for r in read_closing():
+    for r in for_report(read_closing(), "closing"):
         if r.get("clv"):
             key = bet_key(r["event_id"], r["market"], r["sel"], r["point"]) + (r.get("source") or "pick",)
             if key not in latest or float(r["minutes_before"]) < float(latest[key]["minutes_before"]):
@@ -1548,6 +1611,7 @@ SHADOW_FIELDS = ["date", "strategy", "shadow_id", "event_id", "sport_key", "matc
                  "result", "score"]
 SHADOW_NAMES = {
     "actual": "The real paper ticket",
+    "max_chance": "Highest win chance ticket: any fetched match, total odds near the minimum (no AI)",
     "market": "Market only (most likely ticket, no AI)",
     "ai_own": "The AI's own ticket",
     "edge_first": "Best expected return within the AI's verdicts",
@@ -1736,6 +1800,40 @@ def build_floor_ticket(cands, min_total=None, max_total=None, min_chance=None, m
                         book=c["best_book"]) for c in best), key=lambda c: c["start"])
 
 
+def build_max_chance_ticket(cands, odds_key="odds"):
+    """The most likely allowed ticket from every fetched match: moneyline legs, total odds
+    from the minimum up to the "tight" cap (the full range only when nothing fits), highest
+    joint power chance, ties to the better taxed return. No AI and no shortlist, so it
+    shows how high the success rate can go under the owner's odds limits."""
+    pool = []
+    for c in cands:
+        prob, odds = c.get("power_prob"), c.get(odds_key)
+        if (c.get("market") == "h2h" and prob and odds
+                and CONFIG["min_leg_odds"] <= odds <= CONFIG["max_leg_odds"]):
+            pool.append(dict(c, odds=odds, _p=prob))
+    # With the total price fixed near the minimum, the legs that win most often for what
+    # they pay (chance x price) give the most likely ticket.
+    pool = sorted(pool, key=lambda c: c["_p"] * c["odds"], reverse=True)[:40]
+    cap = CONFIG.get("tight_max_total_odds") or CONFIG["max_total_odds"]
+    for ceiling in (cap, CONFIG["max_total_odds"]):
+        best, best_key = None, None
+        for size in range(1, CONFIG["max_legs"] + 1):
+            for combo in itertools.combinations(pool, size):
+                if len({c["event_id"] for c in combo}) < size:
+                    continue
+                odds = math.prod(c["odds"] for c in combo)
+                if not CONFIG["min_total_odds"] <= round(odds, 2) <= ceiling:
+                    continue
+                prob = math.prod(c["_p"] for c in combo)
+                key = (round(prob, 4), taxed_return(prob, odds))
+                if best_key is None or key > best_key:
+                    best, best_key = combo, key
+        if best:
+            return sorted(({k: v for k, v in c.items() if k != "_p"} for c in best),
+                          key=lambda c: c["start"])
+    return None
+
+
 def shadow_tickets(cands, short=None, ticket=None, wide=None):
     """Today's shadow tickets as (strategy, legs); each leg has odds and the bookmaker.
 
@@ -1822,6 +1920,14 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
         if t:
             out.append(("old_shortlist", [dict(l, book="average", sharp=l.get("sharp_power"))
                                           for l in t["legs"]]))
+    # "max_chance" (1 Dec review): the success-rate benchmark. It looks at every fetched
+    # match, not only the AI's leagues; a leg elsewhere costs score and closing-price
+    # credits (about one more league a day on the replayed days), so there is no
+    # best-price twin.
+    legs = build_max_chance_ticket(cands)
+    if legs:
+        out.append(("max_chance", [dict(l, book="average", sharp=l.get("sharp_power"))
+                                   for l in legs]))
     # "lead_ticket" (26 Nov evening review): the twin of h2h_ticket with one difference, the chance
     # used to choose: Pinnacle's power chance moved towards the lead books (lead_prob). fair_chance
     # stays Pinnacle's, so the audit can see whether the chosen legs shorten by the close.
@@ -1993,7 +2099,7 @@ def settle_shadow(now):
 
 def shadow_summary(rows=None):
     """Settled shadow tickets per strategy: count, won, profit after tax at the paper stake."""
-    rows = read_shadow() if rows is None else rows
+    rows = for_report(read_shadow(), "shadow") if rows is None else rows
     tickets = {}
     for r in rows:
         tickets.setdefault((r["strategy"], r["shadow_id"]), []).append(r)

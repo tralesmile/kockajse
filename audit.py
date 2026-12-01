@@ -462,7 +462,7 @@ TICKET_STRATEGIES = ("actual", "actual_best", "ai_own", "market", "tax_best", "t
                      "power_ticket", "h2h_ticket", "h2h_ticket_best", "lead_ticket", "lead_ticket_best",
                      "floor_ticket", "late_floor",
                      "old_shortlist", "banker_double", "late_ticket", "late_ticket_best", "veto_ticket", "veto_ticket_best",
-                     "prev_rule", "tight_ticket", "tight_ticket_best")
+                     "prev_rule", "tight_ticket", "tight_ticket_best", "max_chance")
 
 
 def ticket_joint_calibration(shadow_rows, edges=(0.0, 0.30, 0.45, 0.60, 0.75, 1.01), min_n=5):
@@ -736,6 +736,45 @@ def success_rate_markdown(menu=None, check=None):
     return out
 
 
+# A favourite's average price times the sharp chance is below 1 by the bookmakers' margin
+# (about 0.95-0.97 in soccer, basketball and tennis). Above this the two prices are probably
+# for different bets: handball read 1.03 until 1 Dec (Pinnacle voids a draw, the others
+# price it).
+SANITY_LIMIT = 0.995
+
+
+def price_sanity(odds_dir, min_matches=8):
+    """Per sport over the archived prices (each match once, favourites at odds up to 2.00):
+    the mean of average price x Pinnacle's chance. Returns [(sport, matches, mean, flag)]."""
+    import bot
+    seen, groups = set(), {}
+    for path in sorted(Path(odds_dir).glob("*.json.gz")):
+        for event in _events_from_snapshot(path):
+            for c in bot.candidates_from_event(event):
+                if (c["market"] != "h2h" or c["sharp_book"] != "pinnacle"
+                        or c["power_prob"] < 0.5 or c["event_id"] in seen):
+                    continue
+                seen.add(c["event_id"])
+                groups.setdefault(c["sport"], []).append(c["odds"] * c["power_prob"])
+    return [(sport, len(v), sum(v) / len(v),
+             len(v) >= min_matches and sum(v) / len(v) > SANITY_LIMIT)
+            for sport, v in sorted(groups.items())]
+
+
+def sanity_markdown(rows):
+    if not rows:
+        return []
+    out = ["## Price sanity check by sport", "",
+           "A favourite's average price times the sharp chance should be below 1 (the "
+           f"bookmakers' margin). A sport above {SANITY_LIMIT} probably compares prices for "
+           "different bets; look at the raw prices before trusting any \"value\" there.", "",
+           "| Sport | Matches | Average price x sharp chance | Check |", "|---|---|---|---|"]
+    out += [f"| {sport} | {n} | {mean:.3f} | {'SUSPECT' if flag else 'ok'} |"
+            for sport, n, mean, flag in rows]
+    out.append("")
+    return out
+
+
 def markdown(ai, lead, gng=None, sim=None, mb=None, cal=None, leaders=None, joint=None,
              moves=None, menu=None, check=None, ceiling=None):
     out = ["# Standing audits", "", "Built by audit.py from recorded data; nothing here changes "
@@ -826,19 +865,30 @@ def markdown(ai, lead, gng=None, sim=None, mb=None, cal=None, leaders=None, join
 
 def write(data_dir=None, ai_weight=0.2):
     data_dir = Path(data_dir or ROOT / "data")
+    import draw_void
+
+    def rows(name):
+        """A log as the reports must read it: old handball chances corrected (draw_void.py)."""
+        return draw_void.correct(_read(data_dir / f"{name}.csv"), name, data_dir / "odds")
+
+    def two_way(name):
+        """Price-move audits compare Pinnacle with itself and with other books as quoted;
+        handball is left out because Pinnacle and the others price different bets there."""
+        return [r for r in _read(data_dir / f"{name}.csv")
+                if not (draw_void.is_handball(r) and r.get("market", "h2h") == "h2h")]
     try:
         from bot import power_devig
     except Exception:  # noqa: BLE001 - bot needs its environment; the AI part works without it
         power_devig = None
-    ai = ai_audit(_read(data_dir / "picks.csv"), live_weight=ai_weight)
-    lead = (book_lead_lag(data_dir / "odds", _read(data_dir / "closing.csv"), power_devig)
+    ai = ai_audit(rows("picks"), live_weight=ai_weight)
+    lead = (book_lead_lag(data_dir / "odds", two_way("closing"), power_devig)
             if power_devig else None)
     gng = None
     try:
         import scoreboard
         tax = json.loads((ROOT / "config.json").read_text())["tax_rate"]
-        stats = scoreboard.build(_read(data_dir / "shadow.csv"), _read(data_dir / "closing.csv"),
-                                 tax, None, _read(data_dir / "picks.csv"))[0]
+        stats = scoreboard.build(rows("shadow"), rows("closing"),
+                                 tax, None, rows("picks"))[0]
         gng = go_no_go(stats)
     except Exception:  # noqa: BLE001 - the readout is optional
         gng = None
@@ -851,33 +901,32 @@ def write(data_dir=None, ai_weight=0.2):
         sim = None
     mb = None
     try:
-        mb = market_breakdown(_read(data_dir / "picks.csv"),
+        mb = market_breakdown(rows("picks"),
                               json.loads((ROOT / "config.json").read_text())["tax_rate"])
     except Exception:  # noqa: BLE001 - optional
         mb = None
     cal = None
     try:
-        cal = calibration_bands(_read(data_dir / "picks.csv"),
+        cal = calibration_bands(rows("picks"),
                                 json.loads((ROOT / "config.json").read_text())["tax_rate"])
     except Exception:  # noqa: BLE001 - optional
         cal = None
     leaders = None
     try:
-        leaders = strategy_leaders(_read(data_dir / "shadow.csv"),
+        leaders = strategy_leaders(rows("shadow"),
                                    json.loads((ROOT / "config.json").read_text())["tax_rate"])
     except Exception:  # noqa: BLE001 - optional
         leaders = None
     joint = None
     try:
-        joint = ticket_joint_calibration(_read(data_dir / "shadow.csv"))
+        joint = ticket_joint_calibration(rows("shadow"))
     except Exception:  # noqa: BLE001 - optional
         joint = None
     moves = None
     try:
         if power_devig:
-            moves = price_move_signals(data_dir / "odds", _read(data_dir / "picks.csv"),
-                                       _read(data_dir / "closing.csv"),
-                                       _read(data_dir / "shadow.csv"), power_devig)
+            moves = price_move_signals(data_dir / "odds", two_way("picks"), two_way("closing"),
+                                       two_way("shadow"), power_devig)
     except Exception:  # noqa: BLE001 - optional
         moves = None
     menu = None
@@ -892,11 +941,15 @@ def write(data_dir=None, ai_weight=0.2):
         ceiling = None
     check = None
     try:
-        check = closing_calibration(_read(data_dir / "shadow.csv"),
-                                    _read(data_dir / "closing.csv"))
+        check = closing_calibration(rows("shadow"),
+                                    rows("closing"))
     except Exception:  # noqa: BLE001 - optional
         check = None
     text = markdown(ai, lead, gng, sim, mb, cal, leaders, joint, moves, menu, check, ceiling)
+    try:
+        text += "\n".join([""] + sanity_markdown(price_sanity(data_dir / "odds")))
+    except Exception:  # noqa: BLE001 - optional
+        pass
     (data_dir / "audit.md").write_text(text)
     return ai, lead, text
 

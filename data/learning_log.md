@@ -1383,3 +1383,46 @@ Changed: bot.py shadows tight_ticket and tight_ticket_best (config tight_max_tot
 
 To measure next: tight_ticket v actual on differing days (switch rule in IDEAS.md); old_shortlist kill rule; research_retries recovery; lead-gap slope near 150 matches; floor_ticket v actual.
 More different strategies to try next: choosing legs by a price-move-shrunk chance once closing data can judge it out of sample; the capped ticket's matches on the AI shortlist.
+
+## 2026-12-01 (review): handball "value" was a pricing bug (Pinnacle's two-way price voids a draw); max_chance shadow; price sanity check
+
+Measured: nothing new settled since 30 Nov evening (ticket 53 won; 54 open), no newly lost leg. First research_retries entry: 1 retry, recovered. tight_ticket, old_shortlist, lead gap:
+too few new days. Credits reset on the 1st (466/500/500/500). The repository now reads as public (actions_usage "private": false).
+BUG (found by splitting average price x sharp chance by sport): handball 1.03, football, basketball and tennis 0.96-0.97. On all 23 archived handball matches Pinnacle quoted TWO outcomes
+and every other bookmaker THREE (with Draw). Pinnacle voids a two-way money line on a draw (General Rule 8, https://www.pinnacle.com/en/future/betting-rules; the handball section itself
+could not be read, but prices agree: soft home/away prices average about 8% above Pinnacle's). The bot used "win if no draw" as "win": mean favourite chance 75.7% instead of 70.4%
+(soft 1X2 books: 70.8%); after the fix price x chance is 0.955. It mixed Pinnacle's price into the 1X2 average too. Logged picks were overrated by 6.6-7.2 points; 5 such legs were on the
+real tickets of 22, 27 and 29 Nov (all 5 legs won; the tickets lost on other legs). Basketball, soccer and tennis: 0 of 2,145 archived events change with the new code.
+Corrected scoreboard (recorded rows untouched; draw_void.py corrects them on read): late_power +1.5% -> -3.0%, kick-off sweep +4.4% -> -2.7%, late_wide -0.3% -> -2.1%, fav_wide -1.7% ->
+-3.3% (now a formal "loses after tax"), power_value -1.4% -> -4.4%, real ticket -13.5% -> -14.5%. EVERY earlier "near break-even / leader after tax" claim for the late tax-proof singles
+rested largely on handball (11 of late_power's 15 legs). Realised win rates are also flattered by handball luck (late_wide's 9 handball legs all won).
+Re-checked earlier decisions on the fixed prices (29-day archive): the 27 Nov maths-match change holds (no-AI replay of 20 days before it: +4.3 +- 1.2 points at morning power chance, +2.3 +- 0.8
+by consensus at the average price; best price +2.6 / +0.8). The 2.65 cap: no-AI ceiling table +0.90 -> +0.38 +- 0.21 at the average price (much of it was handball); replay with the AI's
+verdicts still +0.89 +- 0.32 (power), +1.07 +- 0.39 (consensus). Switch rule unchanged. Success-rate menu: win chance unchanged (38% at 2.50-3.50, 58% at 1.60-2.24), return after tax 1-2
+points worse, best-price rows no longer positive. Days before the fix on which handball was chosen are not a fair test of the rules compared on them.
+AI v no-AI: the pre-set trigger (about 800 picks) is passed: 1,253 picks, Brier gain of the 0.2 AI shift -3.4 +- 1.8 (x0.0001), move slope +0.02 +- 0.03. Replayed the change on 29 days before
+deciding: ai_weight 0 with the same rules: win chance -0.24 +- 0.24 (power), -0.21 +- 0.28 (consensus), +0.41 +- 0.68 (closing, 14 days); also dropping the verdict rules -0.18 / -0.21 / +0.75 +- 0.70,
+realised 13 v 16 of 27. No gain in success rate either way, so prompts and AI rules are unchanged. Using EVERY fetched match without AI instead of the (pre-27 Nov) shortlist: +3.6 +- 0.9 power,
++2.2 +- 0.6 consensus at the average price; closing and realised too thin (4 and 18 days) to confirm.
+
+Researched: PDiTO/pm-calibration (28,705 Polymarket/Kalshi contracts well calibrated between 20c and 80c; no sportsbook benchmark, https://github.com/PDiTO/pm-calibration);
+Ypder12/soccer-odds-calibration (Pinnacle close slope 1.015 on 9,784 matches; Kalshi EPL log loss 1.012 v Pinnacle 1.011; same-day favourite parlays realised 0.96x (2 legs), 0.92x (3) of the
+independent price; favourites worse on busy days, post hoc, https://github.com/Ypder12/soccer-odds-calibration); LLM-SoccerArena (7 LLMs, 104 matches: none beats the market; web search helps
+Brier by 0.023, https://arxiv.org/pdf/2607.24573); WC2026-Agents (4 LLMs, none beat the bookmaker's Brier, https://arxiv.org/html/2607.17765v1); arXiv 2609.12495 (56 matches, no test);
+miaoqi1222/closing-line (Elo loses to Pinnacle's close by 0.024 log loss on 2,660 EPL matches, https://github.com/miaoqi1222/closing-line). Two other repos hit a rate limit.
+No project showed a selection rule that raises hit rate out of sample. The football history mirror was not used (this session's GitHub access covers the owner's repositories only).
+
+Changed: bot.py h2h_standard (a two-way price where three-way is the norm is converted with the other books' draw chance, power or proportional to match; its price is never used; a
+three-way price where two-way is the norm is left out); draw_void.py (read-time correction for rows dated up to 30 Nov, used by scoreboard, audit and the email tables); audit.py price sanity
+table by sport (flags average price x sharp chance above 0.995; handball is left out of the price-move audits); shadow "max_chance" (most likely moneyline ticket from every fetched match,
+total 2.50-2.65, no AI: the success-rate benchmark; replay 38.7% at morning power chance, average price; costs about one more league a day). An independent review of the diff found that the
+first version of the old-row correction used the wrong draw estimate on some rows, a swapped fallback and a cut-off that allowed double correction; all fixed with tests. All 34 test files and
+tests/simulate.py pass. No preview run: no handball was priced today, so a preview would not exercise the fix (verified by replaying the archive through old and new code), and it emails the owner.
+
+LEADERS (corrected, closing chances): win rate banker singles 91%, fav_flat 86%, late_wide 85%; among tickets at total odds 1.6+, floor_ticket 60% (4 scored), late_floor 55% (7);
+real ticket 36%. Return after tax: late_wide -2.1% (29 bets) and banker -2.2% (8 scored) are best. NOTHING beats the tax; go/no-go NO-GO.
+
+To measure next: (1) max_chance v actual by win chance at close (how much the AI and shortlist still cost since 27 Nov; if over 2 points after about 15 days, take the veto out of the maths
+legs as a side test first); (2) tight_ticket switch rule, old_shortlist kill rule, research_retries; (3) price sanity table stays "ok"; (4) lead-gap slope (38 out of sample, +0.39 +- 0.51).
+Next different strategies: quiet-day favourites (test on history when reachable); NHL/NFL as extra leagues (needs a margin check first).
+
