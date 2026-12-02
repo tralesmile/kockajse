@@ -6,6 +6,11 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ## Live or measuring
 
+- [BUILT 2 Dec, live; unconventional: a "degraded mode" safe default from reliability engineering] AI-outage fallback = the no-AI max_chance ticket (workflow, 4/5/1). On 2 Dec all Gemini keys
+  failed (429 on keys 1-2, 404 "gemini-2.5-flash no longer available" on keys 3-4) and the old fallback (best taxed return over ALL bet types) bought ticket 55: an NBA handicap plus a total,
+  total odds 3.44, win chance 29% (vs about 38% for max_chance). Now `build_fallback_ticket` = max_chance legs (moneylines, total 2.50-2.65). Also added `gemini-3.5-flash-lite` as a second
+  search model (the 404 text recommends it; if grounded search is not free it fails once per key and is skipped). Judge: the picked_by text "rules, AI unavailable" marks these days.
+
 - [BUILT 1 Dec, BUG FIX, live] handball draw: Pinnacle's two-way handball price voids a draw and was read as the chance to win (about 6 points too high on favourites), creating false "value"
   that the ticket and the late singles chased (data/maths, 5/5/2). Fixed in candidates_from_event; old rows corrected on read (draw_void.py). It removed the apparent after-tax leaders
   (late_power -3.0%, kick-off sweep -2.7%). Lesson: a sport whose price x sharp chance is near or above 1 is a data error until proven otherwise.
@@ -497,6 +502,15 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 - Code chooses the most likely allowed ticket, AI chance blended at 20% (1 Nov). Measuring:
   how often code overrides the AI; ticket hit rate against win_prob. The "ai_own" shadow now
   settles the AI's own choice next to it.
+
+## New (added 2 Dec morning review; impact/confidence/effort)
+- BUILT: outage fallback (above; 4/5/1). Failure-mode audit as a standing check: any day whose ticket has a win chance under 33% or a non-moneyline leg is flagged (measurement, 2/3/1) - not built.
+- Search-less research with a plain model when search quota is gone (AI workflow, 1/1/2): NOT BUILT; without search the notes say "NO CURRENT DATA" and the AI shift adds nothing anyway.
+- Pre-flight model probe: one cheap 1-token call per key each morning, logged to data/ so a dead model is seen before the run (workflow, 2/3/2) - new.
+- Unconventional, from forecasting tournaments: extremize-free aggregation, i.e. average Pinnacle power chance with the lead-book chance (modelling, 2/1/2) - dropped: lead_ticket slope -0.11 +- 0.47.
+- Unconventional, from trading ("stop-loss on process"): skip the ticket when the only allowed one has chance under 30% (2/2/1) - needs owner's agreement, same as abstention.
+- Two-leg floor ticket as the real ticket (bet types, 3/2/1): floor_ticket win chance 60% (4 scored) vs 36% real; needs the owner to lower the 2.50 minimum - recommended in CHANGES before, still open.
+- Sources looked at 2 Dec (titles only, search returned no details): Scottguts/mlb-sharp, ercbk Domain-Knowledge-Notebook sports-betting, jiming-chen devigger, OddsShopper parlay strategy. Nothing new that raises hit rate.
 
 ## New (added 1 Dec evening review; impact/confidence/effort)
 - [DROPPED 1 Dec] Busy-day congestion penalty for favourites (from Ypder12's same-day parlay finding; 3/1/2): settled h2h favourites (sharp chance 55%+) on days with 10 or fewer

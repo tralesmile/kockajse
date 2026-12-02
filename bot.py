@@ -1834,6 +1834,23 @@ def build_max_chance_ticket(cands, odds_key="odds"):
     return None
 
 
+def build_fallback_ticket(cands):
+    """Real ticket when the AI cannot answer (2 Dec 2026 review): the no-AI "max_chance" rule
+    (moneylines only, total odds 2.50-2.65, highest joint power chance) as a ticket dict.
+    On 2 Dec every Gemini key failed (429 on keys 1-2, 404 "model gone" on 3-4) and the old
+    fallback, best taxed return over ALL bet types, bought an NBA handicap and a total at 3.44
+    total odds and a 29% chance. The AI adds no measurable accuracy (Brier gain -3.4 +- 1.8
+    x0.0001), so the day's real ticket should be the success-rate benchmark, not the loosest
+    rule. Returns None when no moneyline ticket fits (the caller then uses the old rules)."""
+    legs = build_max_chance_ticket(cands)
+    if not legs:
+        return None
+    total = math.prod(l["odds"] for l in legs)
+    prob = math.prod(l["prob"] for l in legs)
+    return {"legs": legs, "total_odds": round(total, 2), "win_prob": round(prob, 4),
+            "expected_return": round(taxed_return(prob, total), 4)}
+
+
 def shadow_tickets(cands, short=None, ticket=None, wide=None):
     """Today's shadow tickets as (strategy, legs); each leg has odds and the bookmaker.
 
@@ -2869,9 +2886,11 @@ def run(now=None, force=False, resend=False, preview=False):
         result = ai_pick(cands, local)
         analysis = ""
         if result is None:
-            picked = (build_taxed_ticket(cands)
-                      if CONFIG.get("ticket_objective", "taxed_ev") == "taxed_ev"
-                      else None) or build_ticket(cands)
+            picked = (build_fallback_ticket(cands)
+                      or (build_taxed_ticket(cands)
+                          if CONFIG.get("ticket_objective", "taxed_ev") == "taxed_ev"
+                          else None)
+                      or build_ticket(cands))
             if picked:
                 why = ""
                 if not gemini_keys():

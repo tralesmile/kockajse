@@ -2,6 +2,13 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-02: safer ticket when the AI cannot answer
+
+- This morning every Gemini key failed (two ran out of quota, two report that the model they were set to no longer exists), so the bot picked its ticket with no research. The old fallback rule then chose two NBA coin-flip bets (a handicap and a total) at total odds 3.44, only about a 29% chance to win.
+- From now on, when the AI cannot answer, the ticket is the "max_chance" ticket: match-winner favourites only, total odds 2.50-2.65. On past days this wins about 38% of the time, and the AI adds no measurable accuracy anyway, so little is lost.
+- I also added a second web-search model (gemini-3.5-flash-lite) so research can still run when the main one is out of quota. If it is not free for search, it is skipped automatically.
+- Today's ticket 55 is already placed and is not changed. Paper mode should stay on; nothing beats the tax yet.
+
 ## 2026-12-01: fixed a handball pricing mistake that made weak bets look like good value
 
 - The sharp bookmaker (Pinnacle) priced handball without a draw, and under its rules you get your stake back on a draw. All other bookmakers in the price data price the draw. The bot read Pinnacle's figure as the chance to win, so on 23 matches it rated favourites about 5 points too high on average (76% instead of about 70%).

@@ -1438,3 +1438,20 @@ Researched: georgedouzas/sports-betting, the 2024 accuracy-v-calibration paper (
 LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60%; real ticket 36%. Return after tax: late_wide -2.1% and banker -2.2% best; NOTHING beats the tax.
 Changed: IDEAS.md and this log only; the bot and CHANGES.md are untouched (nothing settled since this morning, so a further change could not be measured).
 To measure next: max_chance v actual, tight_ticket switch rule, old_shortlist kill rule, research_retries, lead-gap slope. Next different strategy: daily-floor abstention shadow.
+
+
+## 2026-12-02 (morning review): Gemini outage exposed a bad fallback ticket; fixed
+
+Measured: ticket 54 (1 Dec) lost (Reading 1.51 lost); 53 won. Bankroll 214.72, ticket 55 open. Credits 377/500/500/500. Today's run (07:20Z): every research call failed - gemini-2.5-flash
+429 on keys 1-2 (quota), 404 "no longer available to new users" on keys 3-4 - so the scout named nothing and ai_pick returned None. The fallback (build_taxed_ticket over all bet types) picked
+NBA Spurs -12.5 (1.86, 54%) plus Hawks/Pacers Under 229.5 (1.85, 54%): total odds 3.44, win chance 29%, against about 38% for the max_chance rule on the same pool. A coin-flip ticket on an
+outage day is exactly what the 17 Nov tier rule (moneylines first) was meant to prevent, but it only applied on the AI path.
+Ideas considered (8): outage fallback = max_chance (built), second search model gemini-3.5-flash-lite (built, harmless if it fails), failure-mode audit flag, model probe each morning,
+search-less research (rejected), forecast-style aggregation with lead books (dropped, slope -0.11 +- 0.47), skip-below-30% abstention (needs owner), two-leg floor ticket (needs owner).
+Researched: one web search (mlb-sharp, ercbk sports-betting notes, devigger, OddsShopper parlay guide): titles only, no new selection rule that raises hit rate out of sample.
+Changed: bot.py build_fallback_ticket + use in run(); config.json gemini_search_models; tests/test_ai_fallback.py. All test files and simulate.py pass. No preview run (it emails the owner,
+and Gemini quota is out today so it would not exercise the AI path).
+LEADERS unchanged (no new settled data besides ticket 54): win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60%; real ticket 36%. Return after tax:
+late_wide -2.1% and banker -2.2% best; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: max_chance v actual, tight_ticket switch rule, old_shortlist kill rule, research_retries, lead-gap slope; whether Gemini search recovers (keys 1-2 tomorrow after the 02:00 reset);
+whether gemini-3.5-flash-lite answers with search. Next different strategy: morning model probe; daily-floor abstention shadow.
