@@ -18,7 +18,7 @@ Each bet is scored when its closing price is captured: expected return per unit 
 | The real ticket at the best bookmaker price (price shopping) | 29 | 17 | -8.8% | 2.2 | 0% | 0.00 | undecided | +5.7 ± 0.4 (17 d) | +3% | 28 | 36% | +0.0 ± 0.0 (17 d) |
 | One single a day (best value pick the AI allows) | 28 | 18 | -8.2% | 0.7 | 0% | 0.00 | undecided | +5.2 ± 2.2 (13 d) | +13% | 28 | 60% | +23.0 ± 3.0 (13 d) |
 | Value singles that still pay after the 15% tax | 5 | 4 | -12.8% | 1.5 | 0% | 1.00 | undecided | - | -48% | 5 | 33% | - |
-| Tax-proof value singles, power-method fair chance (favourites from 1.05) | 22 | 16 | -4.4% | 1.2 | 0% | 0.01 | undecided | +13.8 ± 2.1 (7 d) | +8% | 20 | 78% | +42.7 ± 4.7 (7 d) |
+| Tax-proof value singles, power-method fair chance (favourites from 1.05) | 21 | 16 | -4.4% | 1.2 | 0% | 0.01 | undecided | +13.8 ± 2.1 (7 d) | +8% | 20 | 78% | +42.7 ± 4.7 (7 d) |
 | Favourite singles to 1.30, break-even after tax (power chance, best price) | 67 | 35 | -2.6% | 0.4 | 0% | 0.06 | undecided | +12.2 ± 2.8 (8 d) | +2% | 59 | 86% | +51.1 ± 1.4 (8 d) |
 | Wide favourites: moneyline singles to 2.00, chance 60%+, taxed EV above -2% (power chance, best price) | 58 | 34 | -3.3% | 0.5 | 0% | 0.00 | loses after tax | +14.4 ± 3.1 (6 d) | +11% | 50 | 82% | +48.4 ± 2.2 (6 d) |
 | RETIRED 26 Nov. Agreeing favourites: fav_wide legs where the sharp book is not below the soft bookmakers' average (power chance, best price) | 4 | 4 | -3.8% | 0.9 | 0% | 1.00 | undecided | - | +19% | 4 | 81% | - |
