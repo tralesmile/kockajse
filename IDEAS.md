@@ -503,6 +503,9 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
   how often code overrides the AI; ticket hit rate against win_prob. The "ai_own" shadow now
   settles the AI's own choice next to it.
 
+## New (added 2 Dec evening review)
+- Ticket-level calibration table (measurement, done): win rate tracks product of leg chances; abstention below a floor adds no lift because tickets cluster at 30-38%. Status: measured, nothing to build.
+
 ## New (added 2 Dec morning review; impact/confidence/effort)
 - BUILT: outage fallback (above; 4/5/1). Failure-mode audit as a standing check: any day whose ticket has a win chance under 33% or a non-moneyline leg is flagged (measurement, 2/3/1) - not built.
 - Search-less research with a plain model when search quota is gone (AI workflow, 1/1/2): NOT BUILT; without search the notes say "NO CURRENT DATA" and the AI shift adds nothing anyway.

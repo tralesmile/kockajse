@@ -1455,3 +1455,19 @@ LEADERS unchanged (no new settled data besides ticket 54): win rate banker singl
 late_wide -2.1% and banker -2.2% best; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: max_chance v actual, tight_ticket switch rule, old_shortlist kill rule, research_retries, lead-gap slope; whether Gemini search recovers (keys 1-2 tomorrow after the 02:00 reset);
 whether gemini-3.5-flash-lite answers with search. Next different strategy: morning model probe; daily-floor abstention shadow.
+
+
+## 2026-12-02 (evening review): nothing new settled; ticket calibration checked; no code change
+
+Measured: ticket 55 is still open; no new settled results since the morning review (only closing-price commits). Ticket-level calibration on the 32 settled tickets that have sharp chances
+for every leg: product of leg chances under 30%: 1 won of 5 (1.4 expected); 30-38%: 10 of 26 (8.9 expected); 46%+: 0 of 1 (0.5). Win rate tracks the market chance; no sign of a hidden
+skill or a hidden leak, and no chance band that the rules could skip to lift the rate (the bot already caps total odds at 2.50-2.65, so nearly all tickets sit in 30-38%).
+Ideas considered (8): daily-floor abstention (a skip rule adds nothing measurable at 30-38% tickets; needs the owner), two-leg floor ticket as the real ticket (owner's call; floor_ticket
+60% on 4 scored), max_chance v actual (waiting for ~15 days of data), Elo second opinion, quiet-day favourites (needs history), two-run Gemini ensemble (quota is the bottleneck),
+CLV-weighted ticket choice, NHL/NFL extra leagues (margin check first). None had new evidence strong enough to build today.
+Researched: one web search (mlb-sharp, sabiscake/sabiscore, georgedouzas/sports-betting, 2024 accuracy-v-calibration paper, BetEdge, World Cup 2026 open-source model write-up): all repeats of
+earlier reviews, no new selection rule that raises hit rate out of sample.
+Changed: this log only. The bot and CHANGES.md are untouched: with nothing newly settled, another change could not be measured, and the morning's fallback change is still unobserved.
+LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60% (4 scored); real ticket 36%. Return after tax: late_wide -2.1% and banker -2.2%
+best; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: whether Gemini search recovers after the 02:00 reset and gemini-3.5-flash-lite answers; max_chance v actual; tight_ticket; old_shortlist kill rule; research_retries.
