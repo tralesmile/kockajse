@@ -1498,3 +1498,19 @@ Changed: this log and IMPROVING.md (one sentence). Bot and CHANGES.md untouched:
 LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60% (4 scored); real ticket 36%. Return after tax: late_wide -2.1% and banker -2.2% best;
 NOTHING beats the tax; go/no-go NO-GO.
 To measure next: ticket 56 result (first fallback ticket), whether Gemini search works on 4 Dec and at what hour quota returns; max_chance v actual; tight_ticket; old_shortlist kill rule.
+
+
+## 2026-12-03 (evening review): nothing new settled; no code change
+
+Measured: ticket 56 (Sevilla 1.26, Real Madrid 1.23, Cleveland 1.61, total 2.50, power win chance 37%, the first max_chance fallback ticket) is still open; ledger unchanged at 55 tickets (19 won),
+bankroll 214.72. Only closing-price commits since the morning review, so the scoreboard and audit verdicts are unchanged. All test files in tests/ and simulate.py pass.
+Gemini: data/diagnose.json (1 Dec) still shows the only usable route: gemini-2.5-flash with search, capped at 20 a day per key; every newer model answers plain calls (gemini-flash-latest, 3.1/3.5/3.6/3.8 flash-lite) but 429s with search.
+Ideas considered (8): plain-model second opinion with no search on the final 3 legs (AI workflow, 1/2/2: the AI shows no accuracy gain, so little to learn), Kelly-style stake sizing by win chance (maths, needs owner: stake rules are off limits),
+cross-sport correlation check for ticket legs (maths, 1/2/2: legs are on different matches, so near independent), referee/travel features for football favourites (data, 2/1/3: market already prices them), a "dead-rubber" screen for late-season
+favourites (data, 2/1/2), a prediction-market (Polymarket/Kalshi) price as a third sharp source (unconventional, 2/2/3: no free historical feed to test against), a forecasting-tournament "extremising" of the sharp chance
+(unconventional, 1/1/1: calibration slope is 1.32 so favourites are already under-priced, but the shadow with lead-book chances showed no gain), a morning model probe (reliability, 2/3/1). None had evidence strong enough to build, and
+with no new settled results a change could not be measured today.
+Researched: none new beyond the earlier reviews' list (no web search was run in this session; the registry of similar projects is in earlier entries).
+Changed: this log and IDEAS.md only. Bot and CHANGES.md untouched.
+LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60% (4 scored); real ticket 36%. Return after tax: late_wide -2.1% and banker -2.2% best; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: ticket 56 result, Gemini search recovery on 4 Dec, max_chance v actual, tight_ticket, old_shortlist kill rule. Next different strategy: morning model probe; Polymarket/Kalshi price as a shadow source if a free history appears.

@@ -869,3 +869,10 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
   power method already removes the favourite-longshot bias; no extra tilt is justified.
 - (The old "raise the value-bet odds cap" idea was built on 2 Nov as part of the wide value
   scan.)
+
+## New (added 3 Dec evening review; impact/confidence/effort)
+- Plain-model second opinion on the final 3 legs (AI workflow, 1/2/2): not built, AI shows no accuracy gain.
+- Dead-rubber / motivation screen for late-season favourites (data, 2/1/2): new, needs history to test.
+- Unconventional: prediction-market price (Polymarket/Kalshi) as a third sharp source (2/2/3): new, needs a free price history.
+- Unconventional: forecasting-tournament extremising of the sharp chance (1/1/1): dropped, lead-book blend showed no gain.
+- Cross-sport leg-correlation check (maths, 1/2/2): dropped, legs sit on different matches.
