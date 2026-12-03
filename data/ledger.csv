@@ -53,3 +53,4 @@ ticket_no,date,picks,total_odds,stake,result,payout,tax,net_profit,bankroll_afte
 52,2026-11-29,TVB Stuttgart v SG Flensburg-Handewitt: SG Flensburg-Handewitt to win @1.31 (won) | MT Melsungen v HSV Hamburg: MT Melsungen to win @1.29 (won) | Toronto Raptors v Denver Nuggets: Denver Nuggets to win @1.58 (lost),2.67,100,lost,0.0,0.0,-100,-565.2,paper
 53,2026-11-30,Lillestrom v HamKam: Lillestrom to win @1.58 (won) | Sacramento Kings v New Orleans Pelicans: New Orleans Pelicans to win @1.69 (won),2.67,100,won,267.0,25.05,141.95,-423.25,paper
 54,2026-12-01,Mansfield Town v Stockport County FC: Stockport County FC to win @1.75 (won) | Reading v Doncaster Rovers: Reading to win @1.51 (lost),2.64,100,lost,0.0,0.0,-100,-523.25,paper
+55,2026-12-02,San Antonio Spurs v Toronto Raptors: San Antonio Spurs -12.5 (handicap) @1.86 (lost) | Atlanta Hawks v Indiana Pacers: Under 229.5 points @1.85 (lost),3.44,100,lost,0.0,0.0,-100,-623.25,paper
