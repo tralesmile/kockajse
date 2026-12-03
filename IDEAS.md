@@ -6,6 +6,11 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ## Live or measuring
 
+- Brainstorm 3 Dec (impact/confidence/effort). NOT BUILT: AI retry after quota reset when all search calls 429 before 08:05Z (workflow, 2/2/2; the AI adds no measurable accuracy, so low value;
+  revisit when the reset hour is confirmed); search only the ticket's final legs instead of 12 matches (workflow, 2/2/2; halves quota); morning model probe (reliability, 2/3/1);
+  Trixie/system bet over three favourites (bet types, 1/3/2; margin on each sub-bet); exchange-commission execution (data, 1/2/3; best-price shadows already include exchanges).
+  FACT: win chance of a ticket is about (1 - margin)/total odds, so the odds floor, not the legs, caps the success rate (ceiling about 38-40% at 2.50-2.65).
+
 - [BUILT 2 Dec, live; unconventional: a "degraded mode" safe default from reliability engineering] AI-outage fallback = the no-AI max_chance ticket (workflow, 4/5/1). On 2 Dec all Gemini keys
   failed (429 on keys 1-2, 404 "gemini-2.5-flash no longer available" on keys 3-4) and the old fallback (best taxed return over ALL bet types) bought ticket 55: an NBA handicap plus a total,
   total odds 3.44, win chance 29% (vs about 38% for max_chance). Now `build_fallback_ticket` = max_chance legs (moneylines, total 2.50-2.65). Also added `gemini-3.5-flash-lite` as a second

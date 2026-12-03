@@ -114,7 +114,7 @@ These protect the owner's money and the honesty of the results, not the scope of
 
 - Gemini: web search works only with `gemini-2.5-flash` on keys 1 and 2, about 20 search
   requests a day each. A daily run uses about 14. Requests without search work on all four
-  keys with newer models. Quota resets at 02:00 Skopje time.
+  keys with newer models. Google documents daily quotas as resetting at midnight Pacific (09:00 Skopje in winter; unverified for these keys, an earlier note said 02:00).
 - The Odds API: 500 requests a month per key, 4 keys (2,000, about 66 a day). The whole
   day (morning odds, scores, closing captures, sweep) used 58-85 a day on 5-7 Nov.
   `odds_budget.py` reads every key's balance for free each morning (`data/odds_credits.json`)

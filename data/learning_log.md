@@ -1471,3 +1471,30 @@ Changed: this log only. The bot and CHANGES.md are untouched: with nothing newly
 LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60% (4 scored); real ticket 36%. Return after tax: late_wide -2.1% and banker -2.2%
 best; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: whether Gemini search recovers after the 02:00 reset and gemini-3.5-flash-lite answers; max_chance v actual; tight_ticket; old_shortlist kill rule; research_retries.
+
+
+## 2026-12-03 (morning review): second Gemini outage day; fallback ticket behaved; no code change
+
+Measured: ticket 55 (2 Dec, the outage-day NBA handicap+total at 3.44) lost, as feared; bankroll 214.72, ledger 19 won of 55 (5 of the last 10). Ticket 56 (3 Dec) was again picked with no AI
+("rules, AI unavailable"): Sevilla 1.26, Real Madrid 1.23, Cleveland 1.61, total odds 2.50, power win chance 37%: the new max_chance fallback works as built (today is its first real use; its
+result is not in yet). Credits 324/500/500/500, fine. Scoreboard unchanged in substance (no new settled bets that move any verdict).
+Gemini: 07:05Z run, every search call failed: gemini-2.5-flash 429 on keys 1-2 (quota; the 1 Dec diagnose showed "limit 20" a day), 404 on keys 3-4, gemini-3.5-flash-lite with search 429 on all
+four keys (diagnose of 1 Dec: every newer model is 429 with search, plain calls work). So web-search research is only possible on 2.5-flash keys 1-2, 20 requests a day each, and on 1 Dec the
+run itself used key 1 up to that limit. Not found: who spends the quota before 07:05Z on 2 and 3 Dec (closing runs and the overnight schedule runs do not call Gemini; the other repo
+nbabettingapp last ran on 7 Oct, so it is not the consumer). Open question for the next review: Google documents daily quotas as resetting at midnight Pacific (08:00Z in winter, 09:00 Skopje),
+not 02:00 Skopje as IMPROVING.md says; a 07:05Z run would then draw on the previous day's bucket. IMPROVING.md corrected to say so, flagged unverified.
+Maths (why no ticket rule can lift the rate at the owner's floor): with fair prices a ticket's win chance is about (1 - margin) / total odds, so at total odds 2.50-2.65 the ceiling is about 38-40%
+whatever the legs; max_chance (38.7% in replay) and today's fallback (37%) sit at it, the real ticket (36%) is within 2 points. Only a lower odds floor (banker/fav singles 85-91%, floor_ticket
+60% on 4 scored) lifts the success rate; that is the owner's setting (min_total_odds), recommended on 30 Nov and not repeated by email.
+Ideas considered (8): retry the AI after the quota reset when all calls 429 before 08:05Z (workflow, 2/2/2: AI shows no accuracy gain, so worth little; revisit only if the reset time is
+confirmed), plain-model research without search (rejected earlier), spend search calls on the ticket's 3 legs instead of 12 matches (workflow, 2/2/2: halves quota use; only matters if the AI adds
+value), sharper two-key rotation by day (quota), Trixie/system bet over three favourites (bet types, 1/3/2: margin on every sub-bet; singles tests already show -2% to -5%), exchange-commission
+execution (data, 1/2/3: best-price shadows already include exchanges), model probe each morning (reliability, 2/3/1), abstention below a daily win-chance floor (needs owner). None had evidence
+strong enough to build today.
+Researched: web search for similar projects (mlb-kalshi-bot, mlb-sharp, BetEdge, georgedouzas/sports-betting, sabiscore, pl-winner, devigger, odds-api closing-line design doc): titles only, nothing
+that raises hit rate beyond what the sharp price gives; Gemini grounding-quota threads (Google forum): limits are per-model-family and reset time is not stated there.
+Security note for the owner: the other repo nbabettingapp has a Gemini key written into NBABettingApp/Program.cs as a fallback value; rotate it and remove it (not touched here).
+Changed: this log and IMPROVING.md (one sentence). Bot and CHANGES.md untouched: nothing new settled to measure a change against.
+LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60% (4 scored); real ticket 36%. Return after tax: late_wide -2.1% and banker -2.2% best;
+NOTHING beats the tax; go/no-go NO-GO.
+To measure next: ticket 56 result (first fallback ticket), whether Gemini search works on 4 Dec and at what hour quota returns; max_chance v actual; tight_ticket; old_shortlist kill rule.
