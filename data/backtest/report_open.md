@@ -7,9 +7,9 @@ Price = market average; fair chance = Pinnacle without margin; tickets taxed 15%
 |---|---|---|---|---|---|---|---|---|
 | most_likely | 1537 | 34.9% | 35.9% | 2.54 | -19.7% | 2.8% | -17.3% | -11.7% |
 | most_likely_2 | 1353 | 34.8% | 36.1% | 2.53 | -19.9% | 3.0% | -16.9% | -11.9% |
-| most_likely_no_dc | 1532 | 37.0% | 36.1% | 2.55 | -14.4% | 2.9% | -16.4% | -5.9% |
+| most_likely_no_dc | 1532 | 36.8% | 36.1% | 2.55 | -14.9% | 2.9% | -16.4% | -6.4% |
 | most_likely_h2h | 1315 | 36.1% | 35.0% | 2.64 | -13.9% | 3.2% | -16.5% | -5.0% |
-| most_likely_totals | 1529 | 35.1% | 35.5% | 2.58 | -18.4% | 2.8% | -17.1% | -10.2% |
+| most_likely_totals | 1529 | 35.1% | 35.5% | 2.58 | -18.4% | 2.9% | -17.1% | -10.2% |
 | edge_first | 1537 | 32.4% | 31.8% | 2.97 | -14.3% | 3.2% | -15.8% | -4.9% |
 | best_single | 1684 | 58.2% | 57.5% | 1.71 | -7.9% | 1.9% | -9.0% | -1.9% |
 | value_single | 8104 | 36.7% | 36.6% | 3.02 | -6.4% | 1.4% | -6.6% | +3.6% |
@@ -18,6 +18,8 @@ Price = market average; fair chance = Pinnacle without margin; tickets taxed 15%
 | value_taxed | 39 | 51.3% | 49.2% | 2.67 | +19.6% | 21.2% | +4.4% | +31.7% |
 | most_likely_power | 1537 | 35.7% | 37.0% | 2.54 | -17.7% | 2.8% | -14.7% | -9.5% |
 | value_taxed_power | 168 | 75.0% | 78.4% | 1.44 | -3.4% | 4.9% | +1.5% | +0.4% |
+| fav_flat | 780 | 86.5% | 85.5% | 1.19 | +0.2% | 1.4% | -1.0% | +2.6% |
+| fav_wide | 1075 | 82.6% | 82.0% | 1.25 | -0.3% | 1.4% | -1.0% | +2.7% |
 | tax_ticket | 1537 | 36.1% | 35.9% | 2.68 | -12.9% | 3.0% | -13.3% | -3.9% |
 | tax_ticket_best | 1538 | 37.2% | 36.4% | 2.88 | -3.9% | 3.2% | -6.1% | +6.5% |
 | value_single_4 | 1912 | 33.7% | 34.4% | 3.21 | -7.4% | 3.1% | -5.3% | +3.0% |
@@ -28,9 +30,9 @@ ROI after tax by season:
 |---|---|---|---|---|---|---|---|
 | most_likely | -21% | -27% | -31% | -14% | -12% | -12% | -22% |
 | most_likely_2 | -21% | -25% | -31% | -15% | -14% | -12% | -23% |
-| most_likely_no_dc | -17% | -16% | -23% | -12% | -14% | -4% | -17% |
+| most_likely_no_dc | -18% | -16% | -23% | -12% | -16% | -4% | -17% |
 | most_likely_h2h | -29% | -14% | -12% | -21% | -3% | -5% | -15% |
-| most_likely_totals | -24% | -23% | -15% | -13% | -15% | -13% | -35% |
+| most_likely_totals | -25% | -21% | -16% | -13% | -16% | -13% | -35% |
 | edge_first | -23% | +3% | -11% | -31% | -19% | -7% | -16% |
 | best_single | -9% | -2% | -11% | -17% | -9% | -3% | -2% |
 | value_single | -8% | -8% | -5% | -6% | -5% | -9% | +0% |
@@ -39,6 +41,8 @@ ROI after tax by season:
 | value_taxed |  | +32% | +7% | -5% | -4% | +139% | -29% |
 | most_likely_power | -27% | -22% | -20% | -13% | -20% | -9% | -9% |
 | value_taxed_power | -5% | -0% | -4% | +10% | -13% | -0% | -6% |
+| fav_flat | -0% | -3% | +0% | +3% | -1% | +5% | -6% |
+| fav_wide | +3% | -5% | -2% | +5% | -4% | +3% | -1% |
 | tax_ticket | -11% | -6% | -10% | -17% | -26% | -11% | -5% |
 | tax_ticket_best | -13% | -0% | -5% | -3% | -12% | +3% | +9% |
 | value_single_4 | -9% | -17% | -5% | +1% | -6% | -10% | +2% |
@@ -58,6 +62,8 @@ Strategies:
 - value_taxed: singles at the best price with positive expected profit after tax
 - most_likely_power: live rule with power-method chances (power_ticket shadow)
 - value_taxed_power: tax-proof singles at the best price, power-method chance (power_value shadow)
+- fav_flat: moneyline favourites to 1.30 at the best price, taxed EV above -2%, power chance (fav_flat shadow)
+- fav_wide: moneyline favourites to 2.00 at the best price, chance 60%+, taxed EV above -2%, power chance (fav_wide shadow)
 - tax_ticket: live rule since 6 Nov: allowed ticket with the best expected return after tax, power-method chances
 - tax_ticket_best: same, every leg at the best listed price (tax_best shadow)
 - value_single_4: same with 4%+ value
