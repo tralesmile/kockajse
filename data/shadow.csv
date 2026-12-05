@@ -1574,3 +1574,4 @@ date,strategy,shadow_id,event_id,sport_key,match,start,market,sel,point,pick,odd
 2026-12-05,late_floor,2026-12-05-late_floor-1,6f5b4f94df499e2ddc648192989202ff,soccer_italy_serie_b,Modena v Arezzo,2026-12-05T14:00:00Z,h2h,Modena,,Modena to win,1.4,pinnacle,0.7038,-0.0146,pending,
 2026-12-05,late_floor,2026-12-05-late_floor-1,a7ef7acc0225e0ff03816f515299f248,soccer_germany_bundesliga,Bayer Leverkusen v Borussia Monchengladbach,2026-12-05T14:30:00Z,h2h,Bayer Leverkusen,,Bayer Leverkusen to win,1.41,onexbet,0.7199,0.0151,pending,
 2026-12-05,late_wide,2026-12-05-late_wide-1,88d35821624d281c227d9e8d6aa4e2b8,soccer_epl,Bournemouth v Hull City,2026-12-05T15:00:00Z,h2h,Bournemouth,,Bournemouth to win,1.42,onexbet,0.7258,0.0306,pending,
+2026-12-05,late_wide,2026-12-05-late_wide-2,0664eb46841c1e73a465bfca504b9b54,soccer_france_ligue_one,Lille v Auxerre,2026-12-05T16:15:00Z,h2h,Lille,,Lille to win,1.46,gtbets,0.7096,0.036,pending,
