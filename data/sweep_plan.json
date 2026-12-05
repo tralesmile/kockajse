@@ -1,26 +1,47 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "slots": [
     {
-      "id": "soccer_saudi_arabia_pro_league@2026-12-04T12:40:00Z",
-      "sport_key": "soccer_saudi_arabia_pro_league",
-      "first": "2026-12-04T12:40:00Z",
-      "last": "2026-12-04T12:55:00Z",
-      "events": 2
-    },
-    {
-      "id": "soccer_germany_bundesliga2@2026-12-04T17:30:00Z",
+      "id": "soccer_germany_bundesliga2@2026-12-05T12:00:00Z",
       "sport_key": "soccer_germany_bundesliga2",
-      "first": "2026-12-04T17:30:00Z",
-      "last": "2026-12-04T17:30:00Z",
-      "events": 2
+      "first": "2026-12-05T12:00:00Z",
+      "last": "2026-12-05T12:00:00Z",
+      "events": 3
     },
     {
-      "id": "soccer_france_ligue_two@2026-12-04T19:00:00Z",
-      "sport_key": "soccer_france_ligue_two",
-      "first": "2026-12-04T19:00:00Z",
-      "last": "2026-12-04T19:00:00Z",
+      "id": "soccer_germany_liga3@2026-12-05T13:00:00Z",
+      "sport_key": "soccer_germany_liga3",
+      "first": "2026-12-05T13:00:00Z",
+      "last": "2026-12-05T13:00:00Z",
+      "events": 5
+    },
+    {
+      "id": "soccer_italy_serie_b@2026-12-05T14:00:00Z",
+      "sport_key": "soccer_italy_serie_b",
+      "first": "2026-12-05T14:00:00Z",
+      "last": "2026-12-05T14:00:00Z",
+      "events": 3
+    },
+    {
+      "id": "soccer_fa_cup@2026-12-05T15:00:00Z",
+      "sport_key": "soccer_fa_cup",
+      "first": "2026-12-05T15:00:00Z",
+      "last": "2026-12-05T15:00:00Z",
+      "events": 11
+    },
+    {
+      "id": "soccer_efl_champ@2026-12-05T15:00:00Z",
+      "sport_key": "soccer_efl_champ",
+      "first": "2026-12-05T15:00:00Z",
+      "last": "2026-12-05T15:00:00Z",
       "events": 6
+    },
+    {
+      "id": "soccer_spl@2026-12-05T15:00:00Z",
+      "sport_key": "soccer_spl",
+      "first": "2026-12-05T15:00:00Z",
+      "last": "2026-12-05T15:00:00Z",
+      "events": 4
     }
   ]
 }
