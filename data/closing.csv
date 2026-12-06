@@ -1271,3 +1271,4 @@ date,event_id,sport_key,match,market,sel,point,pick,start,on_ticket,captured,min
 2026-12-06,7b643abf36a551631acaae1f1a8e01f6,soccer_italy_serie_a,Lazio v Atalanta BC,totals,Over,3.5,Over 3.5 goals,2026-12-06T14:00:00Z,no,2026-12-06T13:15:04Z,45,2.3,,0.4442,2.06,0.4595,0.4478,matchbook,0.0299,0.0036,value_single,0.4473
 2026-12-06,cd691e8b28d5b604d02299341205b52c,soccer_epl,Tottenham Hotspur v Arsenal,h2h,Arsenal,,Arsenal to win,2026-12-06T16:30:00Z,no,2026-12-06T15:42:36Z,47,1.93,,,1.86,0.5094,0.5182,pinnacle,0.0001,,actual,0.5232
 2026-12-06,7c5bfc26c8bcf7406d9ef8aa7dda19f1,soccer_italy_serie_a,Juventus v Udinese,totals,Under,2.5,Under 2.5 goals,2026-12-06T17:00:00Z,no,2026-12-06T16:18:51Z,41,1.92,,0.5345,1.79,0.5287,,,0.015,,value_single,
+2026-12-06,93deed2cc6f80d75270abbb13437c51c,soccer_spain_la_liga,Getafe v Valencia,h2h,Draw,,Draw,2026-12-06T17:30:00Z,no,2026-12-06T16:55:09Z,35,3.05,,0.3407,2.85,0.3322,0.3341,pinnacle,0.019,-0.0066,value_single,0.3341
