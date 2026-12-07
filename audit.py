@@ -462,7 +462,7 @@ TICKET_STRATEGIES = ("actual", "actual_best", "ai_own", "market", "tax_best", "t
                      "power_ticket", "h2h_ticket", "h2h_ticket_best", "lead_ticket", "lead_ticket_best",
                      "floor_ticket", "late_floor",
                      "old_shortlist", "banker_double", "late_ticket", "late_ticket_best", "veto_ticket", "veto_ticket_best",
-                     "prev_rule", "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt")
+                     "prev_rule", "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt", "close_tilt")
 
 
 def ticket_joint_calibration(shadow_rows, edges=(0.0, 0.30, 0.45, 0.60, 0.75, 1.01), min_n=5):
@@ -543,6 +543,76 @@ def closing_calibration(shadow_rows, closing_rows, edges=(0.0, 0.45, 0.70, 1.01)
              for lo, hi in zip(edges, edges[1:])]
     return {"legs": total(legs.values()), "tickets": total(tickets.values()),
             "bands": [b for b in bands if b[2]]}
+
+
+# Experiments and the ticket they are meant to beat, compared on the same days.
+EXPERIMENT_PAIRS = (("close_tilt", "max_chance"), ("league_tilt", "max_chance"),
+                    ("max_chance", "actual"), ("tight_ticket", "actual"),
+                    ("old_shortlist", "actual"))
+
+
+def experiment_pairs(shadow_rows, closing_rows, pairs=EXPERIMENT_PAIRS):
+    """For each pair: days with both tickets, days where they differ and, on those days,
+    the win chance at closing prices (when every leg of both was captured) and the wins
+    (when both are settled). Identical days say nothing and are left out."""
+    close = {}
+    for r in closing_rows:
+        chance, mins = _f(r.get("close_power")), _f(r.get("minutes_before"))
+        if chance is None or mins is None or mins > 60:
+            continue
+        key = (r["event_id"], r["market"], r["sel"], r.get("point") or "")
+        if key not in close or mins < close[key][0]:
+            close[key] = (mins, chance)
+    tickets = {}
+    for r in shadow_rows:
+        tickets.setdefault(r["strategy"], {}).setdefault(r["date"], []).append(r)
+
+    def keys(legs):
+        return sorted((r["event_id"], r["market"], r["sel"], r.get("point") or "") for r in legs)
+
+    def won(legs):
+        results = [r["result"] for r in legs]
+        if "lost" in results:
+            return 0
+        return 1 if all(x == "won" for x in results) else None
+
+    out = []
+    for name, control in pairs:
+        a, b = tickets.get(name, {}), tickets.get(control, {})
+        days = sorted(set(a) & set(b))
+        differ = [d for d in days if keys(a[d]) != keys(b[d])]
+        gains, wins = [], []
+        for d in differ:
+            ka, kb = keys(a[d]), keys(b[d])
+            if all(k in close for k in ka + kb):
+                gains.append(math.prod(close[k][1] for k in ka)
+                             - math.prod(close[k][1] for k in kb))
+            pair = (won(a[d]), won(b[d]))
+            if None not in pair:
+                wins.append(pair)
+        gain, se = _mean_se(gains)[:2] if gains else (None, None)
+        out.append({"name": name, "control": control, "days": len(days), "differ": len(differ),
+                    "scored": len(gains), "gain": gain, "se": se if len(gains) > 1 else None,
+                    "settled": len(wins), "wins": sum(w for w, _ in wins),
+                    "control_wins": sum(w for _, w in wins)})
+    return out
+
+
+def experiment_markdown(rows):
+    out = ["", "## Experiments against their control (same days, only days where they differ)",
+           "", "Win chance at close is the quick judge (plus is better); wins are slow and "
+           "noisy. An experiment replaces its control only after about 15 scored differing "
+           "days with a gain of 2 standard errors or more.", "",
+           "| Experiment | Control | Days | Differ | Scored at close | Win chance gain "
+           "(points) | se | Settled | Wins | Control wins |", "|" + "---|" * 10]
+    for r in rows:
+        gain = "-" if r["gain"] is None else f"{r['gain'] * 100:+.1f}"
+        se = "-" if r["se"] is None else f"{r['se'] * 100:.1f}"
+        out.append(f"| {r['name']} | {r['control']} | {r['days']} | {r['differ']} | "
+                   f"{r['scored']} | {gain} | {se} | {r['settled']} | {r['wins']} | "
+                   f"{r['control_wins']} |")
+    out.append("")
+    return out
 
 
 def _events_from_snapshot(path, power_after=60):
@@ -948,6 +1018,10 @@ def write(data_dir=None, ai_weight=0.2):
     text = markdown(ai, lead, gng, sim, mb, cal, leaders, joint, moves, menu, check, ceiling)
     try:
         text += "\n".join([""] + sanity_markdown(price_sanity(data_dir / "odds")))
+    except Exception:  # noqa: BLE001 - optional
+        pass
+    try:
+        text += "\n".join(experiment_markdown(experiment_pairs(rows("shadow"), rows("closing"))))
     except Exception:  # noqa: BLE001 - optional
         pass
     (data_dir / "audit.md").write_text(text)

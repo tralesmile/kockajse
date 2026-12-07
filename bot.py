@@ -1046,7 +1046,8 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "actual", "likely_ticket", "tax_best", "tax_market", "veto_ticket",
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
-                   "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt")
+                   "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
+                   "close_tilt")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1089,12 +1090,55 @@ def closing_todo(now, captures=None):
     return out
 
 
+# Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
+# that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
+# whatever started first, so evening legs of the real ticket were mostly never captured.
+CLOSING_TIERS = (("actual",), ("max_chance", "league_tilt", "close_tilt"))
+
+
+def closing_priority():
+    """{bet key: tier} for the pending bets that have first claim on closing credits."""
+    out = {}
+    shadow = read_shadow()
+    for tier in reversed(range(len(CLOSING_TIERS))):  # the lower tier wins
+        for r in shadow:
+            if r["strategy"] in CLOSING_TIERS[tier] and r["result"] == "pending":
+                out[bet_key(r["event_id"], r["market"], r["sel"], r["point"])] = tier
+    for r in read_picks():
+        if r.get("on_ticket") == "yes" and r["result"] == "pending":
+            out[bet_key(r["event_id"], r["market"], r["sel"], r["point"])] = 0
+    return out
+
+
+def row_key(r):
+    return bet_key(r["event_id"], r["market"], r["sel"], r["point"])
+
+
+def closing_reserve(rows, priority, now):
+    """Credits held back for priority bets starting later today: one per league and hour."""
+    return len({(r["sport_key"], r["start"][:13]) for r in rows
+                if row_key(r) in priority and parse_time(r["start"]).date() == now.date()})
+
+
+def closing_limit(now):
+    return min(CONFIG.get("max_closing_credits_per_day", 16), odds_extras_allowance(now)[0])
+
+
 def closing_next_wait(now=None):
     """Seconds until the next bet should be captured (its start minus closing_lead_minutes),
     0 when one is due now, None when nothing is left to capture."""
     now = now or datetime.now(timezone.utc)
     lead = timedelta(minutes=CONFIG.get("closing_lead_minutes", 15))
-    starts = [parse_time(r["start"]) for _, r, _ in closing_todo(now)]
+    todo = [r for _, r, _ in closing_todo(now)]
+    # Only bets today's credits can still pay for: a bet that can never be captured would
+    # look "due" for ever and end the watcher before the ticket's later legs.
+    priority = closing_priority()
+    used = _budget().get(now.date().isoformat(), 0)
+    limit = closing_limit(now)
+    free = limit - used - closing_reserve(todo, priority, now)
+    starts = [parse_time(r["start"]) for r in todo
+              if (parse_time(r["start"]) - lead).date() > now.date()  # tomorrow's credits
+              or (row_key(r) in priority and used < limit) or free > 0]
     starts += [max(parse_time(s["first"]), now + lead) for s in sweep_todo(now)]
     if not starts:
         return None
@@ -1477,8 +1521,9 @@ def capture_closing(now=None, window_minutes=None):
     So each run captures every bet starting within closing_early_minutes once as a fallback,
     and again once it is within NEAR_MINUTES of the start (the true closing price); the run
     waits a few minutes when a start is close (see closing_next_wait). Each league is
-    fetched once for all its matches in the window (same cost as one match), ticket legs
-    first, then other picks, then shadow value bets, within a daily credit budget. The same
+    fetched once for all its matches in the window (same cost as one match), the real
+    ticket's legs first, then the ticket tests, then other picks and shadow bets, within a
+    daily credit budget that keeps credits back for the ticket's later legs. The same
     prices are scanned for late value bets. Makes no request when nothing is due.
     """
     now = now or datetime.now(timezone.utc)
@@ -1489,7 +1534,8 @@ def capture_closing(now=None, window_minutes=None):
         print(f"Kick-off sweep failed: {exc}")
     window = timedelta(minutes=window_minutes or CONFIG.get("closing_early_minutes", 180))
     near = now + timedelta(minutes=NEAR_MINUTES)
-    due = [(s, r) for s, r, early in closing_todo(now)
+    todo = closing_todo(now)
+    due = [(s, r) for s, r, early in todo
            if parse_time(r["start"]) <= (near if early else now + window)]
     if not due:
         log_late_tickets(PASS_EVENTS, now)
@@ -1501,24 +1547,37 @@ def capture_closing(now=None, window_minutes=None):
     if CLOSING_BUDGET_PATH.exists():
         budget = json.loads(CLOSING_BUDGET_PATH.read_text())
     used = budget.get(today, 0)
-    limit = min(CONFIG.get("max_closing_credits_per_day", 16), odds_extras_allowance(now)[0])
+    limit = closing_limit(now)
     leagues = {}
     for s, r in due:
         leagues.setdefault(r["sport_key"], []).append((s, r))
+    priority = closing_priority()
+    due_keys = {row_key(r) for _, r in due}
+    later = [r for _, r, _ in todo if row_key(r) not in due_keys]
+
+    def tier(key):
+        return min((priority.get(row_key(r), len(CLOSING_TIERS)) for _, r in leagues[key]),
+                   default=len(CLOSING_TIERS))
 
     def rank(key):
         items = leagues[key]
-        return (not any(s == "pick" and r.get("on_ticket") == "yes" for s, r in items),
-                not any(s == "pick" for s, _ in items), min(r["start"] for _, r in items))
+        return (tier(key), not any(s == "pick" for s, _ in items),
+                min(r["start"] for _, r in items))
 
     rows = read_closing()
     added, late = 0, []
     for key in sorted(leagues, key=rank):
         items = leagues[key]
         markets = sorted({"h2h" if r["market"] == "dc" else r["market"] for _, r in items})
-        if used + len(markets) > limit:
+        hold = 0 if tier(key) < len(CLOSING_TIERS) else closing_reserve(later, priority, now)
+        room = limit - used - hold
+        if room <= 0:
             print(f"Closing budget reached ({used}/{limit}); skipping {key}.")
             continue
+        if len(markets) > room:  # buy what fits, match winners first (the ticket's market)
+            markets = sorted(markets, key=lambda m: m != "h2h")[:room]
+            items = [(s, r) for s, r in items
+                     if ("h2h" if r["market"] == "dc" else r["market"]) in markets]
         events = api_get(f"/sports/{key}/odds", regions=CONFIG["region"],
                          markets=",".join(markets), oddsFormat="decimal",
                          commenceTimeFrom=iso(now), commenceTimeTo=iso(now + window))
@@ -1613,11 +1672,12 @@ SHADOW_NAMES = {
     "actual": "The real paper ticket",
     "max_chance": "Highest win chance ticket: any fetched match, total odds near the minimum (no AI)",
     "league_tilt": "League-tilted max_chance: favourites in leagues where history shows they beat the sharp price get a small chance bonus (no AI)",
+    "close_tilt": "Kick-off-adjusted max_chance: each sport's usual move of the favourite's chance from the morning to the start is added before choosing (no AI)",
     "market": "Market only (most likely ticket, no AI)",
     "ai_own": "The AI's own ticket",
     "edge_first": "Best expected return within the AI's verdicts",
     "value_ticket": "Value ticket at the best bookmaker price",
-    "value_single": "Value singles at the best bookmaker price",
+    "value_single": "RETIRED 7 Dec. Value singles at the best bookmaker price",
     "kaunitz_single": "Kaunitz singles (best price far above the average)",
     "late_value": "RETIRED 30 Nov. Late value singles (best price minutes before kick-off)",
     "late_power": "Late tax-proof singles, power chance (best price minutes before kick-off)",
@@ -1850,6 +1910,44 @@ def tilt_candidates(cands, tilt=None):
     return out
 
 
+def closing_moves(rows=None):
+    """Average move of a favourite's sharp chance from the morning pick to kick-off, per
+    sport, from our own closing captures: {sport: move}, shrunk towards 0 and only for
+    sports with enough bets. 7 Dec review: basketball favourites lose about 1.2 points
+    (+- 0.4, 75 bets), football favourites do not move."""
+    cfg = CONFIG.get("close_tilt") or {}
+    latest = {}
+    for r in (read_closing() if rows is None else rows):
+        try:
+            opened, closed = float(r["open_sharp"]), float(r["close_sharp"])
+            mins = float(r["minutes_before"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if r.get("market") != "h2h" or opened < 0.5 or mins > NEAR_MINUTES:
+            continue
+        key = (r["event_id"], r["sel"])
+        if key not in latest or mins < latest[key][0]:
+            latest[key] = (mins, sport_of(r["sport_key"]), closed - opened)
+    groups = {}
+    for _, sport, move in latest.values():
+        groups.setdefault(sport, []).append(move)
+    shrink = cfg.get("shrink", 40)
+    return {s: sum(v) / (len(v) + shrink) for s, v in groups.items()
+            if len(v) >= cfg.get("min_bets", 30)}
+
+
+def close_adjusted(cands, moves):
+    """Candidates whose moneyline-favourite chance is the one expected at kick-off. Only
+    used by the "close_tilt" shadow."""
+    out = []
+    for c in cands:
+        move = moves.get(sport_of(c.get("sport_key", "")), 0.0)
+        if move and c.get("market") == "h2h" and (c.get("power_prob") or 0) >= 0.5:
+            c = dict(c, power_prob=min(0.97, c["power_prob"] + move))
+        out.append(c)
+    return out
+
+
 def build_fallback_ticket(cands):
     """Real ticket when the AI cannot answer (2 Dec 2026 review): the no-AI "max_chance" rule
     (moneylines only, total odds 2.50-2.65, highest joint power chance) as a ticket dict.
@@ -1968,6 +2066,13 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
         if tl:
             out.append(("league_tilt", [dict(l, book="average", sharp=l.get("sharp_power"))
                                         for l in tl]))
+    # "close_tilt" (7 Dec evening review): max_chance chosen on the chance expected at
+    # kick-off (this morning's sharp chance plus the sport's usual move since the morning).
+    if CONFIG.get("close_tilt"):
+        ct = build_max_chance_ticket(close_adjusted(cands, closing_moves()))
+        if ct:
+            out.append(("close_tilt", [dict(l, book="average", sharp=l.get("sharp_power"))
+                                       for l in ct]))
     # "lead_ticket" (26 Nov evening review): the twin of h2h_ticket with one difference, the chance
     # used to choose: Pinnacle's power chance moved towards the lead books (lead_prob). fair_chance
     # stays Pinnacle's, so the audit can see whether the chosen legs shorten by the close.
@@ -2919,7 +3024,7 @@ def run(now=None, force=False, resend=False, preview=False):
                 if not gemini_keys():
                     why = "no Gemini key"
                 elif any(" 429" in line for line in AI_LOG):
-                    why = "Gemini quota used up"
+                    why = "Gemini refused the web search (quota)"
                 elif AI_LOG:
                     why = "Gemini did not answer"
                 picked["picked_by"] = f"rules, AI unavailable ({why})" if why else "rules"

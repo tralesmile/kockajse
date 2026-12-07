@@ -80,7 +80,7 @@ tweak. Every review:
    evidence or research supports them. Keep each change focused enough that its effect can
    be measured, and note in `prompts/lessons.md` any lesson the AI should apply daily.
 4. **Check.** Add or update tests for new code. Run `python tests/test_markets.py`,
-   `python tests/test_tracking.py`, `python tests/test_shadow.py`, `python tests/test_closing.py`, `python tests/test_backtest.py`, `python tests/test_power.py`, `python tests/test_late_gemini.py`, `python tests/test_chain.py`, `python tests/test_fallback.py`, `python tests/test_scoreboard.py`, `python tests/test_taxed.py`, `python tests/test_actions_budget.py`, `python tests/test_sweep.py`, `python tests/test_odds_budget.py`, `python tests/test_merge.py`, `python tests/test_late_ticket.py`, `python tests/test_breakeven.py`, `python tests/test_audit.py`, `python tests/test_recal.py`, `python tests/test_veto_ticket.py`, `python tests/test_floor_ticket.py`, `python tests/test_fav_agree.py`, `python tests/test_signal_lab.py`, `python tests/test_lead_ticket.py`, `python tests/test_math_shortlist.py`, `python tests/test_win_rate.py`, `python tests/test_tight_ticket.py`, `python tests/test_draw_void.py`, `python tests/test_max_chance.py`, `python tests/test_league_tilt.py` and `python tests/simulate.py`;
+   `python tests/test_tracking.py`, `python tests/test_shadow.py`, `python tests/test_closing.py`, `python tests/test_backtest.py`, `python tests/test_power.py`, `python tests/test_late_gemini.py`, `python tests/test_chain.py`, `python tests/test_fallback.py`, `python tests/test_scoreboard.py`, `python tests/test_taxed.py`, `python tests/test_actions_budget.py`, `python tests/test_sweep.py`, `python tests/test_odds_budget.py`, `python tests/test_merge.py`, `python tests/test_late_ticket.py`, `python tests/test_breakeven.py`, `python tests/test_audit.py`, `python tests/test_recal.py`, `python tests/test_veto_ticket.py`, `python tests/test_floor_ticket.py`, `python tests/test_fav_agree.py`, `python tests/test_signal_lab.py`, `python tests/test_lead_ticket.py`, `python tests/test_math_shortlist.py`, `python tests/test_win_rate.py`, `python tests/test_tight_ticket.py`, `python tests/test_draw_void.py`, `python tests/test_max_chance.py`, `python tests/test_league_tilt.py`, `python tests/test_close_tilt.py` and `python tests/simulate.py`;
    all must pass. After a
    change to how picks are chosen, you may start one preview run to see it work live:
    `gh api -X POST repos/tralesmile/kockajse/actions/workflows/daily.yml/dispatches -f ref=main -F 'inputs[preview]=true'`
@@ -112,9 +112,10 @@ These protect the owner's money and the honesty of the results, not the scope of
 
 ## Limits to plan around
 
-- Gemini: web search works only with `gemini-2.5-flash` on keys 1 and 2, about 20 search
-  requests a day each. A daily run uses about 14. Requests without search work on all four
-  keys with newer models. Google documents daily quotas as resetting at midnight Pacific (09:00 Skopje in winter; unverified for these keys, an earlier note said 02:00).
+- Gemini: since 1 Dec 2026 Google routes `gemini-2.5-flash` to `gemini-3.5-flash-lite`, and
+  its Gemini 3 models have no web search on the free tier, so the bot's web research has
+  failed (HTTP 429) every day from 2 Dec. Requests without search still work. The search
+  models stay in config.json: they work again if the owner ever enables billing on a key.
 - The Odds API: 500 requests a month per key, 4 keys (2,000, about 66 a day). The whole
   day (morning odds, scores, closing captures, sweep) used 58-85 a day on 5-7 Nov.
   `odds_budget.py` reads every key's balance for free each morning (`data/odds_credits.json`)

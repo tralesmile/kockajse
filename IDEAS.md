@@ -4,6 +4,18 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## New (added 7 Dec evening review; impact/confidence/effort)
+- BUILT, measuring: close_tilt, choose on the chance expected at kick-off, using each sport's usual morning-to-start move from our own captures (modelling/timing, 3/2/1). Judge in audit.md "Experiments against their control".
+- BUILT: closing credits go to the real ticket and ticket tests first (measurement, 3/3/2). Check coverage 8-10 Dec.
+- BUILT: retire value_single (38% win rate, -8% after tax) (experiments, 2/3/1).
+- DONE (finding): AI outage is structural (2.5-flash routed to 3.5-flash-lite from 1 Dec; no free search on Gemini 3). Retrying after the quota reset and searching only the final legs are DROPPED.
+- New: free score source (for example a public scoreboard feed) for matches the odds feed does not score; the Gemini fallback is dead (data, 2/2/2).
+- New: pick later in the day, after basketball injury reports, instead of 09:00 (timing, 3/2/3; changes when the email arrives, so the owner's call; late_wide/late_floor are the evidence).
+- New: no-search second opinion from a plain Gemini model fed with free injury data we fetch ourselves (unconventional, 2/1/3; the AI never beat the sharp price, so low priority).
+- New: tennis favourite calibration by round and best-of-5 before the Australian Open (leagues, 2/2/2; needs an odds history reachable from the review).
+- New: prediction-market prices (Kalshi, Polymarket via the feed's US exchange region) as a drift predictor for basketball (unconventional, 2/1/2: costs extra credits, which are tight).
+- New: football-only max_chance if the basketball drift holds on new matches (selection, 2/2/1).
+
 ## Live or measuring
 
 - [BUILT 7 Dec, shadow league_tilt] max_chance with a chance bonus for Turkey (+2.4) and Portugal (+1.5) favourites (leagues/maths, 3/2/1). Evidence: 7 seasons, 2016-26: favourites beat power-devigged

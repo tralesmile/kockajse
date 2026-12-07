@@ -99,7 +99,7 @@ with tempfile.TemporaryDirectory() as tmp:
 assert audit.success_rate_markdown(None, None) == []
 
 # Retired shadows are not logged; every other strategy is untouched.
-assert set(bot.CONFIG["retired_shadows"]) == {"late_value", "late_ticket", "late_ticket_best"}
+assert set(bot.CONFIG["retired_shadows"]) == {"late_value", "late_ticket", "late_ticket_best", "value_single"}
 pairs = [("late_value", []), ("late_floor", []), ("late_ticket", []), ("actual", [])]
 assert [s for s, _ in bot.active_shadows(pairs)] == ["late_floor", "actual"]
 assert bot.active_shadows(("late_value", "late_power", "late_wide"), str) \

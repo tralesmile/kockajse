@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-07 (evening): why the AI stopped, and your ticket's price checks are fixed
+
+- The AI outage is not a temporary quota problem. On 1 December Google moved the bot's search model (gemini-2.5-flash) to a newer one, and its newer models offer no free web search. This corrects my guess this morning that someone else was using your quota (the exposed key in nbabettingapp should still be replaced). Your ticket keeps coming from the no-AI "highest win chance" rule.
+- Your choice: turning on billing for one Gemini key would likely bring the research back for very little money (Google's price list shows 5,000 free searches a month once billing is on, plus small text charges). I do not recommend it, because the research never measurably improved the picks. One side effect: matches that the odds service gives no score for can no longer be looked up, so such a bet may be voided.
+- Fixed: only 1 of the 7 picks on your 4-6 December tickets had its price checked again before the start, because side tests used up the daily allowance first. Your ticket now goes first and credits are kept back for its later matches. I also stopped one losing side test ("value singles").
+- New side test "close_tilt": basketball favourites tend to look about 1 point weaker at tip-off than in the morning (75 matches so far), while football ones barely move. The test chooses with that correction; on 7 of the last 10 days it would have picked differently.
+- Your real ticket is chosen as before. The expected gain from the new test is small (around a point of win chance) and unproven. Paper mode should stay on.
+
 ## 2026-12-07: a new side test for leagues where favourites win more than the prices say
 
 - The AI (Gemini) has not answered for six days (every key is out of quota or points at a model that no longer exists), so tickets since 3 Dec came from the no-AI fallback rule. Two of the four settled (56 and 57 won, 58 and 59 lost). Past tests showed the AI added no accuracy, so little is lost, but I could not fix the quota from here. If the key in your other project (nbabettingapp) is public, rotate it: someone else may be using the quota.
