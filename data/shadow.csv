@@ -1622,3 +1622,4 @@ date,strategy,shadow_id,event_id,sport_key,match,start,market,sel,point,pick,odd
 2026-12-06,floor_ticket,2026-12-06-floor_ticket-1,c7bd9abc529347daa96b4268f0fa8c77,basketball_nba,Denver Nuggets v Sacramento Kings,2026-12-07T02:10:00Z,h2h,Denver Nuggets,,Denver Nuggets to win,1.14,unibet_se,0.8987,0.0245,pending,
 2026-12-06,power_ticket,2026-12-06-power_ticket-1,388c70bbc3bc49af4a2245b4caebd730,soccer_italy_serie_a,Genoa v Torino,2026-12-06T11:30:00Z,totals,Under,2.5,Under 2.5 goals,1.62,average,0.5979,-0.0314,pending,
 2026-12-06,power_ticket,2026-12-06-power_ticket-1,c392b1fa1b32963c5daf3a415a0dfc2a,soccer_italy_serie_a,AC Milan v Parma,2026-12-06T19:45:00Z,totals,Over,2.5,Over 2.5 goals,1.55,average,0.6164,-0.0446,pending,
+2026-12-07,late_wide,2026-12-07-late_wide-1,c7bd9abc529347daa96b4268f0fa8c77,basketball_nba,Denver Nuggets v Sacramento Kings,2026-12-07T02:10:00Z,h2h,Denver Nuggets,,Denver Nuggets to win,1.13,unibet_se,0.8922,0.0082,pending,
