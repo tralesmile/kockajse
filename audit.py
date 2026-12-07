@@ -462,7 +462,7 @@ TICKET_STRATEGIES = ("actual", "actual_best", "ai_own", "market", "tax_best", "t
                      "power_ticket", "h2h_ticket", "h2h_ticket_best", "lead_ticket", "lead_ticket_best",
                      "floor_ticket", "late_floor",
                      "old_shortlist", "banker_double", "late_ticket", "late_ticket_best", "veto_ticket", "veto_ticket_best",
-                     "prev_rule", "tight_ticket", "tight_ticket_best", "max_chance")
+                     "prev_rule", "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt")
 
 
 def ticket_joint_calibration(shadow_rows, edges=(0.0, 0.30, 0.45, 0.60, 0.75, 1.01), min_n=5):

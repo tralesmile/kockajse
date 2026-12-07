@@ -45,6 +45,7 @@
   "min_bookmakers_lines": 4,
   "ai_options": 6,
   "tight_max_total_odds": 2.65,
+  "league_tilt": {"soccer_turkey_super_league": 0.024, "soccer_portugal_primeira_liga": 0.015},
   "ai_weight": 0.2,
   "ticket_market_tiers": [["h2h"], ["h2h", "dc"], null],
   "ticket_objective": "taxed_ev",

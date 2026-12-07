@@ -1046,7 +1046,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "actual", "likely_ticket", "tax_best", "tax_market", "veto_ticket",
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
-                   "tight_ticket", "tight_ticket_best", "max_chance")
+                   "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1612,6 +1612,7 @@ SHADOW_FIELDS = ["date", "strategy", "shadow_id", "event_id", "sport_key", "matc
 SHADOW_NAMES = {
     "actual": "The real paper ticket",
     "max_chance": "Highest win chance ticket: any fetched match, total odds near the minimum (no AI)",
+    "league_tilt": "League-tilted max_chance: favourites in leagues where history shows they beat the sharp price get a small chance bonus (no AI)",
     "market": "Market only (most likely ticket, no AI)",
     "ai_own": "The AI's own ticket",
     "edge_first": "Best expected return within the AI's verdicts",
@@ -1834,6 +1835,21 @@ def build_max_chance_ticket(cands, odds_key="odds"):
     return None
 
 
+def tilt_candidates(cands, tilt=None):
+    """Candidates with power_prob moved by a per-league bonus (7-season backtest, 8 Dec 2026
+    review: Turkish and Portuguese favourites beat the power-devigged Pinnacle close by 4.8 and
+    3.0 points, z 3.2 and 2.2 of 20 leagues; shrunk by half here). Only used by the
+    "league_tilt" shadow so the effect can be judged on the same days as max_chance."""
+    tilt = CONFIG.get("league_tilt", {}) if tilt is None else tilt
+    out = []
+    for c in cands:
+        bonus = tilt.get(c.get("sport_key"), 0.0)
+        if bonus and c.get("power_prob") and c.get("market") == "h2h":
+            c = dict(c, power_prob=min(0.97, c["power_prob"] + bonus))
+        out.append(c)
+    return out
+
+
 def build_fallback_ticket(cands):
     """Real ticket when the AI cannot answer (2 Dec 2026 review): the no-AI "max_chance" rule
     (moneylines only, total odds 2.50-2.65, highest joint power chance) as a ticket dict.
@@ -1945,6 +1961,13 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
     if legs:
         out.append(("max_chance", [dict(l, book="average", sharp=l.get("sharp_power"))
                                    for l in legs]))
+    # "league_tilt" (8 Dec review): max_chance with a small chance bonus for leagues whose
+    # favourites beat the sharp price over seven seasons. Logged every day (identical days cancel in paired comparisons).
+    if CONFIG.get("league_tilt"):
+        tl = build_max_chance_ticket(tilt_candidates(cands))
+        if tl:
+            out.append(("league_tilt", [dict(l, book="average", sharp=l.get("sharp_power"))
+                                        for l in tl]))
     # "lead_ticket" (26 Nov evening review): the twin of h2h_ticket with one difference, the chance
     # used to choose: Pinnacle's power chance moved towards the lead books (lead_prob). fair_chance
     # stays Pinnacle's, so the audit can see whether the chosen legs shorten by the close.

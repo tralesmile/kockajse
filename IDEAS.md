@@ -6,6 +6,14 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ## Live or measuring
 
+- [BUILT 7 Dec, shadow league_tilt] max_chance with a chance bonus for Turkey (+2.4) and Portugal (+1.5) favourites (leagues/maths, 3/2/1). Evidence: 7 seasons, 2016-26: favourites beat power-devigged
+  Pinnacle close by +4.8 (z 3.2, n 1,003) and +3.0 (z 2.2, n 1,026), overall +0.8, 17 other leagues within noise; Bonferroni p about 0.03 for Turkey. Judge by win chance at close and results v max_chance on
+  differing days; drop if not higher after about 15 such days.
+- [DROPPED 7 Dec] Elo (home-built, 56,598 matches) as an agreement filter or tilt on top of the sharp price (modelling, 1/3/2): where Elo dissents the favourite still beats the market by +3.1, where it agrees by
+  +1.0, so no positive information. Home v away favourite bias: +0.7 v +1.1, no difference (dropped).
+- Brainstorm 7 Dec, NOT BUILT: Gemini retry at 08:05Z after the quota reset when every call 429s (workflow, 2/2/2; AI has no proven value, but it has been down six days); search only the final legs (quota,
+  2/2/2); Gemini grounding on a second Google project (unconventional, needs owner); Turkish/Portuguese-only banker (selection, 2/1/2, wait for league_tilt); steam gate at late kick-off (timing, covered).
+
 - Brainstorm 3 Dec (impact/confidence/effort). NOT BUILT: AI retry after quota reset when all search calls 429 before 08:05Z (workflow, 2/2/2; the AI adds no measurable accuracy, so low value;
   revisit when the reset hour is confirmed); search only the ticket's final legs instead of 12 matches (workflow, 2/2/2; halves quota); morning model probe (reliability, 2/3/1);
   Trixie/system bet over three favourites (bet types, 1/3/2; margin on each sub-bet); exchange-commission execution (data, 1/2/3; best-price shadows already include exchanges).

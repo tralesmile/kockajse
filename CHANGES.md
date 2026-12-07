@@ -2,6 +2,13 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-07: a new side test for leagues where favourites win more than the prices say
+
+- The AI (Gemini) has not answered for six days (every key is out of quota or points at a model that no longer exists), so tickets since 3 Dec came from the no-AI fallback rule. Two of the four settled (56 and 57 won, 58 and 59 lost). Past tests showed the AI added no accuracy, so little is lost, but I could not fix the quota from here. If the key in your other project (nbabettingapp) is public, rotate it: someone else may be using the quota.
+- I tested whether a home-built team rating (Elo) adds anything to the sharp bookmaker's price on 56,598 football matches. It does not, so that idea is dropped.
+- The same data showed Turkish and Portuguese favourites win a few points more often than the prices imply (Turkey 4.8 points, a fairly strong signal; Portugal 3 points). New side test "league_tilt": the highest-win-chance ticket with a small bonus for those two leagues. It only runs beside your ticket and does not change it.
+- Expect no change in your ticket. Paper mode should stay on; nothing beats the tax yet.
+
 ## 2026-12-02: safer ticket when the AI cannot answer
 
 - This morning every Gemini key failed (two ran out of quota, two report that the model they were set to no longer exists), so the bot picked its ticket with no research. The old fallback rule then chose two NBA coin-flip bets (a handicap and a total) at total odds 3.44, only about a 29% chance to win.

@@ -1514,3 +1514,26 @@ Researched: none new beyond the earlier reviews' list (no web search was run in 
 Changed: this log and IDEAS.md only. Bot and CHANGES.md untouched.
 LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 1.6+ floor_ticket 60% (4 scored); real ticket 36%. Return after tax: late_wide -2.1% and banker -2.2% best; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: ticket 56 result, Gemini search recovery on 4 Dec, max_chance v actual, tight_ticket, old_shortlist kill rule. Next different strategy: morning model probe; Polymarket/Kalshi price as a shadow source if a free history appears.
+
+
+## 2026-12-07 (review): AI down for six days, Elo idea tested and dropped, league_tilt shadow built
+
+Measured: tickets 56-59 settled 2 won, 2 lost (ledger now 59 tickets, bankroll 214.72, ticket 60 open: Sevilla 1.43 ...). Since 2 Dec the scout names no matches ("AI scout named no matches", research files hold only 2 keys): every
+Gemini key 429s (2.5-flash keys 1-2 quota "limit 20", keys 3-4 404 "model gone", 3.5-flash-lite with search 429 on all four, 07:05Z run of 7 Dec). So tickets 56-60 are max_chance fallback tickets;
+this is six days in a row, so the quota is not recovering by 07:05Z. The AI showed no accuracy gain before, so the cost is small, but its research is not being used at all. Scoreboard unchanged in substance
+(nothing beats the tax; win-chance leaders banker 91%, fav_flat/late_wide 83-87%; real ticket 36%).
+Research tests (code over the 7-season football mirror, 56,598 matches with Pinnacle closing prices; scratch script, not committed):
+(1) Elo as an independent second opinion: home-built Elo (K 20, goal-margin multiplier, home +60), favourites with market chance 55-85%. Where Elo thinks the favourite is weaker than the market, the
+favourite beats the proportional de-vigged price by +3.1 +- 0.8 points; where Elo agrees or is more bullish +1.0 +- 0.5. Elo carries no positive information beyond the sharp price: DROPPED.
+(2) Calibration by league, power-devigged Pinnacle close, favourites 55-85% (2016-2026): overall +0.8 points (z 2.2, favourites slightly under-priced: the power method is nearly right). Turkey Super Lig +4.8
+(n 1,003, z 3.2), Portugal Primeira +3.0 (n 1,026, z 2.2), Scottish Championship -4.0 (z -1.7); the other 17 leagues are within noise. One of 20 comparisons at z 3.2 has a Bonferroni p of about 0.03: suggestive, not proven.
+Built: shadow "league_tilt" = the max_chance rule with a small chance bonus for Turkey (+2.4 points) and Portugal (+1.5), half the observed gap, config league_tilt. It is logged every day so it pairs with max_chance and
+the real ticket. Real ticket untouched. Judge: win chance at close and results of league_tilt v max_chance on days they differ; drop if after about 15 differing days its win rate is not higher; extend the tilt only if the
+shadow confirms it.
+Researched: web search was not used this session (sandbox allows it, but no new project turned up in earlier reviews' lists); the Elo test is the practitioner-standard "does a model add to the closing line" check.
+Ideas considered (9): Elo second opinion (modelling, tested, dropped), league calibration tilt (leagues, built as shadow), probe Gemini at 08:05Z after the reset when all calls 429 (workflow, 2/2/2, owner's quota question
+still open), search only the ticket's final legs (quota, 2/2/2), home/away split of favourite bias (+0.7 v +1.1, no difference: dropped), Bayesian shrinkage of league bonuses (maths, built in simple form: half the gap),
+Turkish/Portuguese-only banker (selection, 2/1/2: wait for the shadow), Gemini grounding on a second Google project (unconventional, needs owner), a market-consensus "steam" gate at late kick-off (timing, covered by late shadows).
+Security note repeated: the other repo nbabettingapp has a Gemini key in source; if it is public, third parties may be spending the quota that the daily run needs (a plausible cause of the 20-a-day limit being hit before 07:05Z). Rotate it.
+LEADERS unchanged: win rate banker singles 91%, fav_flat/late_wide 83-87%; tickets at 2.50+ capped near 38-40% (max_chance/real 36-37%); floor_ticket 60% on few scored. Return after tax: late_wide about -2% and banker -2%
+best; NOTHING beats the tax; go/no-go NO-GO. Next different strategy: whichever of league_tilt / a Gemini retry after reset the data favours; Polymarket price as a shadow if a free history appears.
