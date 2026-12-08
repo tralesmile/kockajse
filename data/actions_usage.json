@@ -1,12 +1,12 @@
 {
-  "measured": "2026-12-08T08:27:40+00:00",
+  "measured": "2026-12-08T09:03:55+00:00",
   "private": false,
   "cycle_start": "2026-12-01",
-  "minutes": 6201,
-  "closing_today": 113,
+  "minutes": 6238,
+  "closing_today": 150,
   "day": "2026-12-08",
   "per_workflow": {
-    "Closing prices": 6051,
+    "Closing prices": 6088,
     "Daily ticket": 140,
     "Email bot updates": 4,
     "Historical backtest": 6
