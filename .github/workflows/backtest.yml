@@ -2,7 +2,7 @@ name: Historical backtest
 
 # Replays the bot's selection rules on several seasons of European football prices from
 # football-data.co.uk (free CSV files, updated twice a week) and commits the report to
-# data/backtest/ (plus the tennis calibration, tennis_lab.py). Runs once a month; the review task can also read the committed report.
+# data/backtest/. Runs once a month; the review task can also read the committed report.
 # No Odds API or Gemini use.
 on:
   schedule:
@@ -26,11 +26,6 @@ jobs:
           seasons=1920,2021,2122,2223,2324,2425,2526
           python backtest.py --fetch --seasons $seasons > /dev/null
           python backtest.py --fetch --seasons $seasons --timing open > /dev/null
-      - name: Tennis favourites against the sharp price
-        continue-on-error: true  # a separate source; it must not hold back the football report
-        run: |
-          pip install -q openpyxl==3.1.5
-          python tennis_lab.py --fetch
       - name: Commit the report
         run: |
           git config user.name "betting-bot"

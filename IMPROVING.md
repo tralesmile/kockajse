@@ -80,7 +80,7 @@ tweak. Every review:
    evidence or research supports them. Keep each change focused enough that its effect can
    be measured, and note in `prompts/lessons.md` any lesson the AI should apply daily.
 4. **Check.** Add or update tests for new code. Run `python tests/test_markets.py`,
-   `python tests/test_tracking.py`, `python tests/test_shadow.py`, `python tests/test_closing.py`, `python tests/test_backtest.py`, `python tests/test_power.py`, `python tests/test_late_gemini.py`, `python tests/test_chain.py`, `python tests/test_fallback.py`, `python tests/test_scoreboard.py`, `python tests/test_taxed.py`, `python tests/test_actions_budget.py`, `python tests/test_sweep.py`, `python tests/test_odds_budget.py`, `python tests/test_merge.py`, `python tests/test_late_ticket.py`, `python tests/test_breakeven.py`, `python tests/test_audit.py`, `python tests/test_recal.py`, `python tests/test_veto_ticket.py`, `python tests/test_floor_ticket.py`, `python tests/test_fav_agree.py`, `python tests/test_signal_lab.py`, `python tests/test_lead_ticket.py`, `python tests/test_math_shortlist.py`, `python tests/test_win_rate.py`, `python tests/test_tight_ticket.py`, `python tests/test_draw_void.py`, `python tests/test_max_chance.py`, `python tests/test_league_tilt.py`, `python tests/test_close_tilt.py`, `python tests/test_tennis_lab.py` and `python tests/simulate.py`;
+   `python tests/test_tracking.py`, `python tests/test_shadow.py`, `python tests/test_closing.py`, `python tests/test_backtest.py`, `python tests/test_power.py`, `python tests/test_late_gemini.py`, `python tests/test_chain.py`, `python tests/test_fallback.py`, `python tests/test_scoreboard.py`, `python tests/test_taxed.py`, `python tests/test_actions_budget.py`, `python tests/test_sweep.py`, `python tests/test_odds_budget.py`, `python tests/test_merge.py`, `python tests/test_late_ticket.py`, `python tests/test_breakeven.py`, `python tests/test_audit.py`, `python tests/test_recal.py`, `python tests/test_veto_ticket.py`, `python tests/test_floor_ticket.py`, `python tests/test_fav_agree.py`, `python tests/test_signal_lab.py`, `python tests/test_lead_ticket.py`, `python tests/test_math_shortlist.py`, `python tests/test_win_rate.py`, `python tests/test_tight_ticket.py`, `python tests/test_draw_void.py`, `python tests/test_max_chance.py`, `python tests/test_league_tilt.py`, `python tests/test_close_tilt.py`, `python tests/test_league_yield.py` and `python tests/simulate.py`;
    all must pass. After a
    change to how picks are chosen, you may start one preview run to see it work live:
    `gh api -X POST repos/tralesmile/kockajse/actions/workflows/daily.yml/dispatches -f ref=main -F 'inputs[preview]=true'`
@@ -120,7 +120,8 @@ These protect the owner's money and the honesty of the results, not the scope of
   day (morning odds, scores, closing captures, sweep) used 58-85 a day on 5-7 Nov.
   `odds_budget.py` reads every key's balance for free each morning (`data/odds_credits.json`)
   and cuts the closing and sweep credits when the month would not last; check it each review.
-- GitHub Actions: the repository is private, so GitHub Free includes only about 2,000
+- GitHub Actions: the repository has been public since early December 2026 (data/actions_usage.json), so
+  standard runners are free. While it was private, GitHub Free included only about 2,000
   Linux minutes a month (USD 12, reset each billing cycle, apparently the 1st), shared
   with the owner's other private repositories; when they run out GitHub starts no job at
   all, not even the daily ticket (this happened on 6 Nov 2026 at 15:57 UTC after the

@@ -164,20 +164,84 @@ def all_fixtures(start, end):
     return fixtures
 
 
-def default_keys(fixtures):
-    """Leagues to price when the AI scout is unavailable: every sport gets a turn."""
+def league_yield(folder=None, cfg=None):
+    """How often a match of each league offers a fairly priced favourite, from the price
+    archive (data/odds). Returns ({sport_key: share}, overall share).
+
+    A ticket at a fixed total price wins most often when each leg's chance x price is near 1,
+    so a "good leg" is a match winner the ticket may use with chance x price of at least the
+    threshold (0.97). On 8 Dec 2026 leagues differed a lot (women's football 0%, Champions
+    League 63% of favourites) and the difference persisted: shares from the first half of
+    the archive correlated 0.70 with the second half. Rarely seen leagues are pulled towards
+    the overall share, so a new league still gets priced."""
+    import gzip
+    cfg = CONFIG.get("league_yield", {}) if cfg is None else cfg
+    folder = folder or STATE_PATH.parent / "odds"
+    seen = {}
+    for path in sorted(Path(folder).glob("*.json.gz"))[-cfg.get("days", 60):]:
+        with gzip.open(path, "rt") as fh:
+            events = json.load(fh)["events"]
+        for e in events:
+            seen[e["id"]] = e  # a match listed on two days counts once
+    counts = {}
+    for e in seen.values():
+        event = {"id": e["id"], "sport_key": e["sport_key"], "home_team": e["home"],
+                 "away_team": e["away"], "commence_time": e["start"],
+                 "bookmakers": [{"key": book, "markets": [
+                     {"key": "h2h", "outcomes": [{"name": n, "point": pt, "price": price}
+                                                 for n, pt, price in markets["h2h"]]}]}
+                     for book, markets in e["books"].items() if "h2h" in markets]}
+        good = any(c["market"] == "h2h"
+                   and c["power_prob"] * c["odds"] >= cfg.get("threshold", 0.97)
+                   for c in candidates_from_event(event))
+        n = counts.setdefault(e["sport_key"], [0, 0])
+        n[0] += 1
+        n[1] += good
+    total = sum(n for n, _ in counts.values())
+    if not total:
+        return {}, 0.0
+    overall = sum(g for _, g in counts.values()) / total
+    shrink = cfg.get("shrink", 20)
+    return ({k: (g + shrink * overall) / (n + shrink) for k, (n, g) in counts.items()},
+            overall)
+
+
+def default_keys(fixtures, yields=None):
+    """Leagues to price when the AI scout names none (every day since 2 Dec 2026).
+
+    The odds budget buys a fixed number of leagues, so they are ranked by the number of
+    fairly priced favourites to expect today: matches listed x the league's share from
+    league_yield(). The best league of every sport comes first, so each sport gets a turn.
+    Until 8 Dec the order was the priority list and then the alphabet, which priced two
+    Australian matches before a full programme elsewhere. Without a price archive (or
+    without "league_yield" in the config) the old order is used."""
     by_sport = {}
+    count = {}
     for event in fixtures:
         keys = by_sport.setdefault(sport_of(event["sport_key"]), [])
+        count[event["sport_key"]] = count.get(event["sport_key"], 0) + 1
         if event["sport_key"] not in keys:
             keys.append(event["sport_key"])
+    limit = CONFIG["max_odds_requests_per_day"]
+    if yields is None and CONFIG.get("league_yield"):
+        try:
+            yields = league_yield()
+        except Exception as exc:  # noqa: BLE001 - ranking must never stop the daily run
+            print(f"League ranking unavailable: {exc}")
+    sports = [s for s in ("soccer", "basketball", "tennis", "handball") if s in by_sport]
+    if yields and yields[0]:
+        share, overall = yields
+        order = [k for s in sports for k in by_sport[s]]  # priority list first (ties)
+        ranked = sorted(order, key=lambda k: -count[k] * share.get(k, overall))
+        firsts = [next(k for k in ranked if sport_of(k) == s) for s in sports]
+        return list(dict.fromkeys(firsts + ranked))[:limit]
     result = []
-    queues = [by_sport[s] for s in ("soccer", "basketball", "tennis", "handball") if s in by_sport]
+    queues = [by_sport[s] for s in sports]
     while any(queues):
         for queue in queues:
             if queue:
                 result.append(queue.pop(0))
-    return result[:CONFIG["max_odds_requests_per_day"]]
+    return result[:limit]
 
 
 def ai_scout(fixtures, today):

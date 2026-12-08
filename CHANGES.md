@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-08: the bot now prices the leagues most likely to give a good bet
+
+- Since the AI stopped, the bot chose which leagues to get prices for from a fixed list and then in alphabetical order. That could spend a request on two Australian matches and skip a full programme elsewhere.
+- It now ranks leagues by how many fairly priced favourites to expect that day, learned from its own saved prices. This held up when tested: leagues that looked good in the first half of the data gave about 60% more such favourites per match in the second half.
+- Your ticket rule, odds limits, stake and paper mode are unchanged. Expect a small gain on busy days (probably under 1 point of win chance) and none on quiet days, so about 38% stays the realistic figure. I will check after about three weeks and undo it if the pool is not better.
+- Also tested, with nothing to use: season timing, rest days and seven more football leagues. A tennis test before January's Australian Open could not run because the data site refuses automated downloads.
+- To note before mid-January: with the AI's web search gone, the bot has no way to get most tennis results, so a tennis pick on your ticket would be recorded as void. I plan to deal with that before the tournament.
+
 ## 2026-12-07 (evening): why the AI stopped, and your ticket's price checks are fixed
 
 - The AI outage is not a temporary quota problem. On 1 December Google moved the bot's search model (gemini-2.5-flash) to a newer one, and its newer models offer no free web search. This corrects my guess this morning that someone else was using your quota (the exposed key in nbabettingapp should still be replaced). Your ticket keeps coming from the no-AI "highest win chance" rule.

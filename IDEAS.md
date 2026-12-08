@@ -4,6 +4,18 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 8 Dec review (impact/confidence/effort)
+- BUILT, live, measuring: rank the leagues to price by fairly priced favourites to expect, learned from data/odds (new data use / explore-exploit budget allocation, unconventional; 3/3/2). Replaces alphabetical order. Judge: audit.md pool table, ~21 days; revert unless good matches per day rise.
+- DROPPED (tested, football 2012-26): season phase, rest <=3 days, after a break, midweek, December, rest advantage (modelling, 1/4/1); tilts for Brazil, Denmark, Finland, Japan, Norway, Sweden, USA (leagues, 1/3/1).
+- DROPPED: blend of Pinnacle with BetOnline/BetAnySports (maths, 1/3/1: tiny error gain; lead_ticket covers it); shrink toward the books' average (1/2/1: nothing out of sample).
+- BLOCKED: tennis favourite calibration on tennis-data.co.uk (403 to GitHub's runners; needs the owner to supply files) (leagues, 2/2/2).
+- CHECKED: league_tilt out of sample 2012-16: same direction (Turkey +1.4, Portugal +3.0 v -0.4 overall), weak support, keep.
+- New, URGENT before mid-January: tennis has no score source since Gemini search died; find a free one or keep tennis off the real ticket (data, 3/3/2).
+- New: Scottish Championship malus (-2) if the feed ever lists it (leagues, 1/3/1).
+- New: h2h-only morning requests to buy twice the leagues (budget, 2/2/2: stops the totals/spread shadows, which the data already rejects; decide after the pool table).
+- New: exchange price net of commission as a second best-price ticket (bet execution, 2/2/2; unconventional; depends on the owner having exchange access).
+- New: shorten the daily chain's reliance on GitHub handovers if more links stick in "queued" (reliability, 2/2/2; 1 in 400 so far).
+
 ## New (added 7 Dec evening review; impact/confidence/effort)
 - BUILT, measuring: close_tilt, choose on the chance expected at kick-off, using each sport's usual morning-to-start move from our own captures (modelling/timing, 3/2/1). Judge in audit.md "Experiments against their control".
 - BUILT: closing credits go to the real ticket and ticket tests first (measurement, 3/3/2). Check coverage 8-10 Dec.

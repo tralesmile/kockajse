@@ -810,6 +810,49 @@ def success_rate_markdown(menu=None, check=None):
 # (about 0.95-0.97 in soccer, basketball and tennis). Above this the two prices are probably
 # for different bets: handball read 1.03 until 1 Dec (Pinnacle voids a draw, the others
 # price it).
+def pool_check(odds_dir, since="2026-12-09", before_days=28, threshold=0.97):
+    """Is the priced pool better since leagues are ranked by yield (8 Dec review)?
+
+    Per archived day: leagues, matches, matches with a fairly priced favourite (chance x
+    price of at least the threshold) and the no-AI ticket's morning win chance. Returns
+    [(period, days, leagues, matches, good matches, win chance)] as daily means."""
+    import bot
+    periods = {"before": [], "since": []}
+    for path in sorted(Path(odds_dir).glob("*.json.gz")):
+        events = _events_from_snapshot(path)
+        cands = [c for e in events for c in bot.candidates_from_event(e) if c["market"] == "h2h"]
+        good = {c["event_id"] for c in cands if c["power_prob"] * c["odds"] >= threshold}
+        ticket = bot.build_max_chance_ticket(cands)
+        chance = math.prod(l["power_prob"] for l in ticket) if ticket else None
+        periods["since" if path.name[:10] >= since else "before"].append(
+            (len({e["sport_key"] for e in events}), len(events), len(good), chance))
+    out = []
+    for name, label in (("before", f"{before_days} days before {since}"),
+                        ("since", f"from {since}")):
+        days = periods[name][-before_days:] if name == "before" else periods[name]
+        if not days:
+            continue
+        chances = [d[3] for d in days if d[3] is not None]
+        out.append((label, len(days)) + tuple(sum(d[i] for d in days) / len(days) for i in range(3))
+                   + (sum(chances) / len(chances) if chances else None,))
+    return out
+
+
+def pool_markdown(rows):
+    if not rows:
+        return []
+    out = ["## Is the priced pool better with leagues ranked by yield?", "",
+           "Daily means from the price archive. A \"good match\" has a favourite whose chance "
+           "x price is at least 0.97. Days of the week differ a lot, so compare after about "
+           "three weeks; undo the ranking if good matches per day are not higher by then.", "",
+           "| Period | Days | Leagues | Matches | Good matches | Ticket win chance |",
+           "|---|---|---|---|---|---|"]
+    out += [f"| {p} | {n} | {lg:.1f} | {m:.0f} | {g:.1f} | "
+            f"{'-' if w is None else format(w, '.1%')} |" for p, n, lg, m, g, w in rows]
+    out.append("")
+    return out
+
+
 SANITY_LIMIT = 0.995
 
 
@@ -1022,6 +1065,10 @@ def write(data_dir=None, ai_weight=0.2):
         pass
     try:
         text += "\n".join(experiment_markdown(experiment_pairs(rows("shadow"), rows("closing"))))
+    except Exception:  # noqa: BLE001 - optional
+        pass
+    try:
+        text += "\n".join([""] + pool_markdown(pool_check(data_dir / "odds")))
     except Exception:  # noqa: BLE001 - optional
         pass
     (data_dir / "audit.md").write_text(text)
