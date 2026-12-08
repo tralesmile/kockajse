@@ -29,6 +29,8 @@ from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import momentum
+
 ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "config.json").read_text())
 STATE_PATH = ROOT / "data" / "state.json"
@@ -80,6 +82,8 @@ LAST_SHORT = None  # (shortlist, chosen ids) from the latest AI decision
 SCORES = {}  # final scores fetched during this run, by event id
 SHADOW_TODAY = []  # today's shadow tickets, (strategy, legs)
 RAW_EVENTS = []  # every event with odds fetched this run (wide value scan, odds archive)
+MOMENTUM = {}  # (event id, team) -> momentum signal, filled once a run
+MOMENTUM_REPORT = {}  # how many fixtures got a signal and which names did not match
 MODELS_OUT = set()  # (key number, model) pairs that stopped working during this run
 
 
@@ -1111,7 +1115,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
-                   "close_tilt")
+                   "close_tilt", "momentum_tilt")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1157,7 +1161,7 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("max_chance", "league_tilt", "close_tilt"))
+CLOSING_TIERS = (("actual",), ("max_chance", "league_tilt", "close_tilt", "momentum_tilt"))
 
 
 def closing_priority():
@@ -1736,6 +1740,7 @@ SHADOW_NAMES = {
     "actual": "The real paper ticket",
     "max_chance": "Highest win chance ticket: any fetched match, total odds near the minimum (no AI)",
     "league_tilt": "League-tilted max_chance: favourites in leagues where history shows they beat the sharp price get a small chance bonus (no AI)",
+    "momentum_tilt": "Momentum max_chance: favourites whose price shortened in their previous match (more than the opponent's) get a small chance bonus (no AI)",
     "close_tilt": "Kick-off-adjusted max_chance: each sport's usual move of the favourite's chance from the morning to the start is added before choosing (no AI)",
     "market": "Market only (most likely ticket, no AI)",
     "ai_own": "The AI's own ticket",
@@ -2012,6 +2017,43 @@ def close_adjusted(cands, moves):
     return out
 
 
+def refresh_momentum(cands, day):
+    """Read this season's football-data files and note each fixture's momentum signal
+    (see momentum.py). Failures leave it empty, which changes nothing."""
+    MOMENTUM.clear()
+    MOMENTUM_REPORT.clear()
+    cfg = CONFIG.get("momentum")
+    if not cfg:
+        return
+    try:
+        leagues = momentum.load({c["sport_key"] for c in cands}, day)
+        found, report = momentum.signals(cands, leagues, cfg)
+        MOMENTUM.update(found)
+        MOMENTUM_REPORT.update(report)
+        print(f"Momentum: {report['with_signal']} of {report['fixtures']} fixtures; "
+              f"unmatched: {report['unmatched']}")
+    except Exception as exc:  # an optional signal must never stop the run
+        print(f"Momentum failed: {exc}")
+
+
+def momentum_ticket(cands):
+    """The max_chance rule on chances corrected by the momentum signal; the legs keep their
+    unchanged sharp chances, so every record and report stays on Pinnacle's figures."""
+    legs = build_max_chance_ticket(momentum.tilt(cands, MOMENTUM, CONFIG.get("momentum")))
+    if not legs:
+        return None
+    original = {(c["event_id"], c.get("market"), c.get("sel")): c for c in cands}
+    return [dict(original[(l["event_id"], l.get("market"), l.get("sel"))], odds=l["odds"])
+            for l in legs]
+
+
+def settleable(cands):
+    """Without the AI there is no second results source, and the scores feed has none for
+    tennis: such a leg would end up void, which flatters the record."""
+    skip = tuple(CONFIG.get("no_score_without_ai") or ())
+    return [c for c in cands if not (skip and c.get("sport_key", "").startswith(skip))]
+
+
 def build_fallback_ticket(cands):
     """Real ticket when the AI cannot answer (2 Dec 2026 review): the no-AI "max_chance" rule
     (moneylines only, total odds 2.50-2.65, highest joint power chance) as a ticket dict.
@@ -2020,7 +2062,10 @@ def build_fallback_ticket(cands):
     total odds and a 29% chance. The AI adds no measurable accuracy (Brier gain -3.4 +- 1.8
     x0.0001), so the day's real ticket should be the success-rate benchmark, not the loosest
     rule. Returns None when no moneyline ticket fits (the caller then uses the old rules)."""
-    legs = build_max_chance_ticket(cands)
+    legs = None
+    if MOMENTUM and (CONFIG.get("momentum") or {}).get("real_ticket"):
+        legs = momentum_ticket(cands)
+    legs = legs or build_max_chance_ticket(cands)
     if not legs:
         return None
     total = math.prod(l["odds"] for l in legs)
@@ -2130,6 +2175,13 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
         if tl:
             out.append(("league_tilt", [dict(l, book="average", sharp=l.get("sharp_power"))
                                         for l in tl]))
+    # "momentum_tilt" (8 Dec evening review): max_chance with the previous match's price
+    # movement of both sides taken into account (momentum.py). max_chance is its control.
+    if MOMENTUM:
+        mt = momentum_ticket(cands)
+        if mt:
+            out.append(("momentum_tilt", [dict(l, book="average", sharp=l.get("sharp_power"))
+                                          for l in mt]))
     # "close_tilt" (7 Dec evening review): max_chance chosen on the chance expected at
     # kick-off (this morning's sharp chance plus the sport's usual move since the morning).
     if CONFIG.get("close_tilt"):
@@ -3077,6 +3129,10 @@ def run(now=None, force=False, resend=False, preview=False):
         cands = pick_ticket(now)
         result = ai_pick(cands, local)
         analysis = ""
+        wide = wide_candidates()
+        if result is None:
+            cands, wide = settleable(cands), settleable(wide)
+        refresh_momentum(cands, local.date())
         if result is None:
             picked = (build_fallback_ticket(cands)
                       or (build_taxed_ticket(cands)
@@ -3110,7 +3166,7 @@ def run(now=None, force=False, resend=False, preview=False):
         shadows = []
         try:
             shadows = shadow_tickets(cands, LAST_SHORT[0] if result is not None and LAST_SHORT
-                                     else None, ticket, wide=wide_candidates())
+                                     else None, ticket, wide=wide)
         except Exception as exc:  # the experiment must never stop the daily ticket
             print(f"Shadow tickets failed: {exc}")
         shadows = active_shadows(shadows)
@@ -3158,7 +3214,7 @@ def run(now=None, force=False, resend=False, preview=False):
             subject = "PREVIEW, not counted | " + subject
             (ROOT / "data" / "preview.json").write_text(json.dumps(
                 {"when": iso(now), "ticket": ticket, "note": note, "log": AI_LOG,
-                 "shadow": shadow_rows(today, SHADOW_TODAY),
+                 "shadow": shadow_rows(today, SHADOW_TODAY), "momentum": MOMENTUM_REPORT,
                  "credits_left": credits_left}, indent=2) + "\n")
         send_email(subject, html)
         print(subject)
@@ -3167,7 +3223,7 @@ def run(now=None, force=False, resend=False, preview=False):
         # What the AI calls did on this run, for troubleshooting.
         (STATE_PATH.parent / "last_run.json").write_text(json.dumps(
             {"when": iso(now), "ai_log": [line[:700] for line in AI_LOG],
-             "odds_requests_left": credits_left}, indent=2) + "\n")
+             "momentum": MOMENTUM_REPORT, "odds_requests_left": credits_left}, indent=2) + "\n")
     return True
 
 

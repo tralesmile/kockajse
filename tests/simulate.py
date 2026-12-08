@@ -84,6 +84,7 @@ def fake_api(path, **params):
 
 
 bot.api_get = fake_api
+bot.momentum.download = lambda url: ""  # no network in the simulation
 out_dir = bot.ROOT / "out"
 start = datetime(2026, 10, 8, 6, 5, tzinfo=timezone.utc)
 for day in range(9):

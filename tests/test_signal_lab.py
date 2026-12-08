@@ -48,6 +48,17 @@ assert f["ah"] is not None
 even = dict(row, PSH="2.6", PSD="3.3", PSA="2.7")
 assert L.favourite_row(even, h.before("A", "B", date(2024, 8, 9))) is None
 
+# market memory: the price move and the surprise are remembered per team, never in advance
+mv = L.market_view(row)
+assert mv[0][0] > 0 > mv[1][0] and 0 < mv[1][1] < mv[0][1] < 1
+assert L.market_view(dict(row, PSCH="")) is None
+g = L.History()
+assert g.before("A", "B", date(2024, 8, 1))["H"]["lmove"] is None
+g.update("A", "B", date(2024, 8, 1), 2, 0, market=mv)
+b = g.before("A", "B", date(2024, 8, 5))
+assert b["H"]["lmove"] == mv[0][0] and b["H"]["shock"] == 1 - mv[0][1]
+assert b["A"]["shock"] == -mv[1][1] and b["H"]["steam"] is None       # needs three matches
+
 # offset fit finds a real signal and leaves noise alone
 rng = np.random.default_rng(1)
 x = rng.normal(size=20000)

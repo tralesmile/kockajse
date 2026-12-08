@@ -14,6 +14,11 @@ MIN_P or more. Signals, all "favourite minus opponent" and all known when the bo
           minus the 1X2 chance, in logits
   low     chance of under 2.5 goals (more draws)
   home    favourite plays at home
+  steam   how Pinnacle's chance for the team moved before kick-off in its last 5 matches
+          (price momentum, as in finance: does money keep coming for the same side?)
+  lmove   the same for its previous match only
+  resid   wins minus the closing chance over the last 5 matches (has the market underrated it?)
+  shock   the same for its previous match only (does the market overreact to one result?)
 Each is tested walk-forward (fit on earlier seasons only) as a correction ON TOP of Pinnacle's
 logit chance: log loss against Pinnacle alone, and what a "pick the favourites the model likes
 most" rule wins against their priced chance. Data: football-data.co.uk columns (public mirror,
@@ -32,14 +37,15 @@ import bot
 
 ROOT = Path(__file__).resolve().parent
 MIN_P = 0.55
-SIGNALS = ["agree", "best", "elo", "form", "shots", "rest", "tight", "ah", "low", "home"]
+SIGNALS = ["agree", "best", "elo", "form", "shots", "rest", "tight", "ah", "low", "home",
+           "steam", "lmove", "resid", "shock"]
 WARMUP = ["1718", "1819"]          # ratings only
 SEASONS = ["1920", "2021", "2122", "2223", "2324", "2425", "2526"]
 TEST = SEASONS[2:]                  # each fitted on the seasons before it
 # untouched earlier seasons, for replication (market columns are named BbAv/BbMx there)
 OLD_WARMUP = ["1213"]
 OLD_SEASONS = ["1314", "1415", "1516", "1617", "1718", "1819"]
-THIRDS = ["shots", "form", "elo", "ah"]
+THIRDS = ["shots", "form", "elo", "ah", "steam", "lmove", "resid", "shock"]
 TAX = bot.CONFIG["tax_rate"]
 
 
@@ -124,6 +130,8 @@ class History:
         self.points = defaultdict(lambda: deque(maxlen=5))
         self.shots = defaultdict(lambda: deque(maxlen=6))
         self.last = {}
+        self.moves = defaultdict(lambda: deque(maxlen=5))
+        self.resid = defaultdict(lambda: deque(maxlen=5))
 
     def expect(self, home, away):
         """Expected score (win 1, draw 0.5) of the home side."""
@@ -136,11 +144,14 @@ class History:
         def rest(t):
             return min((day - self.last[t]).days, 14) if t in self.last else None
         e = self.expect(home, away)
+        def latest(q):
+            return q[-1] if q else None
         return {s: {"elo": se, "form": mean(self.points[t]), "shots": mean(self.shots[t]),
-                    "rest": rest(t)}
+                    "rest": rest(t), "steam": mean(self.moves[t]), "lmove": latest(self.moves[t]),
+                    "resid": mean(self.resid[t]), "shock": latest(self.resid[t])}
                 for s, t, se in (("H", home, e), ("A", away, 1 - e))}
 
-    def update(self, home, away, day, hg, ag, hst=None, ast=None):
+    def update(self, home, away, day, hg, ag, hst=None, ast=None, market=None):
         score = 1.0 if hg > ag else 0.5 if hg == ag else 0.0
         mult = math.log(abs(hg - ag) + 1) + 1
         delta = self.k * mult * (score - self.expect(home, away))
@@ -152,9 +163,27 @@ class History:
             self.shots[home].append(hst - ast)
             self.shots[away].append(ast - hst)
         self.last[home] = self.last[away] = day
+        if market:
+            for t, (move, close), won in zip((home, away), market, (hg > ag, ag > hg)):
+                if move is not None:
+                    self.moves[t].append(move)
+                self.resid[t].append(won - close)
 
 
 # ---------------------------------------------------------------- rows ----
+def market_view(row):
+    """((home's price move, closing chance), (away's ...)) from Pinnacle, or None without a
+    closing price. The move is None when there is no pre-match price to compare with."""
+    close = [num(row, f"PSC{x}") for x in "HDA"]
+    if not all(v and v > 1 for v in close):
+        return None
+    close = bot.power_devig(close)
+    pre = [num(row, f"PS{x}") for x in "HDA"]
+    pre = bot.power_devig(pre) if all(v and v > 1 for v in pre) else None
+    return tuple((None if pre is None else logit(close[i]) - logit(pre[i]), close[i])
+                 for i in (0, 2))
+
+
 def favourite_row(row, hist_before):
     """The favourite's signals for one match, or None (no sharp price or no clear favourite)."""
     pre = [num(row, f"PS{s}") for s in "HDA"]
@@ -181,7 +210,8 @@ def favourite_row(row, hist_before):
            "elo": logit(me["elo"]) - logit(p),
            "form": diff("form"), "shots": diff("shots"), "rest": diff("rest"),
            "tight": None if me["rest"] is None else float(me["rest"] <= 3),
-           "ah": None, "low": None, "home": float(side == 0)}
+           "ah": None, "low": None, "home": float(side == 0),
+           **{k: diff(k) for k in ("steam", "lmove", "resid", "shock")}}
     under = [num(row, "P<2.5"), num(row, "P>2.5")]
     line, ah_h, ah_a = num(row, "AHh"), num(row, "PAHH"), num(row, "PAHA")
     if all(v and v > 1 for v in under):
@@ -222,7 +252,7 @@ def build_rows(folder, seasons=SEASONS, warmup=WARMUP):
                     rows.append(dict(f, season=s))
         for _, s, r in matches[i:j]:
             hist.update(r["HomeTeam"], r["AwayTeam"], day, r["_hg"], r["_ag"],
-                        num(r, "HST"), num(r, "AST"))
+                        num(r, "HST"), num(r, "AST"), market_view(r))
         i = j
     return rows
 

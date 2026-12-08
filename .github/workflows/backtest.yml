@@ -26,6 +26,7 @@ jobs:
           seasons=1920,2021,2122,2223,2324,2425,2526
           python backtest.py --fetch --seasons $seasons > /dev/null
           python backtest.py --fetch --seasons $seasons --timing open > /dev/null
+          python momentum.py --check > /dev/null
       - name: Commit the report
         run: |
           git config user.name "betting-bot"
