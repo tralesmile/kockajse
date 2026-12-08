@@ -240,3 +240,11 @@ Win chance at close is the quick judge (plus is better); wins are slow and noisy
 | max_chance | actual | 7 | 1 | 0 | - | - | 1 | 1 | 0 |
 | tight_ticket | actual | 1 | 0 | 0 | - | - | 0 | 0 | 0 |
 | old_shortlist | actual | 3 | 3 | 0 | - | - | 3 | 2 | 2 |
+
+## Is the priced pool better with leagues ranked by yield?
+
+Daily means from the price archive. A "good match" has a favourite whose chance x price is at least 0.97. Days of the week differ a lot, so compare after about three weeks; undo the ranking if good matches per day are not higher by then.
+
+| Period | Days | Leagues | Matches | Good matches | Ticket win chance |
+|---|---|---|---|---|---|
+| 28 days before 2026-12-09 | 28 | 10.2 | 77 | 9.7 | 38.6% |
