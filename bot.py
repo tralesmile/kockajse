@@ -3129,7 +3129,11 @@ def run(now=None, force=False, resend=False, preview=False):
         cands = pick_ticket(now)
         result = ai_pick(cands, local)
         analysis = ""
-        wide = wide_candidates()
+        try:
+            wide = wide_candidates()
+        except Exception as exc:  # side tests must never stop the daily ticket
+            print(f"Wide candidates failed: {exc}")
+            wide = []
         if result is None:
             cands, wide = settleable(cands), settleable(wide)
         refresh_momentum(cands, local.date())

@@ -28,6 +28,8 @@ for api, fd in (("Manchester United", "Man United"), ("Nottingham Forest", "Nott
                 ("Atlético Madrid", "Ath Madrid"), ("Leeds United", "Leeds"),
                 ("Sheffield Wednesday", "Sheffield Weds"), ("1. FC Köln", "FC Koln")):
     assert M.match_team(api, teams) == fd, (api, M.match_team(api, teams))
+assert M.match_team("Erzurum BB", ["Erzurumspor"]) == "Erzurumspor"
+assert M.match_team("Olympiakos Piraeus", ["Olympiakos", "PAOK"]) == "Olympiakos"
 assert M.match_team("Manchester", teams) is None
 assert M.match_team("Real Madrid", teams) is None
 

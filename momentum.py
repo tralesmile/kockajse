@@ -64,7 +64,12 @@ ALIASES = {
     "zulte waregem": "Waregem", "basaksehir": "Buyuksehyr", "goztepe": "Goztep",
     "torku konyaspor": "Konyaspor", "caykur rizespor": "Rizespor",
     "gazisehir gaziantep": "Gaziantep", "ca osasuna": "Osasuna", "burton albion": "Burton",
-    "royal antwerp": "Antwerp", "standard liege": "Standard",
+    "royal antwerp": "Antwerp", "standard liege": "Standard", "ado den haag": "Den Haag",
+    "amed": "Amedspor", "erzurum bb": "Erzurumspor", "celta fortuna": "Celta B",
+    "academico de viseu": "Academico Viseu", "ae kifisia": "Kifisia",
+    "aris thessaloniki": "Aris", "atromitos athens": "Atromitos", "levadiakos": "Levadeiakos",
+    "olympiakos piraeus": "Olympiakos", "paok thessaloniki": "PAOK",
+    "panetolikos agrinio": "Panetolikos", "volos": "Volos NFC",
 }
 STOP = {"fc", "cf", "afc", "sc", "cd", "ad", "sd", "ac", "as", "us", "ss", "sk", "kv", "jk",
         "af", "fk", "rc", "usl", "tsg", "vfb", "f", "c", "bc", "04", "05", "1", "1929"}

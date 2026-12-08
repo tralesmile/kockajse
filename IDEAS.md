@@ -4,6 +4,16 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 8 Dec evening review (impact/confidence/effort)
+- BUILT, shadow momentum_tilt, measuring: price momentum from each team's previous league match (quant finance: time-series momentum; unconventional; 4/3/3). History: signal_lab.py "lmove"/"steam", data/backtest/momentum.md. NOT on the real ticket: 2026/27 results flat (gap -1.0, z -0.3) although moves agree. RULE: after the 3 Jan monthly run set momentum.real_ticket=true if the 2627 gap is above 0 and last_run.json shows signals on most covered fixtures; remove after the 3 Feb run if it is still at or below 0 and its legs gain nothing at close.
+- DROPPED (tested 2013-26): wins minus closing chance over 5 matches (market-residual form, 1/4/1); last-result shock/overreaction (behavioural finance, 1/4/1).
+- NOT SEPARATE: 5-match "steam" average works about as well as the last match alone and overlaps it (2/3/1).
+- BUILT: tennis off the ticket and side tests while there is no AI results source (data integrity, 2/5/1). Replaces the "find a free tennis score source" item: TheSportsDB's free tier returns only 3 events a day, no other clean free feed found. The late/closing-job shadows are not filtered.
+- New: momentum for NBA from our own previous-game captures (unconventional, 3/1/3: needs an early and closing price for every team's last game; the paper found US momentum reverses at the result).
+- New: flag rotation-prone cups (EFL Trophy, early domestic cups) where lineups move prices hard (selection, 2/1/1; Oxford -18 points on 8 Dec; no average drift yet, so only watch).
+- New: per-league morning-to-kick-off drift inside close_tilt (maths, 2/1/2: too few captures per league).
+- Still open: exchange price net of commission as a second best-price ticket (2/2/2).
+
 ## 8 Dec review (impact/confidence/effort)
 - BUILT, live, measuring: rank the leagues to price by fairly priced favourites to expect, learned from data/odds (new data use / explore-exploit budget allocation, unconventional; 3/3/2). Replaces alphabetical order. Judge: audit.md pool table, ~21 days; revert unless good matches per day rise.
 - DROPPED (tested, football 2012-26): season phase, rest <=3 days, after a break, midweek, December, rest advantage (modelling, 1/4/1); tilts for Brazil, Denmark, Finland, Japan, Norway, Sweden, USA (leagues, 1/3/1).

@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-08 (evening): a new signal from last week's price movement, running as a side test
+
+- I found the first promising football signal in many reviews. When bookmakers' prices moved in a team's favour before its last match, that team tended to win its next one more often than the odds suggested. On past seasons, replaying your ticket rule with it won about 40-41% of tickets instead of 37% in 2021-2026, but only 38.3% against 37.8% in 2013-2019.
+- It is not choosing your ticket yet. This season (1,118 favourites so far) prices still moved as the signal predicted, but results did not follow. I had set the rule beforehand: both had to agree. It runs beside your ticket as "momentum_tilt", and I will decide after the history check in early January, which now re-tests it.
+- It uses free results-and-odds files from football-data.co.uk, so it costs nothing and does not touch your price allowance.
+- Tennis is now left off the ticket while the AI is down, because the bot cannot look up tennis results and a losing pick would be recorded as void.
+- Tonight's ticket 61 is a warning about morning picks: Oxford United's chance fell from about 77% to 59% before kick-off, probably team news in a cup where teams rest players. Nothing beats the tax yet, so keep paper mode on.
+
 ## 2026-12-08: the bot now prices the leagues most likely to give a good bet
 
 - Since the AI stopped, the bot chose which leagues to get prices for from a fixed list and then in alphabetical order. That could spend a request on two Australian matches and skip a full programme elsewhere.
