@@ -1,4 +1,19 @@
 {
-  "date": "2026-12-07",
-  "slots": []
+  "date": "2026-12-08",
+  "slots": [
+    {
+      "id": "soccer_italy_serie_b@2026-12-08T14:00:00Z",
+      "sport_key": "soccer_italy_serie_b",
+      "first": "2026-12-08T14:00:00Z",
+      "last": "2026-12-08T14:00:00Z",
+      "events": 2
+    },
+    {
+      "id": "basketball_ncaab@2026-12-09T03:00:00Z",
+      "sport_key": "basketball_ncaab",
+      "first": "2026-12-09T03:00:00Z",
+      "last": "2026-12-09T03:00:00Z",
+      "events": 3
+    }
+  ]
 }

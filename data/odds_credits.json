@@ -1,19 +1,15 @@
 {
-  "measured": "2026-12-07T07:05:30+00:00",
-  "day": "2026-12-07",
+  "measured": "2026-12-08T07:05:35+00:00",
+  "day": "2026-12-08",
   "keys": [
-    96,
+    64,
     500,
     500,
     500
   ],
-  "total": 1596,
+  "total": 1564,
   "core": 51.0,
   "history": {
-    "2026-11-24": {
-      "total": 734,
-      "extras_before": 11
-    },
     "2026-11-25": {
       "total": 678,
       "extras_before": 22
@@ -65,8 +61,12 @@
     "2026-12-07": {
       "total": 1596,
       "extras_before": 4
+    },
+    "2026-12-08": {
+      "total": 1564,
+      "extras_before": 6
     }
   },
-  "closing_allowance": 10,
+  "closing_allowance": 11,
   "sweep_allowance": 3
 }
