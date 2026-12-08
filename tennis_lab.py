@@ -24,14 +24,18 @@ import json
 import math
 import sys
 import urllib.request
+import zipfile
 from pathlib import Path
 
 import bot
 
 ROOT = Path(__file__).resolve().parent
 YEARS = range(2013, 2027)
-URLS = {"atp": "http://www.tennis-data.co.uk/{year}/{year}.xlsx",
-        "wta": "http://www.tennis-data.co.uk/{year}w/{year}.xlsx"}
+# The first address that answers is used; the site has changed its layout before.
+FOLDERS = {"atp": "{year}", "wta": "{year}w"}
+BASES = ("http://www.tennis-data.co.uk/{folder}/{year}.xlsx",
+         "https://www.tennis-data.co.uk/{folder}/{year}.xlsx",
+         "http://www.tennis-data.co.uk/{folder}/{year}.zip")
 SPLIT = 2020          # first year of the confirmation half
 LOW, HIGH = 0.55, 0.85
 MIN_EARLY_Z, MIN_LATE_Z, MIN_N = 2.0, 1.0, 200
@@ -43,6 +47,23 @@ def xlsx_rows(data):
     rows = sheet.iter_rows(values_only=True)
     head = [str(h or "").strip() for h in next(rows)]
     return [dict(zip(head, r)) for r in rows]
+
+
+def download(tour, year, opener=urllib.request.urlopen):
+    """Bytes of one season's workbook; raises with the HTTP code of every address tried."""
+    tried = []
+    for base in BASES:
+        url = base.format(folder=FOLDERS[tour].format(year=year), year=year)
+        try:
+            with opener(url, timeout=60) as resp:
+                data = resp.read()
+            if url.endswith(".zip"):
+                with zipfile.ZipFile(io.BytesIO(data)) as box:
+                    data = box.read(next(n for n in box.namelist() if n.lower().endswith(".xlsx")))
+            return data
+        except Exception as exc:  # noqa: BLE001
+            tried.append(str(getattr(exc, "code", "") or type(exc).__name__))
+    raise OSError("/".join(tried))
 
 
 def num(value):
@@ -126,7 +147,7 @@ def report(matches, result, missing):
 
 def load(folder=None):
     matches, missing = [], []
-    for tour, url in URLS.items():
+    for tour in FOLDERS:
         for year in YEARS:
             try:
                 if folder:
@@ -136,12 +157,9 @@ def load(folder=None):
                     else:
                         rows = xlsx_rows((Path(folder) / f"{tour}-{year}.xlsx").read_bytes())
                 else:
-                    req = urllib.request.Request(url.format(year=year),
-                                                 headers={"User-Agent": "Mozilla/5.0"})
-                    with urllib.request.urlopen(req, timeout=60) as resp:
-                        rows = xlsx_rows(resp.read())
+                    rows = xlsx_rows(download(tour, year))
             except Exception as exc:  # one bad year must not lose the rest
-                missing.append(f"{tour} {year} ({type(exc).__name__})")
+                missing.append(f"{tour} {year} ({type(exc).__name__}: {exc})"[:80])
                 continue
             matches += [m for m in (match(r, tour.upper(), year) for r in rows) if m]
     return matches, missing

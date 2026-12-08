@@ -54,4 +54,33 @@ with tempfile.TemporaryDirectory() as tmp:
     assert "| Australian Open |" in text and "Files not read" in text
     assert (out / "tennis.json").exists()
 
+
+
+class Reply:
+    def __init__(self, data):
+        self.data = data
+
+    def read(self):
+        return self.data
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+def only_https(url, timeout):
+    if url.startswith("https"):
+        return Reply(b"book")
+    raise OSError("refused")
+
+
+assert t.download("wta", 2025, only_https) == b"book"
+try:
+    t.download("atp", 2025, lambda url, timeout: (_ for _ in ()).throw(OSError()))
+    raise AssertionError("should fail")
+except OSError as exc:
+    assert str(exc) == "OSError/OSError/OSError"
+
 print("All tennis lab tests passed.")
