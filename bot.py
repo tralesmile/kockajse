@@ -2054,6 +2054,38 @@ def settleable(cands):
     return [c for c in cands if not (skip and c.get("sport_key", "").startswith(skip))]
 
 
+def build_safe_single(cands, odds_key="odds"):
+    """Real ticket rule from 9 Dec 2026 (owner's win-rate goal): the single most likely
+    moneyline bet of the day, at the average price, as a one-leg ticket.
+
+    The 2.5+ total-odds ticket wins about 35% of the time (13 of 37 on closing chances 35%);
+    the same days' banker single wins 86-91% and loses far less after tax (scoreboard:
+    banker -1.9% against -15.7% for the real ticket at closing prices). A moneyline only,
+    from config real_ticket min_odds (default 1.10, so the bet pays something) and min_chance;
+    highest power chance wins, ties go to the better taxed return. config real_ticket
+    {"rule": "max_chance"} (or no real_ticket entry) restores the old rule.
+    Returns the legs list or None."""
+    cfg = CONFIG.get("real_ticket") or {}
+    if cfg.get("rule") != "safe_single":
+        return None
+    lo = cfg.get("min_odds", 1.10)
+    hi = cfg.get("max_odds", CONFIG["max_leg_odds"])
+    floor = cfg.get("min_chance", 0.70)
+    best, best_key = None, None
+    for c in cands:
+        prob, odds = c.get("power_prob"), c.get(odds_key)
+        if c.get("market") != "h2h" or not prob or not odds:
+            continue
+        if not lo <= odds <= hi or prob < floor:
+            continue
+        key = (round(prob, 4), taxed_return(prob, odds))
+        if best_key is None or key > best_key:
+            best, best_key = c, key
+    if best is None:
+        return None
+    return [dict(best, odds=best[odds_key], prob=best["power_prob"])]
+
+
 def build_fallback_ticket(cands):
     """Real ticket when the AI cannot answer (2 Dec 2026 review): the no-AI "max_chance" rule
     (moneylines only, total odds 2.50-2.65, highest joint power chance) as a ticket dict.
@@ -2062,8 +2094,8 @@ def build_fallback_ticket(cands):
     total odds and a 29% chance. The AI adds no measurable accuracy (Brier gain -3.4 +- 1.8
     x0.0001), so the day's real ticket should be the success-rate benchmark, not the loosest
     rule. Returns None when no moneyline ticket fits (the caller then uses the old rules)."""
-    legs = None
-    if MOMENTUM and (CONFIG.get("momentum") or {}).get("real_ticket"):
+    legs = build_safe_single(cands)
+    if not legs and MOMENTUM and (CONFIG.get("momentum") or {}).get("real_ticket"):
         legs = momentum_ticket(cands)
     legs = legs or build_max_chance_ticket(cands)
     if not legs:

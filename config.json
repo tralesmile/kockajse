@@ -45,6 +45,7 @@
   "min_bookmakers_lines": 4,
   "ai_options": 6,
   "tight_max_total_odds": 2.65,
+  "real_ticket": {"rule": "safe_single", "min_odds": 1.10, "min_chance": 0.70},
   "league_tilt": {"soccer_turkey_super_league": 0.024, "soccer_portugal_primeira_liga": 0.015},
   "close_tilt": {"shrink": 40, "min_bets": 30},
   "momentum": {"b": 0.2, "max_age_days": 30, "clip": 0.6, "real_ticket": false},

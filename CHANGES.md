@@ -2,6 +2,13 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-09: your ticket is now the single safest bet of the day
+
+- You asked for the highest possible success rate. Your 2-3 match tickets (total odds about 2.5) won only about 35% of the time and lost about 16% after tax at closing prices. The single most likely match winner of the day won 86-91% in the side tests and lost far less after tax (about 2%).
+- From today the ticket is that one bet: the match winner with the highest chance (at least 70%) paying at least 1.10, at the average bookmaker price. The old rule keeps running beside it as the side test "max_chance", so the two can be compared on the same days.
+- What to expect: you win most days (about 85%), but each win pays only a few percent of the stake, and one loss wipes out several wins. After the 15% tax nothing beats break-even yet, so keep paper mode on.
+- The AI is still down, so this rule is what picks the ticket. To go back, set the rule in config.json "real_ticket" to "max_chance".
+
 ## 2026-12-08 (evening): a new signal from last week's price movement, running as a side test
 
 - I found the first promising football signal in many reviews. When bookmakers' prices moved in a team's favour before its last match, that team tended to win its next one more often than the odds suggested. On past seasons, replaying your ticket rule with it won about 40-41% of tickets instead of 37% in 2021-2026, but only 38.3% against 37.8% in 2013-2019.

@@ -4,6 +4,16 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 9 Dec review (impact/confidence/effort)
+- BUILT, live, measuring: real ticket = "safe_single", the one most likely moneyline of the day (power chance >= 70%, price >= 1.10, average price) instead of a 2-3 leg ticket at total odds 2.50-2.65 (selection/bet type; 5/4/1). Evidence: real ticket 35% win, -15.7% after tax at close; banker 86-91% win, -1.9%; same-day replay of the rule on shadow legs 24 days, 87.5% win, -1% at best price. Karl Whelan, "Why Bookmakers Love Multi-Leg Bets": margin compounds per leg. Old rule keeps running as shadow max_chance (control). Revert switch: config real_ticket.rule.
+- New: safe double (two safe singles, total ~1.3) as a middle step if singles pay too little (3/2/1).
+- New (unconventional, finance): barbell sizing, one safe single plus a tiny lottery leg, scored separately (2/1/2).
+- New: AI as veto on the safe single only (drop it if team news says rotation), needs working search (2/1/3).
+- New: raise min_chance from 0.70 to 0.80 if the 70-80% band loses after tax in the scoreboard (2/3/1).
+- New: bet only when the best price is >= average + 1% (price discipline, 2/2/2).
+- New: skip cups with rotation (EFL Trophy, early cups) for the safe single (2/2/1).
+- New: exchange net-of-commission price for the safe single (2/2/2).
+
 ## 8 Dec evening review (impact/confidence/effort)
 - BUILT, shadow momentum_tilt, measuring: price momentum from each team's previous league match (quant finance: time-series momentum; unconventional; 4/3/3). History: signal_lab.py "lmove"/"steam", data/backtest/momentum.md. NOT on the real ticket: 2026/27 results flat (gap -1.0, z -0.3) although moves agree. RULE: after the 3 Jan monthly run set momentum.real_ticket=true if the 2627 gap is above 0 and last_run.json shows signals on most covered fixtures; remove after the 3 Feb run if it is still at or below 0 and its legs gain nothing at close.
 - DROPPED (tested 2013-26): wins minus closing chance over 5 matches (market-residual form, 1/4/1); last-result shock/overreaction (behavioural finance, 1/4/1).

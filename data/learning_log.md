@@ -1585,3 +1585,16 @@ Ideas considered (9): previous-match price momentum (built), market-residual for
 Built: momentum.py (current-season football-data files, strict team-name matching: 286 of 299 names before 13 aliases were added; any failure changes nothing), shadow momentum_tilt (b 0.2, about two thirds of the fitted 0.29-0.35), momentum.real_ticket switch (off), season-by-season re-test added to the monthly backtest workflow (data/backtest/momentum.md), no_score_without_ai = tennis_. All tests and simulate.py pass. No preview run: the real ticket rule is unchanged apart from the tennis filter, and a late-evening preview has no football to show.
 LEADERS: win rate banker singles (91% at close), favourite singles 82-86%; ticket at 2.50+ none meaningfully above the real one on live data (36-38%); momentum_tilt leads on history replay only. Return after tax at close: banker -1.8%, late_wide -2.0% best; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: last_run.json "momentum" on 9 Dec (fixtures covered, unmatched names); momentum_tilt v max_chance in audit.md; the 2627 row on 3 Jan (switch rule in IDEAS.md); closing captures of tickets 61-63.
+
+
+## 2026-12-09 (review): the real ticket becomes the most likely single bet
+
+Measured:
+- Ledger 61 settled tickets; ticket 61 lost (Oxford won, Manchester United 1.97 lost). Real ticket: 35% wins, -15.7% after tax at closing prices; 13 of 37 won on the shadow replay. Money-line tickets at 2.5+ cannot win much more often: max_chance, league_tilt, close_tilt and momentum_tilt picked the same legs on 8-9 Dec.
+- Leaders at close: win rate banker 91%, favourite singles 82-86%, floor ticket 62%; return after tax banker -1.9%, late_wide -1.9%. The real ticket is last on both counts among rules with 15+ bets. Nothing beats the tax (NO-GO unchanged).
+- Replay of the new rule on shadow legs (h2h, chance >= 70%, price >= 1.10, best price): 24 days, 87.5% won, -1.0% after tax. AI v no-AI: no AI days since 1 Dec (Gemini search dead), nothing new.
+Researched: Whelan, "Why Bookmakers Love Multi-Leg Bets" (margin and tax compound per leg, favours singles); Scottguts/mlb-sharp, georgedouzas/sports-betting, BeatTheBookie (devigged Pinnacle as truth, no hit-rate claims beyond favourites); earlier reviews' sources stand.
+Ideas considered (8): safe single (built), safe double, barbell lottery leg, AI veto on the single, min_chance 0.80, price discipline, rotation-cup skip, exchange net price.
+Built: bot.build_safe_single and config real_ticket {rule safe_single, min_odds 1.10, min_chance 0.70}; used by the no-AI fallback (the real ticket while Gemini is down). Old rule stays as shadow max_chance for comparison. tests/test_safe_single.py; all tests and simulate.py pass. No preview run.
+LEADERS: win rate banker 91% at close; return after tax banker -1.9% / late_wide -1.9%; the real ticket now follows the banker idea. Go/no-go NO-GO.
+To measure next: real-ticket win rate over the next 20 tickets (expect ~85%), its return after tax at closing prices in scoreboard.md, and whether the 70-80% chance band loses (then raise min_chance).
