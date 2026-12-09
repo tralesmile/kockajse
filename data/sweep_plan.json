@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "slots": [
     {
-      "id": "soccer_italy_serie_b@2026-12-08T14:00:00Z",
-      "sport_key": "soccer_italy_serie_b",
-      "first": "2026-12-08T14:00:00Z",
-      "last": "2026-12-08T14:00:00Z",
+      "id": "soccer_uefa_champs_league@2026-12-09T17:45:00Z",
+      "sport_key": "soccer_uefa_champs_league",
+      "first": "2026-12-09T17:45:00Z",
+      "last": "2026-12-09T17:45:00Z",
       "events": 2
     },
     {
-      "id": "basketball_ncaab@2026-12-09T03:00:00Z",
-      "sport_key": "basketball_ncaab",
-      "first": "2026-12-09T03:00:00Z",
-      "last": "2026-12-09T03:00:00Z",
+      "id": "soccer_spain_segunda_division@2026-12-09T20:00:00Z",
+      "sport_key": "soccer_spain_segunda_division",
+      "first": "2026-12-09T20:00:00Z",
+      "last": "2026-12-09T20:00:00Z",
       "events": 3
     }
   ]
