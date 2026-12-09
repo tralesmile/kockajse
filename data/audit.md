@@ -4,7 +4,7 @@ Built by audit.py from recorded data; nothing here changes a recorded result.
 
 ## Real-money go / no-go
 
-NO-GO: none of 10 strategies with 20+ scored bets beats the tax; best is late_wide at -1.9% after tax on 43 bets (negative).
+NO-GO: none of 10 strategies with 20+ scored bets beats the tax; best is late_wide at -2.8% after tax on 43 bets (negative).
 
 ## If the owner bet this ticket rule for real
 
@@ -27,13 +27,13 @@ Each archived day replayed with the ticket rule on match-winner bets (no AI), fo
 
 ## Do closing chances predict results? (the win-rate yardstick)
 
-Bets with a price within an hour of kick-off, late strategies left out: 338 different legs won 215 times against 205.1 expected; 276 different fully settled tickets won 156 against 137.3 (tickets share legs, so they are not independent).
+Bets with a price within an hour of kick-off, late strategies left out: 338 different legs won 215 times against 204.2 expected; 276 different fully settled tickets won 156 against 136.4 (tickets share legs, so they are not independent).
 
 | Leg chance at close | Legs | Won | Expected |
 |---|---|---|---|
-| 0-45% | 64 | 17 | 20.1 |
-| 45-70% | 151 | 92 | 86.3 |
-| 70-100% | 123 | 106 | 98.7 |
+| 0-45% | 64 | 17 | 20.2 |
+| 45-70% | 155 | 94 | 89.0 |
+| 70-100% | 119 | 104 | 95.0 |
 
 ## Does a lower ceiling on total odds win more often?
 
@@ -152,71 +152,71 @@ A slope of 1 means Pinnacle moves all the way to the signal by the close, 0 that
 
 | Signal | Matches or picks | Slope | se |
 |---|---|---|---|
-| Lead books minus Pinnacle, all matches | 263 | +0.84 | 0.27 |
-| Lead books minus Pinnacle, first priced from 2026-11-27 (out of sample, 102 so far) | 102 | +0.93 | 0.53 |
+| Lead books minus Pinnacle, all matches | 269 | +0.84 | 0.27 |
+| Lead books minus Pinnacle, first priced from 2026-11-27 (out of sample, 108 so far) | 108 | +0.93 | 0.52 |
 | AI chance minus sharp chance (logged picks, all bet types) | 399 | +0.02 | 0.03 |
 
-Mean move of the favourite's chance (points): lead books at or above Pinnacle +0.62 +- 0.32 (78); lead books below Pinnacle -0.62 +- 0.25 (185).
+Mean move of the favourite's chance (points): lead books at or above Pinnacle +0.62 +- 0.32 (78); lead books below Pinnacle -0.63 +- 0.25 (191).
 
 Which strategies' match-winner legs lose sharp support after they are picked (closing minus that morning's Pinnacle power chance; negative = the chance used to choose them was too high):
 
 | Strategy | Legs | Move (points) | se |
 |---|---|---|---|
-| tax_market | 22 | -2.32 | 1.22 |
-| lead_ticket_best | 17 | -1.26 | 0.65 |
+| tax_market | 23 | -2.28 | 1.17 |
+| h2h_ticket_best | 24 | -1.43 | 0.70 |
+| lead_ticket_best | 18 | -1.32 | 0.61 |
 | fav_wide | 31 | -1.11 | 0.29 |
-| h2h_ticket_best | 22 | -1.02 | 0.66 |
 | floor_ticket | 16 | -0.96 | 0.54 |
 | fav_flat | 34 | -0.95 | 0.27 |
-| power_ticket | 26 | -0.93 | 0.86 |
+| power_ticket | 27 | -0.84 | 0.84 |
 | market | 20 | -0.78 | 1.35 |
 | banker_double | 24 | -0.74 | 0.35 |
 | veto_ticket_best | 17 | -0.69 | 0.82 |
 | ai_own | 23 | -0.68 | 0.92 |
-| actual | 41 | -0.61 | 0.70 |
-| actual_best | 41 | -0.61 | 0.70 |
 | edge_first | 12 | -0.60 | 0.86 |
 | banker | 11 | -0.51 | 0.55 |
 | prev_rule | 9 | -0.50 | 1.21 |
-| h2h_ticket | 24 | -0.26 | 0.81 |
+| actual | 42 | -0.48 | 0.69 |
+| actual_best | 42 | -0.48 | 0.69 |
+| h2h_ticket | 25 | -0.30 | 0.78 |
 | veto_ticket | 14 | -0.11 | 0.91 |
+| lead_ticket | 11 | -0.05 | 0.55 |
 | value_single | 55 | -0.03 | 0.31 |
-| lead_ticket | 10 | +0.06 | 0.59 |
 | likely_ticket | 20 | +0.16 | 0.81 |
 | tax_best | 38 | +0.26 | 0.52 |
-| value_ticket | 13 | +0.90 | 0.49 |
+| value_ticket | 14 | +0.89 | 0.45 |
 
 ## Which bookmaker's first price best predicts Pinnacle's closing chance?
 
-281 match sides. RMSE of the first-seen chance against the closing power chance: Pinnacle 0.0340, average of all books 0.0343; paired absolute-error gain of the average over Pinnacle -0.0013 +- 0.0005.
+287 match sides. RMSE of the first-seen chance against the closing power chance: Pinnacle 0.0343, average of all books 0.0346; paired absolute-error gain of the average over Pinnacle -0.0013 +- 0.0005.
 
 | Bookmaker | Matches | Bias | RMSE |
 |---|---|---|---|
-| betanysports | 95 | -0.0044 | 0.0274 |
-| betonlineag | 253 | +0.0004 | 0.0300 |
-| mybookieag | 123 | +0.0016 | 0.0331 |
-| winamax_de | 221 | +0.0019 | 0.0333 |
-| betsson | 261 | +0.0033 | 0.0333 |
-| nordicbet | 259 | +0.0035 | 0.0334 |
-| codere_it | 203 | -0.0011 | 0.0336 |
-| coolbet | 198 | -0.0012 | 0.0339 |
-| betclic_fr | 176 | +0.0078 | 0.0340 |
-| pinnacle | 281 | +0.0033 | 0.0340 |
-| gtbets | 192 | -0.0009 | 0.0354 |
-| matchbook | 197 | -0.0007 | 0.0357 |
+| betanysports | 97 | -0.0033 | 0.0287 |
+| betonlineag | 258 | +0.0007 | 0.0305 |
+| mybookieag | 125 | +0.0024 | 0.0338 |
+| winamax_de | 226 | +0.0022 | 0.0339 |
+| betsson | 268 | +0.0031 | 0.0341 |
+| codere_it | 208 | -0.0010 | 0.0341 |
+| nordicbet | 265 | +0.0032 | 0.0342 |
+| pinnacle | 287 | +0.0034 | 0.0343 |
+| coolbet | 204 | -0.0010 | 0.0343 |
+| betclic_fr | 181 | +0.0082 | 0.0345 |
 | everygame | 104 | +0.0082 | 0.0359 |
-| onexbet | 300 | -0.0013 | 0.0365 |
-| sport888 | 285 | +0.0004 | 0.0367 |
-| unibet_nl | 276 | -0.0031 | 0.0372 |
-| winamax_fr | 201 | +0.0094 | 0.0372 |
-| williamhill | 249 | +0.0001 | 0.0375 |
-| unibet_se | 301 | -0.0026 | 0.0386 |
-| betfair_ex_eu | 260 | -0.0005 | 0.0386 |
-| marathonbet | 217 | +0.0010 | 0.0389 |
-| leovegas_se | 308 | +0.0002 | 0.0390 |
-| unibet_fr | 193 | +0.0155 | 0.0403 |
-| tipico_de | 169 | +0.0142 | 0.0413 |
-| pmu_fr | 197 | +0.0102 | 0.0415 |
+| matchbook | 202 | -0.0004 | 0.0360 |
+| gtbets | 197 | -0.0010 | 0.0360 |
+| onexbet | 306 | -0.0014 | 0.0369 |
+| sport888 | 291 | +0.0004 | 0.0371 |
+| unibet_nl | 282 | -0.0032 | 0.0377 |
+| winamax_fr | 206 | +0.0096 | 0.0378 |
+| williamhill | 255 | +0.0000 | 0.0379 |
+| betfair_ex_eu | 266 | -0.0004 | 0.0387 |
+| unibet_se | 307 | -0.0027 | 0.0389 |
+| marathonbet | 222 | +0.0011 | 0.0392 |
+| leovegas_se | 315 | +0.0001 | 0.0393 |
+| unibet_fr | 199 | +0.0154 | 0.0406 |
+| tipico_de | 172 | +0.0143 | 0.0412 |
+| pmu_fr | 202 | +0.0102 | 0.0419 |
 
 ## Price sanity check by sport
 
@@ -235,6 +235,7 @@ Win chance at close is the quick judge (plus is better); wins are slow and noisy
 
 | Experiment | Control | Days | Differ | Scored at close | Win chance gain (points) | se | Settled | Wins | Control wins |
 |---|---|---|---|---|---|---|---|---|---|
+| safe_cal | safe_power | 0 | 0 | 0 | - | - | 0 | 0 | 0 |
 | momentum_tilt | max_chance | 1 | 0 | 0 | - | - | 0 | 0 | 0 |
 | close_tilt | max_chance | 2 | 0 | 0 | - | - | 0 | 0 | 0 |
 | league_tilt | max_chance | 2 | 0 | 0 | - | - | 0 | 0 | 0 |

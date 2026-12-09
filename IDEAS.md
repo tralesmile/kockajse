@@ -4,6 +4,16 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 9 Dec evening review (impact/confidence/effort)
+- BUILT, live, measuring: sport-aware de-margining. Basketball match winners use the proportional sharp chance, everything else the power chance (maths/data; 4/4/1). Evidence: NBA 2011-21 closing moneylines (flancast90/sportsbookreview-scraper, 13,881 games): proportional beats power by 10.5 +- 3.6 x0.0001 log loss; favourites 70%+ won 79.5% v 79.9% proportional, 81.7% power. NHL (-0.9 +- 0.9), NFL (+1.1 +- 5.9): no gap. Our 143 basketball favourites 70%+ (Pinnacle): won 79.0% v 80.4% prop, 82.2% power. Real ticket (safe single) ranks on it (config real_ticket.chance "calibrated"); shadows safe_cal and safe_power (the morning rule) logged daily; audit pair safe_cal v safe_power. Replay on 37 archived days: they differ on 9; calibrated picks with known results 18 of 24 won (21 expected): small and unlucky, judge on the live pair. KILL RULE: after 15 differing days, go back to power if safe_cal's win chance at close is not above safe_power's.
+- BUILT: scoreboard scores basketball match winners at the proportional closing chance (close_prop column from now on; older rows converted from the power chance with a 3.5% two-way margin). Banker -1.9% -> -3.7%, late_wide -1.9% -> -2.8% ("loses after tax"), fav_flat -2.7% -> -3.6%.
+- DROPPED (tested): spread-implied win chance as a second opinion for basketball (unconventional, cross-market "parity" from options pricing; 2/3/2): adds 7.9 +- 3.3 over power moneylines but -1.2 +- 2.2 over proportional ones, so it only repeated the de-margining fix.
+- DROPPED (tested, football 2019-26, 10,350 favourites): disagreement between bookmakers (dispersion, or the lowest book's chance) as a risk signal (unconventional, robust optimisation; 2/2/1): all terciles within 1 point of Pinnacle.
+- New: same check for ice hockey and tennis two-way markets if they ever reach the safe single (NHL showed no gap) (1/3/1).
+- New: football favourites 0.70-0.75 and 0.85+ beat the power chance by +2.5 and +1.0 points in 2019-26, 0.80-0.85 -1.7: a "sweet-spot" band rule for the safe single (2/1/1, noise likely).
+- New: NBA history allows the first basketball backtest of the safe single and banker rules (data, 3/3/2).
+- New: Pinnacle's own two-way margin per match instead of 3.5% in the scoreboard conversion for old rows (1/4/1).
+
 ## 9 Dec review (impact/confidence/effort)
 - BUILT, live, measuring: real ticket = "safe_single", the one most likely moneyline of the day (power chance >= 70%, price >= 1.10, average price) instead of a 2-3 leg ticket at total odds 2.50-2.65 (selection/bet type; 5/4/1). Evidence: real ticket 35% win, -15.7% after tax at close; banker 86-91% win, -1.9%; same-day replay of the rule on shadow legs 24 days, 87.5% win, -1% at best price. Karl Whelan, "Why Bookmakers Love Multi-Leg Bets": margin compounds per leg. Old rule keeps running as shadow max_chance (control). Revert switch: config real_ticket.rule.
 - New: safe double (two safe singles, total ~1.3) as a middle step if singles pay too little (3/2/1).

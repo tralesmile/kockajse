@@ -44,7 +44,8 @@ SWEEP_PLAN_PATH = ROOT / "data" / "sweep_plan.json"
 CLOSING_FIELDS = ["date", "event_id", "sport_key", "match", "market", "sel", "point", "pick",
                   "start", "on_ticket", "captured", "minutes_before", "open_odds",
                   "open_consensus", "open_sharp", "close_odds", "close_consensus",
-                  "close_sharp", "close_book", "clv", "move", "source", "close_power"]
+                  "close_sharp", "close_book", "clv", "move", "source", "close_power",
+                  "close_prop"]
 LESSONS_PATH = ROOT / "prompts" / "lessons.md"
 LEDGER_FIELDS = ["ticket_no", "date", "picks", "total_odds", "stake", "result", "payout", "tax",
                  "net_profit", "bankroll_after", "mode"]
@@ -1094,6 +1095,9 @@ def closing_row(pick, cand, now, source="pick"):
                close_sharp="" if sharp is None else round(sharp, 4),
                close_book=cand["sharp_book"],
                close_power="" if cand.get("sharp_power") is None else round(cand["sharp_power"], 4),
+               # Proportional sharp chance, whatever the source: the right one for basketball
+               # match winners (9 Dec evening review), see calibrated_prob.
+               close_prop="" if cand.get("sharp") is None else round(cand["sharp"], 4),
                clv=round(float(pick["odds"]) * close - 1, 4))
     if row["open_sharp"] and sharp is not None:
         row["move"] = round(sharp - float(row["open_sharp"]), 4)
@@ -1115,7 +1119,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
-                   "close_tilt", "momentum_tilt")
+                   "close_tilt", "momentum_tilt", "safe_cal", "safe_power")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1161,7 +1165,8 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("max_chance", "league_tilt", "close_tilt", "momentum_tilt"))
+CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "max_chance", "league_tilt", "close_tilt",
+                               "momentum_tilt"))
 
 
 def closing_priority():
@@ -1741,6 +1746,8 @@ SHADOW_NAMES = {
     "max_chance": "Highest win chance ticket: any fetched match, total odds near the minimum (no AI)",
     "league_tilt": "League-tilted max_chance: favourites in leagues where history shows they beat the sharp price get a small chance bonus (no AI)",
     "momentum_tilt": "Momentum max_chance: favourites whose price shortened in their previous match (more than the opponent's) get a small chance bonus (no AI)",
+    "safe_cal": "Safe single, calibrated: the most likely match winner (70%+, 1.10+, average price), basketball chances de-margined proportionally (no AI)",
+    "safe_power": "Safe single, power chances: the 9 Dec morning rule, every sport de-margined by the power method (no AI)",
     "close_tilt": "Kick-off-adjusted max_chance: each sport's usual move of the favourite's chance from the morning to the start is added before choosing (no AI)",
     "market": "Market only (most likely ticket, no AI)",
     "ai_own": "The AI's own ticket",
@@ -2054,7 +2061,30 @@ def settleable(cands):
     return [c for c in cands if not (skip and c.get("sport_key", "").startswith(skip))]
 
 
-def build_safe_single(cands, odds_key="odds"):
+def proportional_sports():
+    """Sports whose match-winner chance is de-margined proportionally rather than by the power
+    method (config calibration.proportional_sports, default basketball)."""
+    return tuple((CONFIG.get("calibration") or {}).get("proportional_sports", ["basketball"]))
+
+
+def calibrated_prob(c):
+    """The best-calibrated margin-free chance of a candidate (9 Dec 2026 evening review).
+
+    The power method suits football (80,832 Pinnacle closes, slope 1.013) but overstates
+    basketball favourites: NBA 2011-2021 (sportsbookreview closing moneylines, 13,881 games)
+    favourites of 70%+ won 79.5%, proportional chance 79.9%, power chance 81.7%; log loss
+    proportional better by 10.5 +- 3.6 x0.0001. NHL and NFL showed no such gap. Our own 143
+    basketball favourites of 70%+ (Pinnacle, Nov-Dec 2026) won 79.0% v 80.4% proportional
+    and 82.2% power. So match winners in proportional_sports() use the proportional sharp
+    chance ("sharp", or the consensus without a sharp price); everything else power_prob."""
+    if (c.get("market") == "h2h" and sport_of(c.get("sport_key", "")) in proportional_sports()):
+        p = c.get("sharp") if c.get("sharp") is not None else c.get("consensus")
+        if p:
+            return p
+    return c.get("power_prob")
+
+
+def build_safe_single(cands, odds_key="odds", chance=None):
     """Real ticket rule from 9 Dec 2026 (owner's win-rate goal): the single most likely
     moneyline bet of the day, at the average price, as a one-leg ticket.
 
@@ -2062,28 +2092,32 @@ def build_safe_single(cands, odds_key="odds"):
     the same days' banker single wins 86-91% and loses far less after tax (scoreboard:
     banker -1.9% against -15.7% for the real ticket at closing prices). A moneyline only,
     from config real_ticket min_odds (default 1.10, so the bet pays something) and min_chance;
-    highest power chance wins, ties go to the better taxed return. config real_ticket
+    highest chance wins, ties go to the better taxed return. config real_ticket
     {"rule": "max_chance"} (or no real_ticket entry) restores the old rule.
+    chance: "calibrated" (calibrated_prob) or "power" (power_prob); default from config
+    real_ticket "chance" (power when absent).
     Returns the legs list or None."""
     cfg = CONFIG.get("real_ticket") or {}
     if cfg.get("rule") != "safe_single":
         return None
+    method = chance or cfg.get("chance", "power")
+    get = calibrated_prob if method == "calibrated" else (lambda c: c.get("power_prob"))
     lo = cfg.get("min_odds", 1.10)
     hi = cfg.get("max_odds", CONFIG["max_leg_odds"])
     floor = cfg.get("min_chance", 0.70)
-    best, best_key = None, None
+    best, best_key, best_prob = None, None, None
     for c in cands:
-        prob, odds = c.get("power_prob"), c.get(odds_key)
+        prob, odds = get(c), c.get(odds_key)
         if c.get("market") != "h2h" or not prob or not odds:
             continue
         if not lo <= odds <= hi or prob < floor:
             continue
         key = (round(prob, 4), taxed_return(prob, odds))
         if best_key is None or key > best_key:
-            best, best_key = c, key
+            best, best_key, best_prob = c, key, prob
     if best is None:
         return None
-    return [dict(best, odds=best[odds_key], prob=best["power_prob"])]
+    return [dict(best, odds=best[odds_key], prob=best_prob)]
 
 
 def build_fallback_ticket(cands):
@@ -2200,6 +2234,13 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
     if legs:
         out.append(("max_chance", [dict(l, book="average", sharp=l.get("sharp_power"))
                                    for l in legs]))
+    # "safe_cal" / "safe_power" (9 Dec evening review): the real-ticket single chosen on
+    # calibrated chances (basketball proportional) and on power chances (the morning rule),
+    # logged every day so the calibration can be judged on the same days.
+    for name, method in (("safe_cal", "calibrated"), ("safe_power", "power")):
+        sl = build_safe_single(settleable(cands), chance=method)
+        if sl:
+            out.append((name, [dict(l, book="average", sharp=l["prob"]) for l in sl]))
     # "league_tilt" (8 Dec review): max_chance with a small chance bonus for leagues whose
     # favourites beat the sharp price over seven seasons. Logged every day (identical days cancel in paired comparisons).
     if CONFIG.get("league_tilt"):

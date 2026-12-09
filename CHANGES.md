@@ -2,6 +2,13 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-09 (evening): fairer chances for basketball favourites
+
+- I found that the bot overrated basketball favourites by about 2 points. Its way of removing the bookmaker's margin works for football, but on ten NBA seasons (13,881 games) favourites priced at 70%+ won 79.5% of the time while the bot's method said 81.7%. Our own basketball bets show the same (79% won against 82% expected). Hockey and American football did not show it.
+- From tomorrow your single is chosen on the corrected chances. On some days it will now be a football or handball favourite instead of a college basketball one. This morning's version keeps running beside it as a side test, so the two can be compared on the same days.
+- The scoreboard now uses the corrected chances too, so the "safest" strategies look a little worse than before. For example, the banker single now loses about 3.7% after tax at closing prices, up from 1.9%. Nothing beats the 15% tax yet, so keep paper mode on.
+- Today's ticket (Palermo + BYU) was picked before this morning's change. Tomorrow's will be the first single-bet ticket.
+
 ## 2026-12-09: your ticket is now the single safest bet of the day
 
 - You asked for the highest possible success rate. Your 2-3 match tickets (total odds about 2.5) won only about 35% of the time and lost about 16% after tax at closing prices. The single most likely match winner of the day won 86-91% in the side tests and lost far less after tax (about 2%).

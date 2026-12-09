@@ -55,6 +55,45 @@ def _f(text):
         return None
 
 
+PROP_MARGIN = 0.035  # typical Pinnacle two-way basketball margin (NBA 3.2%, NCAAB 3.8%, Dec 2026)
+
+
+def power_to_proportional(p, margin=PROP_MARGIN):
+    """Two-way market: the proportional chance of the side whose power chance is p, given the
+    book's margin. Solves x + y = 1 + margin with x^k = p and y^k = 1 - p (x, y implied
+    chances), returning x / (1 + margin)."""
+    if not 0 < p < 1:
+        return p
+    total = 1 + margin
+    lo, hi = margin + 1e-9, 1 - 1e-9  # both implied chances must stay below 1
+    for _ in range(80):  # f(x) = ln p / ln x - ln(1-p) / ln(total - x) rises with x
+        x = (lo + hi) / 2
+        if math.log(p) / math.log(x) > math.log(1 - p) / math.log(total - x):
+            hi = x
+        else:
+            lo = x
+    return x / total
+
+
+def basketball_chance(row, p):
+    """Basketball match winners are scored at the proportional closing chance (9 Dec evening
+    review: the power method overstates basketball favourites by about 2 points at 70-90%,
+    NBA 2011-21 and our own captures). Uses close_prop where recorded, otherwise converts the
+    power chance with a typical margin; every other bet is unchanged."""
+    if row.get("market") != "h2h" or not str(row.get("sport_key", "")).startswith("basketball"):
+        return p
+    prop = _f(row.get("close_prop"))
+    if prop is not None:
+        return prop
+    if _f(row.get("close_power")) is not None or row.get("source") in POWER_SOURCES:
+        return power_to_proportional(p)
+    return p
+
+
+LATE_POWER = ("late_power", "late_wide", "late_floor", "late_sweep")  # fair_chance is power
+POWER_SOURCES = ("power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
+
+
 def closing_fair(closing_rows):
     """Bet key -> (margin-free closing chance, minutes before start) of its nearest capture.
 
@@ -70,6 +109,7 @@ def closing_fair(closing_rows):
         p = _f(r.get("close_power")) or _f(r.get("close_sharp")) or _f(r.get("close_consensus"))
         if p is None:
             continue
+        p = basketball_chance(r, p)
         key = _key(r["event_id"], r["market"], r["sel"], r["point"])
         has_power = _f(r.get("close_power")) is not None or r.get("source") in ("power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
         best = out.get(key)
@@ -98,6 +138,8 @@ def score_bets(shadow_rows, closing_rows, tax):
             odds *= float(l["odds"])
             if late:
                 p = _f(l["fair_chance"])
+                if p is not None and strategy in LATE_POWER:
+                    p = basketball_chance(dict(l, close_power=l["fair_chance"]), p)
             else:
                 hit = fair.get(_key(l["event_id"], l["market"], l["sel"], l["point"]))
                 p = hit[0] if hit and hit[1] <= NEAR_MINUTES else None
