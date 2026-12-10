@@ -4,11 +4,11 @@ Built by audit.py from recorded data; nothing here changes a recorded result.
 
 ## Real-money go / no-go
 
-NO-GO: none of 10 strategies with 20+ scored bets beats the tax; best is late_wide at -2.8% after tax on 43 bets (negative).
+NO-GO: none of 10 strategies with 20+ scored bets beats the tax; best is late_wide at -3.0% after tax on 48 bets (negative).
 
 ## If the owner bet this ticket rule for real
 
-Resampling the 61 settled tickets (win rate 34%) at the live stake rule from a bankroll of 400: after 30 tickets the median bankroll is 34, 91% of runs end below the start and 74% fall under the minimum stake (cannot place another ticket). Small sample, so read it as a rough guide to the size of the swings, not a forecast.
+Resampling the 62 settled tickets (win rate 34%) at the live stake rule from a bankroll of 400: after 30 tickets the median bankroll is 34, 92% of runs end below the start and 76% fall under the minimum stake (cannot place another ticket). Small sample, so read it as a rough guide to the size of the swings, not a forecast.
 
 ## Success rate against the minimum total price
 
@@ -16,24 +16,24 @@ Each archived day replayed with the ticket rule on match-winner bets (no AI), fo
 
 | Total odds | Price | Days | Mean legs | Mean odds | Win chance | Return after tax |
 |---|---|---|---|---|---|---|
-| 1.30-1.82 | average | 37 | 1.1 | 1.38 | 72% | -4.5% |
-| 1.60-2.24 | average | 37 | 1.2 | 1.70 | 59% | -6.7% |
-| 2.00-2.80 | average | 37 | 1.9 | 2.12 | 46% | -9.7% |
-| 2.50-3.50 | average | 37 | 2.1 | 2.59 | 38% | -11.7% |
-| 1.30-1.82 | best | 37 | 1.1 | 1.45 | 73% | -0.6% |
-| 1.60-2.24 | best | 37 | 1.6 | 1.78 | 59% | -1.5% |
-| 2.00-2.80 | best | 37 | 2.3 | 2.22 | 48% | -2.4% |
-| 2.50-3.50 | best | 37 | 2.5 | 2.80 | 39% | -2.9% |
+| 1.30-1.82 | average | 38 | 1.1 | 1.38 | 72% | -4.5% |
+| 1.60-2.24 | average | 38 | 1.2 | 1.71 | 58% | -6.7% |
+| 2.00-2.80 | average | 38 | 1.9 | 2.12 | 46% | -9.8% |
+| 2.50-3.50 | average | 38 | 2.1 | 2.59 | 38% | -11.7% |
+| 1.30-1.82 | best | 38 | 1.1 | 1.44 | 73% | -0.7% |
+| 1.60-2.24 | best | 38 | 1.6 | 1.78 | 59% | -1.5% |
+| 2.00-2.80 | best | 38 | 2.3 | 2.23 | 48% | -2.4% |
+| 2.50-3.50 | best | 38 | 2.5 | 2.80 | 39% | -2.9% |
 
 ## Do closing chances predict results? (the win-rate yardstick)
 
-Bets with a price within an hour of kick-off, late strategies left out: 338 different legs won 215 times against 204.2 expected; 276 different fully settled tickets won 156 against 136.4 (tickets share legs, so they are not independent).
+Bets with a price within an hour of kick-off, late strategies left out: 354 different legs won 222 times against 214.7 expected; 289 different fully settled tickets won 160 against 143.2 (tickets share legs, so they are not independent).
 
 | Leg chance at close | Legs | Won | Expected |
 |---|---|---|---|
-| 0-45% | 64 | 17 | 20.2 |
-| 45-70% | 155 | 94 | 89.0 |
-| 70-100% | 119 | 104 | 95.0 |
+| 0-45% | 65 | 17 | 20.6 |
+| 45-70% | 166 | 98 | 95.6 |
+| 70-100% | 123 | 107 | 98.5 |
 
 ## Does a lower ceiling on total odds win more often?
 
@@ -41,14 +41,14 @@ The ticket rule (match winners, no AI) with total odds from your minimum up to t
 
 | Period | Price | Ceiling | Days | Days differing | Win chance | Corrected win chance | se | Corrected return after tax |
 |---|---|---|---|---|---|---|---|---|
-| all days | average | 2.80 | 37 | 2 | +0.23 | +0.23 | 0.16 | -0.01 |
-| from 2026-12-01 | average | 2.80 | 9 | 0 | +0.00 | +0.00 | 0.00 | +0.00 |
-| all days | average | 2.65 | 37 | 6 | +0.35 | +0.32 | 0.17 | -0.11 |
-| from 2026-12-01 | average | 2.65 | 9 | 2 | +0.22 | +0.16 | 0.11 | -0.18 |
-| all days | best | 2.80 | 37 | 14 | +2.26 | +2.26 | 0.55 | -0.02 |
-| from 2026-12-01 | best | 2.80 | 9 | 2 | +1.04 | +1.00 | 0.67 | -0.08 |
-| all days | best | 2.65 | 37 | 20 | +2.80 | +2.81 | 0.61 | -0.16 |
-| from 2026-12-01 | best | 2.65 | 9 | 4 | +1.48 | +1.46 | 0.87 | -0.21 |
+| all days | average | 2.80 | 38 | 2 | +0.22 | +0.22 | 0.16 | -0.01 |
+| from 2026-12-01 | average | 2.80 | 10 | 0 | +0.00 | +0.00 | 0.00 | +0.00 |
+| all days | average | 2.65 | 38 | 6 | +0.34 | +0.31 | 0.16 | -0.11 |
+| from 2026-12-01 | average | 2.65 | 10 | 2 | +0.19 | +0.14 | 0.10 | -0.16 |
+| all days | best | 2.80 | 38 | 14 | +2.20 | +2.20 | 0.54 | -0.02 |
+| from 2026-12-01 | best | 2.80 | 10 | 2 | +0.94 | +0.90 | 0.60 | -0.07 |
+| all days | best | 2.65 | 38 | 20 | +2.72 | +2.74 | 0.60 | -0.16 |
+| from 2026-12-01 | best | 2.65 | 10 | 4 | +1.33 | +1.31 | 0.79 | -0.19 |
 
 ## Which bet types pay after tax?
 
@@ -84,38 +84,38 @@ Settled shadow legs, flat stake at the recorded odds, after the tax. Sorted by t
 
 | Strategy | Legs | Won | Win rate | 95% lower | Return after tax | se | Days | Days all legs won |
 |---|---|---|---|---|---|---|---|---|
-| fav_wide | 79 | 69 | 87% | 78% | +2.3% | 4.5 | 16 | 69% |
-| banker_double | 42 | 38 | 90% | 78% | -1.0% | 5.0 | 21 | 81% |
-| fav_flat | 85 | 72 | 85% | 76% | -3.6% | 4.5 | 21 | 62% |
+| banker_double | 44 | 40 | 91% | 79% | -0.7% | 4.8 | 22 | 82% |
+| fav_wide | 82 | 71 | 87% | 78% | +1.1% | 4.5 | 17 | 65% |
+| fav_flat | 88 | 74 | 84% | 75% | -4.5% | 4.5 | 22 | 59% |
 | prev_rule | 26 | 23 | 88% | 71% | +33.0% | 10.5 | 12 | 75% |
 | tax_best | 62 | 50 | 81% | 69% | +15.0% | 7.7 | 25 | 60% |
-| floor_ticket | 30 | 25 | 83% | 66% | +3.6% | 8.8 | 15 | 67% |
-| h2h_ticket_best | 70 | 54 | 77% | 66% | +9.1% | 7.4 | 27 | 56% |
+| banker | 22 | 19 | 86% | 67% | -6.4% | 8.2 | 22 | 86% |
 | likely_ticket | 52 | 41 | 79% | 66% | +15.8% | 8.8 | 25 | 64% |
+| late_wide | 48 | 38 | 79% | 66% | -8.3% | 7.0 | 18 | 50% |
 | veto_ticket | 33 | 27 | 82% | 66% | +22.9% | 10.8 | 15 | 60% |
-| banker | 21 | 18 | 86% | 65% | -7.0% | 8.5 | 21 | 86% |
-| late_wide | 43 | 34 | 79% | 65% | -7.6% | 7.5 | 17 | 53% |
+| floor_ticket | 32 | 26 | 81% | 65% | +0.7% | 8.8 | 16 | 62% |
 | late_power | 16 | 14 | 88% | 64% | +10.0% | 11.7 | 8 | 75% |
-| h2h_ticket | 59 | 44 | 75% | 62% | +7.4% | 8.6 | 27 | 52% |
+| h2h_ticket_best | 72 | 54 | 75% | 64% | +6.1% | 7.5 | 28 | 54% |
 | veto_ticket_best | 36 | 28 | 78% | 62% | +16.1% | 11.0 | 15 | 53% |
 | late_ticket_best | 45 | 34 | 76% | 61% | +11.7% | 10.1 | 20 | 45% |
+| h2h_ticket | 61 | 44 | 72% | 60% | +3.8% | 8.6 | 28 | 50% |
 | ai_own | 69 | 49 | 71% | 59% | +3.5% | 8.3 | 30 | 43% |
-| tax_market | 68 | 48 | 71% | 59% | +4.6% | 8.6 | 32 | 50% |
 | power_value | 26 | 20 | 77% | 58% | -3.6% | 11.9 | 17 | 76% |
-| actual_best | 84 | 57 | 68% | 57% | -2.5% | 7.6 | 35 | 37% |
-| power_ticket | 85 | 57 | 67% | 57% | -8.4% | 7.2 | 35 | 37% |
-| actual | 87 | 58 | 67% | 56% | -6.6% | 7.3 | 36 | 36% |
+| tax_market | 70 | 48 | 69% | 57% | +1.6% | 8.6 | 33 | 48% |
+| power_ticket | 87 | 58 | 67% | 56% | -8.8% | 7.1 | 36 | 36% |
 | edge_first | 58 | 40 | 69% | 56% | +11.0% | 10.1 | 29 | 48% |
-| lead_ticket_best | 33 | 24 | 73% | 56% | -3.4% | 10.6 | 12 | 50% |
+| actual_best | 86 | 57 | 66% | 56% | -4.7% | 7.6 | 36 | 36% |
+| lead_ticket_best | 35 | 25 | 71% | 55% | -4.2% | 10.5 | 13 | 46% |
+| actual | 89 | 58 | 65% | 55% | -8.7% | 7.3 | 37 | 35% |
+| market | 80 | 52 | 65% | 54% | -5.3% | 7.9 | 37 | 41% |
 | late_ticket | 42 | 29 | 69% | 54% | +4.8% | 11.3 | 20 | 40% |
-| market | 78 | 50 | 64% | 53% | -6.7% | 8.1 | 36 | 39% |
 | single | 28 | 20 | 71% | 53% | +12.7% | 14.3 | 28 | 71% |
-| max_chance | 16 | 12 | 75% | 51% | +0.6% | 15.4 | 7 | 43% |
-| late_floor | 25 | 17 | 68% | 48% | -9.4% | 12.8 | 14 | 57% |
-| lead_ticket | 26 | 17 | 65% | 46% | -7.9% | 13.7 | 12 | 25% |
+| lead_ticket | 28 | 18 | 64% | 46% | -9.7% | 13.2 | 13 | 23% |
+| late_floor | 27 | 17 | 63% | 44% | -16.1% | 12.7 | 15 | 53% |
+| max_chance | 18 | 12 | 67% | 44% | -10.6% | 15.6 | 8 | 38% |
 | late_value | 67 | 28 | 42% | 31% | -7.2% | 14.1 | 19 | 26% |
 | value_single | 144 | 53 | 37% | 29% | -10.9% | 10.2 | 30 | 7% |
-| value_ticket | 28 | 11 | 39% | 24% | -2.2% | 24.0 | 26 | 38% |
+| value_ticket | 29 | 11 | 38% | 23% | -5.6% | 23.4 | 27 | 37% |
 
 ## Does the AI add anything to the sharp chance?
 
@@ -141,10 +141,10 @@ Settled shadow tickets of every ticket strategy pooled (one ticket = one strateg
 | Joint chance | Tickets | Won | Mean joint chance | Mean legs |
 |---|---|---|---|---|
 | 0-30% | 41 | 32% | 27% | 2.6 |
-| 30-45% | 381 | 48% | 36% | 2.3 |
-| 45-60% | 19 | 53% | 52% | 2.1 |
-| 60-75% | 16 | 62% | 64% | 1.8 |
-| 75-100% | 21 | 86% | 82% | 2.0 |
+| 30-45% | 394 | 47% | 36% | 2.3 |
+| 45-60% | 20 | 50% | 52% | 2.0 |
+| 60-75% | 17 | 59% | 64% | 1.8 |
+| 75-100% | 22 | 86% | 82% | 2.0 |
 
 ## What predicts the sharp price's move before kick-off?
 
@@ -152,35 +152,36 @@ A slope of 1 means Pinnacle moves all the way to the signal by the close, 0 that
 
 | Signal | Matches or picks | Slope | se |
 |---|---|---|---|
-| Lead books minus Pinnacle, all matches | 269 | +0.84 | 0.27 |
-| Lead books minus Pinnacle, first priced from 2026-11-27 (out of sample, 108 so far) | 108 | +0.93 | 0.52 |
+| Lead books minus Pinnacle, all matches | 275 | +0.85 | 0.26 |
+| Lead books minus Pinnacle, first priced from 2026-11-27 (out of sample, 114 so far) | 114 | +0.95 | 0.48 |
 | AI chance minus sharp chance (logged picks, all bet types) | 399 | +0.02 | 0.03 |
 
-Mean move of the favourite's chance (points): lead books at or above Pinnacle +0.62 +- 0.32 (78); lead books below Pinnacle -0.63 +- 0.25 (191).
+Mean move of the favourite's chance (points): lead books at or above Pinnacle +0.55 +- 0.32 (81); lead books below Pinnacle -0.66 +- 0.25 (194).
 
 Which strategies' match-winner legs lose sharp support after they are picked (closing minus that morning's Pinnacle power chance; negative = the chance used to choose them was too high):
 
 | Strategy | Legs | Move (points) | se |
 |---|---|---|---|
-| tax_market | 23 | -2.28 | 1.17 |
+| max_chance | 8 | -3.11 | 2.40 |
+| tax_market | 24 | -2.38 | 1.12 |
 | h2h_ticket_best | 24 | -1.43 | 0.70 |
 | lead_ticket_best | 18 | -1.32 | 0.61 |
-| fav_wide | 31 | -1.11 | 0.29 |
-| floor_ticket | 16 | -0.96 | 0.54 |
-| fav_flat | 34 | -0.95 | 0.27 |
+| fav_wide | 34 | -1.04 | 0.27 |
+| floor_ticket | 18 | -1.01 | 0.50 |
+| fav_flat | 37 | -0.90 | 0.25 |
 | power_ticket | 27 | -0.84 | 0.84 |
 | market | 20 | -0.78 | 1.35 |
-| banker_double | 24 | -0.74 | 0.35 |
+| banker_double | 26 | -0.72 | 0.32 |
 | veto_ticket_best | 17 | -0.69 | 0.82 |
 | ai_own | 23 | -0.68 | 0.92 |
 | edge_first | 12 | -0.60 | 0.86 |
-| banker | 11 | -0.51 | 0.55 |
+| actual | 43 | -0.58 | 0.68 |
+| actual_best | 43 | -0.58 | 0.68 |
+| banker | 12 | -0.54 | 0.51 |
 | prev_rule | 9 | -0.50 | 1.21 |
-| actual | 42 | -0.48 | 0.69 |
-| actual_best | 42 | -0.48 | 0.69 |
-| h2h_ticket | 25 | -0.30 | 0.78 |
+| h2h_ticket | 26 | -0.47 | 0.77 |
+| lead_ticket | 12 | -0.36 | 0.59 |
 | veto_ticket | 14 | -0.11 | 0.91 |
-| lead_ticket | 11 | -0.05 | 0.55 |
 | value_single | 55 | -0.03 | 0.31 |
 | likely_ticket | 20 | +0.16 | 0.81 |
 | tax_best | 38 | +0.26 | 0.52 |
@@ -188,32 +189,32 @@ Which strategies' match-winner legs lose sharp support after they are picked (cl
 
 ## Which bookmaker's first price best predicts Pinnacle's closing chance?
 
-287 match sides. RMSE of the first-seen chance against the closing power chance: Pinnacle 0.0343, average of all books 0.0346; paired absolute-error gain of the average over Pinnacle -0.0013 +- 0.0005.
+294 match sides. RMSE of the first-seen chance against the closing power chance: Pinnacle 0.0341, average of all books 0.0344; paired absolute-error gain of the average over Pinnacle -0.0013 +- 0.0005.
 
 | Bookmaker | Matches | Bias | RMSE |
 |---|---|---|---|
 | betanysports | 97 | -0.0033 | 0.0287 |
-| betonlineag | 258 | +0.0007 | 0.0305 |
+| betonlineag | 264 | +0.0010 | 0.0303 |
 | mybookieag | 125 | +0.0024 | 0.0338 |
 | winamax_de | 226 | +0.0022 | 0.0339 |
-| betsson | 268 | +0.0031 | 0.0341 |
+| betsson | 271 | +0.0033 | 0.0340 |
 | codere_it | 208 | -0.0010 | 0.0341 |
-| nordicbet | 265 | +0.0032 | 0.0342 |
-| pinnacle | 287 | +0.0034 | 0.0343 |
+| pinnacle | 294 | +0.0038 | 0.0341 |
+| nordicbet | 268 | +0.0035 | 0.0342 |
 | coolbet | 204 | -0.0010 | 0.0343 |
 | betclic_fr | 181 | +0.0082 | 0.0345 |
 | everygame | 104 | +0.0082 | 0.0359 |
+| gtbets | 202 | -0.0004 | 0.0359 |
 | matchbook | 202 | -0.0004 | 0.0360 |
-| gtbets | 197 | -0.0010 | 0.0360 |
-| onexbet | 306 | -0.0014 | 0.0369 |
-| sport888 | 291 | +0.0004 | 0.0371 |
-| unibet_nl | 282 | -0.0032 | 0.0377 |
+| onexbet | 313 | -0.0008 | 0.0368 |
+| sport888 | 298 | +0.0010 | 0.0369 |
+| unibet_nl | 288 | -0.0029 | 0.0374 |
+| williamhill | 258 | +0.0003 | 0.0378 |
 | winamax_fr | 206 | +0.0096 | 0.0378 |
-| williamhill | 255 | +0.0000 | 0.0379 |
-| betfair_ex_eu | 266 | -0.0004 | 0.0387 |
-| unibet_se | 307 | -0.0027 | 0.0389 |
+| unibet_se | 313 | -0.0023 | 0.0387 |
+| betfair_ex_eu | 267 | -0.0003 | 0.0387 |
+| leovegas_se | 321 | +0.0005 | 0.0390 |
 | marathonbet | 222 | +0.0011 | 0.0392 |
-| leovegas_se | 315 | +0.0001 | 0.0393 |
 | unibet_fr | 199 | +0.0154 | 0.0406 |
 | tipico_de | 172 | +0.0143 | 0.0412 |
 | pmu_fr | 202 | +0.0102 | 0.0419 |
@@ -224,9 +225,9 @@ A favourite's average price times the sharp chance should be below 1 (the bookma
 
 | Sport | Matches | Average price x sharp chance | Check |
 |---|---|---|---|
-| Basketball | 689 | 0.956 | ok |
-| Football | 434 | 0.962 | ok |
-| Handball | 22 | 0.955 | ok |
+| Basketball | 711 | 0.956 | ok |
+| Football | 457 | 0.962 | ok |
+| Handball | 23 | 0.955 | ok |
 | Tennis | 48 | 0.966 | ok |
 
 ## Experiments against their control (same days, only days where they differ)
@@ -235,11 +236,11 @@ Win chance at close is the quick judge (plus is better); wins are slow and noisy
 
 | Experiment | Control | Days | Differ | Scored at close | Win chance gain (points) | se | Settled | Wins | Control wins |
 |---|---|---|---|---|---|---|---|---|---|
-| safe_cal | safe_power | 0 | 0 | 0 | - | - | 0 | 0 | 0 |
-| momentum_tilt | max_chance | 1 | 0 | 0 | - | - | 0 | 0 | 0 |
-| close_tilt | max_chance | 2 | 0 | 0 | - | - | 0 | 0 | 0 |
-| league_tilt | max_chance | 2 | 0 | 0 | - | - | 0 | 0 | 0 |
-| max_chance | actual | 8 | 1 | 0 | - | - | 1 | 1 | 0 |
+| safe_cal | safe_power | 1 | 1 | 0 | - | - | 0 | 0 | 0 |
+| momentum_tilt | max_chance | 2 | 0 | 0 | - | - | 0 | 0 | 0 |
+| close_tilt | max_chance | 3 | 0 | 0 | - | - | 0 | 0 | 0 |
+| league_tilt | max_chance | 3 | 0 | 0 | - | - | 0 | 0 | 0 |
+| max_chance | actual | 9 | 2 | 0 | - | - | 1 | 1 | 0 |
 | tight_ticket | actual | 1 | 0 | 0 | - | - | 0 | 0 | 0 |
 | old_shortlist | actual | 3 | 3 | 0 | - | - | 3 | 2 | 2 |
 
@@ -250,4 +251,4 @@ Daily means from the price archive. A "good match" has a favourite whose chance 
 | Period | Days | Leagues | Matches | Good matches | Ticket win chance |
 |---|---|---|---|---|---|
 | 28 days before 2026-12-09 | 28 | 10.2 | 77 | 9.7 | 38.6% |
-| from 2026-12-09 | 1 | 9.0 | 64 | 6.0 | 37.4% |
+| from 2026-12-09 | 2 | 9.5 | 70 | 9.5 | 37.9% |
