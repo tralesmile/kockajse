@@ -27,4 +27,15 @@ saved = bot.CONFIG["real_ticket"]
 bot.CONFIG["real_ticket"] = {"rule": "max_chance"}
 assert bot.build_safe_single(cands) is None
 bot.CONFIG["real_ticket"] = saved
+# 10 Dec review: the ticket list stops at 1.20, the wide list holds the 1.10-1.20 favourites.
+ticket_list = [cand("bour", 1.25, 0.79), cand("juve", 1.26, 0.78)]
+wide_list = [cand("rsoc", 1.13, 0.876), cand("bour", 1.25, 0.79), cand("low", 1.06, 0.95)]
+pool = bot.safe_pool(ticket_list, wide_list)
+assert sorted(c["event_id"] for c in pool) == ["bour", "juve", "low", "rsoc"], pool
+t = bot.build_fallback_ticket(ticket_list, wide_list)
+assert t["legs"][0]["event_id"] == "rsoc" and t["total_odds"] == 1.13, t
+assert bot.build_fallback_ticket(ticket_list)["legs"][0]["event_id"] == "bour"
+sc = dict(bot.shadow_tickets(ticket_list, wide=wide_list))
+assert sc["safe_cal"][0]["event_id"] == "rsoc", sc["safe_cal"]
+assert sc["safe_120"][0]["event_id"] == "bour", sc["safe_120"]
 print("safe single tests passed")

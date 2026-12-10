@@ -2,6 +2,13 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-10: your single now really looks at every safe favourite
+
+- Today's ticket was Bournemouth at 1.25 (79% chance), but Real Sociedad and Benfica were both about 88% at around 1.13-1.17. The bot missed them because an older setting hid every match priced under 1.20 from the ticket, so the "safest bet from 1.10" rule was not doing what it said.
+- From tomorrow it chooses from all fetched matches from 1.10 up, so on busy days the single should be a stronger favourite (around 85-90% instead of about 80%), paying a little less per win.
+- The old choice (1.20 and up only) keeps running as a side test, "safe_120", so we can see on the same days whether the shorter prices really win more often.
+- Your stake, paper mode and tax setting are unchanged. Nothing beats the 15% tax yet, so keep paper mode on.
+
 ## 2026-12-09 (evening): fairer chances for basketball favourites
 
 - I found that the bot overrated basketball favourites by about 2 points. Its way of removing the bookmaker's margin works for football, but on ten NBA seasons (13,881 games) favourites priced at 70%+ won 79.5% of the time while the bot's method said 81.7%. Our own basketball bets show the same (79% won against 82% expected). Hockey and American football did not show it.

@@ -1119,7 +1119,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
-                   "close_tilt", "momentum_tilt", "safe_cal", "safe_power")
+                   "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1165,7 +1165,7 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "max_chance", "league_tilt", "close_tilt",
+CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_120", "max_chance", "league_tilt", "close_tilt",
                                "momentum_tilt"))
 
 
@@ -1748,6 +1748,7 @@ SHADOW_NAMES = {
     "momentum_tilt": "Momentum max_chance: favourites whose price shortened in their previous match (more than the opponent's) get a small chance bonus (no AI)",
     "safe_cal": "Safe single, calibrated: the most likely match winner (70%+, 1.10+, average price), basketball chances de-margined proportionally (no AI)",
     "safe_power": "Safe single, power chances: the 9 Dec morning rule, every sport de-margined by the power method (no AI)",
+    "safe_120": "Safe single from the 1.20+ pool only (what the real ticket saw on 9-10 Dec by mistake): is the 1.10-1.20 band better? (no AI)",
     "close_tilt": "Kick-off-adjusted max_chance: each sport's usual move of the favourite's chance from the morning to the start is added before choosing (no AI)",
     "market": "Market only (most likely ticket, no AI)",
     "ai_own": "The AI's own ticket",
@@ -2120,7 +2121,25 @@ def build_safe_single(cands, odds_key="odds", chance=None):
     return [dict(best, odds=best[odds_key], prob=best_prob)]
 
 
-def build_fallback_ticket(cands):
+def safe_pool(cands, wide=None):
+    """Candidates for the safe single (10 Dec 2026 review): the ticket list plus the wide list.
+
+    The ticket list is built with min_leg_odds (1.20 at the average price), so on 10 Dec the
+    "1.10+" safe single never saw Real Sociedad or Benfica (both about 88%, average price
+    about 1.13) and took Bournemouth at 79%. The wide list starts at value_min_odds (1.05);
+    build_safe_single applies its own floor. Duplicates (same match, market, side) are
+    dropped, the ticket list's copy kept."""
+    out, seen = [], set()
+    for c in list(cands or []) + list(wide or []):
+        key = (c.get("event_id"), c.get("market"), c.get("sel"), c.get("point"))
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append(c)
+    return out
+
+
+def build_fallback_ticket(cands, wide=None):
     """Real ticket when the AI cannot answer (2 Dec 2026 review): the no-AI "max_chance" rule
     (moneylines only, total odds 2.50-2.65, highest joint power chance) as a ticket dict.
     On 2 Dec every Gemini key failed (429 on keys 1-2, 404 "model gone" on 3-4) and the old
@@ -2128,7 +2147,7 @@ def build_fallback_ticket(cands):
     total odds and a 29% chance. The AI adds no measurable accuracy (Brier gain -3.4 +- 1.8
     x0.0001), so the day's real ticket should be the success-rate benchmark, not the loosest
     rule. Returns None when no moneyline ticket fits (the caller then uses the old rules)."""
-    legs = build_safe_single(cands)
+    legs = build_safe_single(safe_pool(cands, wide))
     if not legs and MOMENTUM and (CONFIG.get("momentum") or {}).get("real_ticket"):
         legs = momentum_ticket(cands)
     legs = legs or build_max_chance_ticket(cands)
@@ -2237,8 +2256,13 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
     # "safe_cal" / "safe_power" (9 Dec evening review): the real-ticket single chosen on
     # calibrated chances (basketball proportional) and on power chances (the morning rule),
     # logged every day so the calibration can be judged on the same days.
-    for name, method in (("safe_cal", "calibrated"), ("safe_power", "power")):
-        sl = build_safe_single(settleable(cands), chance=method)
+    # From 10 Dec both look at the wide list too (safe_pool), as the real ticket does;
+    # "safe_120" keeps the 9-10 Dec pool (average price 1.20+) so the 1.10-1.20 band's
+    # effect on the win rate is measured on the same days.
+    for name, method, pool in (("safe_cal", "calibrated", safe_pool(cands, wide)),
+                               ("safe_power", "power", safe_pool(cands, wide)),
+                               ("safe_120", "calibrated", cands)):
+        sl = build_safe_single(settleable(pool), chance=method)
         if sl:
             out.append((name, [dict(l, book="average", sharp=l["prob"]) for l in sl]))
     # "league_tilt" (8 Dec review): max_chance with a small chance bonus for leagues whose
@@ -3211,7 +3235,7 @@ def run(now=None, force=False, resend=False, preview=False):
             cands, wide = settleable(cands), settleable(wide)
         refresh_momentum(cands, local.date())
         if result is None:
-            picked = (build_fallback_ticket(cands)
+            picked = (build_fallback_ticket(cands, wide)
                       or (build_taxed_ticket(cands)
                           if CONFIG.get("ticket_objective", "taxed_ev") == "taxed_ev"
                           else None)
