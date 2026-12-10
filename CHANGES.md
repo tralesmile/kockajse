@@ -2,6 +2,13 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-10 (evening): side test of a "momentum" safe single
+
+- New side test "safe_momentum": the same one-favourite safe single as the real ticket, but football favourites whose price shortened before their previous match get a small bonus when choosing.
+- Why: over seven seasons of European football, favourites of 70%+ with the best price momentum won 1 to 6 points more often than their price said in every period tested, and the daily safe single picked this way won 81.4% v 80.6%.
+- The newest season's data does not confirm it yet, so the real ticket stays as it is; the side test is compared with it on the same days.
+- What to expect: nothing changes in your email; the scoreboard and audit gain a "safe_momentum v safe_cal" line. It is dropped after about 15 differing days if it does not win at least as often.
+
 ## 2026-12-10: your single now really looks at every safe favourite
 
 - Today's ticket was Bournemouth at 1.25 (79% chance), but Real Sociedad and Benfica were both about 88% at around 1.13-1.17. The bot missed them because an older setting hid every match priced under 1.20 from the ticket, so the "safest bet from 1.10" rule was not doing what it said.

@@ -49,7 +49,7 @@
   "calibration": {"proportional_sports": ["basketball"]},
   "league_tilt": {"soccer_turkey_super_league": 0.024, "soccer_portugal_primeira_liga": 0.015},
   "close_tilt": {"shrink": 40, "min_bets": 30},
-  "momentum": {"b": 0.2, "max_age_days": 30, "clip": 0.6, "real_ticket": false},
+  "momentum": {"b": 0.2, "max_age_days": 30, "clip": 0.6, "real_ticket": false, "safe_b": 0.5},
   "no_score_without_ai": ["tennis_"],
   "league_yield": {"threshold": 0.97, "shrink": 20, "days": 60},
   "ai_weight": 0.2,

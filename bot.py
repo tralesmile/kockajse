@@ -1119,7 +1119,8 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
-                   "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120")
+                   "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120",
+                   "safe_momentum")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1165,7 +1166,7 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_120", "max_chance", "league_tilt", "close_tilt",
+CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_120", "safe_momentum", "max_chance", "league_tilt", "close_tilt",
                                "momentum_tilt"))
 
 
@@ -1748,6 +1749,7 @@ SHADOW_NAMES = {
     "momentum_tilt": "Momentum max_chance: favourites whose price shortened in their previous match (more than the opponent's) get a small chance bonus (no AI)",
     "safe_cal": "Safe single, calibrated: the most likely match winner (70%+, 1.10+, average price), basketball chances de-margined proportionally (no AI)",
     "safe_power": "Safe single, power chances: the 9 Dec morning rule, every sport de-margined by the power method (no AI)",
+    "safe_momentum": "Momentum safe single: the safe single after a bonus for football favourites whose price shortened before their previous match, more than the opponent's (no AI)",
     "safe_120": "Safe single from the 1.20+ pool only (what the real ticket saw on 9-10 Dec by mistake): is the 1.10-1.20 band better? (no AI)",
     "close_tilt": "Kick-off-adjusted max_chance: each sport's usual move of the favourite's chance from the morning to the start is added before choosing (no AI)",
     "market": "Market only (most likely ticket, no AI)",
@@ -2121,6 +2123,33 @@ def build_safe_single(cands, odds_key="odds", chance=None):
     return [dict(best, odds=best[odds_key], prob=best_prob)]
 
 
+def safe_momentum(pool):
+    """The safe single chosen on chances tilted by price momentum (10 Dec 2026 evening review).
+
+    Football favourites of 70%+ (Bet365 early chance, 18 European leagues) split into thirds by
+    the momentum signal (momentum.py): the best third won more than priced by +1.0, +5.8 and
+    +3.6 points in 2019-22, 2022-24 and 2024-26, the worst third -1.9, -0.5 and +0.6; after the
+    15% tax at the best closing price the best third returned -0.5%, +4.2% and +1.3%, the whole
+    band -3.4%, +0.6%, -0.7%. Replay of the daily safe single on 1,085 days: 80.6% won with no
+    tilt, 81.4% with b 0.5 (they differ on 107 days). The fresh 2026/27 files disagree (all
+    favourites, gap -1.0, z -0.3), so this is a side test against safe_cal, not the real rule.
+    config momentum.safe_b (default 0.5). The leg keeps its untilted chance. None without
+    signals or a qualifying favourite."""
+    if not MOMENTUM:
+        return None
+    cfg = dict(CONFIG.get("momentum") or {})
+    cfg["b"] = cfg.get("safe_b", 0.5)
+    legs = build_safe_single(momentum.tilt(pool, MOMENTUM, cfg), chance="calibrated")
+    if not legs:
+        return None
+    original = {(c["event_id"], c.get("market"), c.get("sel")): c for c in pool}
+    out = []
+    for l in legs:
+        o = original[(l["event_id"], l.get("market"), l.get("sel"))]
+        out.append(dict(o, odds=l["odds"], prob=calibrated_prob(o), momentum=l.get("momentum")))
+    return out
+
+
 def safe_pool(cands, wide=None):
     """Candidates for the safe single (10 Dec 2026 review): the ticket list plus the wide list.
 
@@ -2265,6 +2294,11 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
         sl = build_safe_single(settleable(pool), chance=method)
         if sl:
             out.append((name, [dict(l, book="average", sharp=l["prob"]) for l in sl]))
+    # "safe_momentum" (10 Dec evening review): safe_cal with the momentum bonus (b 0.5).
+    if MOMENTUM:
+        sm = safe_momentum(settleable(safe_pool(cands, wide)))
+        if sm:
+            out.append(("safe_momentum", [dict(l, book="average", sharp=l["prob"]) for l in sm]))
     # "league_tilt" (8 Dec review): max_chance with a small chance bonus for leagues whose
     # favourites beat the sharp price over seven seasons. Logged every day (identical days cancel in paired comparisons).
     if CONFIG.get("league_tilt"):
@@ -3233,7 +3267,7 @@ def run(now=None, force=False, resend=False, preview=False):
             wide = []
         if result is None:
             cands, wide = settleable(cands), settleable(wide)
-        refresh_momentum(cands, local.date())
+        refresh_momentum(safe_pool(cands, wide), local.date())
         if result is None:
             picked = (build_fallback_ticket(cands, wide)
                       or (build_taxed_ticket(cands)
