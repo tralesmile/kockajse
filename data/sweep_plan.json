@@ -1,47 +1,47 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "slots": [
     {
-      "id": "soccer_germany_bundesliga2@2026-12-12T12:00:00Z",
+      "id": "soccer_germany_bundesliga2@2026-12-13T12:30:00Z",
       "sport_key": "soccer_germany_bundesliga2",
-      "first": "2026-12-12T12:00:00Z",
-      "last": "2026-12-12T12:00:00Z",
+      "first": "2026-12-13T12:30:00Z",
+      "last": "2026-12-13T12:30:00Z",
       "events": 3
     },
     {
-      "id": "soccer_italy_serie_b@2026-12-12T14:00:00Z",
-      "sport_key": "soccer_italy_serie_b",
-      "first": "2026-12-12T14:00:00Z",
-      "last": "2026-12-12T14:00:00Z",
-      "events": 3
-    },
-    {
-      "id": "soccer_epl@2026-12-12T15:00:00Z",
-      "sport_key": "soccer_epl",
-      "first": "2026-12-12T15:00:00Z",
-      "last": "2026-12-12T15:00:00Z",
-      "events": 3
-    },
-    {
-      "id": "soccer_spl@2026-12-12T15:00:00Z",
-      "sport_key": "soccer_spl",
-      "first": "2026-12-12T15:00:00Z",
-      "last": "2026-12-12T15:00:00Z",
-      "events": 3
-    },
-    {
-      "id": "basketball_nba@2026-12-13T00:10:00Z",
-      "sport_key": "basketball_nba",
-      "first": "2026-12-13T00:10:00Z",
-      "last": "2026-12-13T00:40:00Z",
+      "id": "soccer_turkey_super_league@2026-12-13T13:00:00Z",
+      "sport_key": "soccer_turkey_super_league",
+      "first": "2026-12-13T13:00:00Z",
+      "last": "2026-12-13T13:00:00Z",
       "events": 2
     },
     {
-      "id": "basketball_ncaab@2026-12-13T03:00:00Z",
+      "id": "soccer_austria_bundesliga@2026-12-13T13:30:00Z",
+      "sport_key": "soccer_austria_bundesliga",
+      "first": "2026-12-13T13:30:00Z",
+      "last": "2026-12-13T13:30:00Z",
+      "events": 2
+    },
+    {
+      "id": "soccer_italy_serie_b@2026-12-13T14:00:00Z",
+      "sport_key": "soccer_italy_serie_b",
+      "first": "2026-12-13T14:00:00Z",
+      "last": "2026-12-13T14:00:00Z",
+      "events": 3
+    },
+    {
+      "id": "basketball_nba@2026-12-13T20:10:00Z",
+      "sport_key": "basketball_nba",
+      "first": "2026-12-13T20:10:00Z",
+      "last": "2026-12-13T20:40:00Z",
+      "events": 2
+    },
+    {
+      "id": "basketball_ncaab@2026-12-13T21:00:00Z",
       "sport_key": "basketball_ncaab",
-      "first": "2026-12-13T03:00:00Z",
-      "last": "2026-12-13T03:00:00Z",
-      "events": 4
+      "first": "2026-12-13T21:00:00Z",
+      "last": "2026-12-13T21:30:00Z",
+      "events": 6
     }
   ]
 }
