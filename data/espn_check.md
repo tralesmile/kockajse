@@ -1,9 +1,9 @@
 # ESPN results check
 
-Run 2026-12-14 20:34 UTC: ESPN against results already recorded (match-winner rows). A disagreement means ESPN must not settle that sport yet.
+Run 2026-12-14 20:35 UTC: ESPN against results already recorded (match-winner rows). A disagreement means ESPN must not settle that sport yet.
 
 | Sport | Recorded | Found on ESPN | Agree | Disagree |
 |---|---|---|---|---|
-| basketball | 120 | 116 | 116 | 0 |
-| soccer | 120 | 101 | 101 | 0 |
+| basketball | 120 | 117 | 117 | 0 |
+| soccer | 120 | 108 | 108 | 0 |
 | tennis | 11 | 11 | 11 | 0 |
