@@ -1,0 +1,29 @@
+name: ESPN results check
+
+# Compares ESPN's free scoreboard with results the bot already recorded (espn.py --check) and
+# writes data/espn_check.md. No Odds API or Gemini requests. Started by hand by the review.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check ESPN against recorded results
+        run: |
+          python espn.py --check
+          git config user.name "betting-bot"
+          git config user.email "betting-bot@users.noreply.github.com"
+          git add data/espn_check.md
+          git diff --cached --quiet && exit 0
+          git commit -q -m "ESPN results check"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
