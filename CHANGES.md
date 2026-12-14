@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-14 (evening): tennis is back, with a free results source
+
+- Tennis was left off the ticket since 8 Dec because nothing could tell the bot who won. It now reads results from ESPN's free scoreboard. I checked it against 237 results already on record: all 237 matched.
+- So tennis favourites can be your daily single again. Big tournaments often have very heavy favourites, which is what a high win rate needs. Expect this to matter from the Australian Open in mid-January.
+- The same source now also settles football and basketball bets that the odds feed misses.
+- A side test keeps picking without tennis, so we will see whether tennis really wins more often.
+- If a player retires after finishing at least one set, the bot counts the other player as the winner. Megawin's rule may differ, so check theirs. Paper mode, stake and tax are unchanged.
+
 ## 2026-12-14: your single can now be an even safer favourite (from 1.05)
 
 - From tomorrow the daily bet may be any favourite paying at least 1.05 (before: 1.10). On 42 past days this raises the chance of winning from about 86% to about 90%, with about the same small loss after tax.

@@ -53,11 +53,15 @@ def state():
 
 
 # --- only overdue, uncovered events are asked about -----------------------
+bot.CONFIG["espn_scores"] = False  # ESPN is tested in test_espn.py
 reset({})
 todo = bot.overdue_events(state(), NOW)
 assert set(todo) == {"t1", "t2"}, todo  # f1 settled, f2 started only 2 hours ago
-reset({"t1": {"id": "t1", "completed": True, "scores": []}})
+reset({"t1": {"id": "t1", "completed": True, "scores": [{"name": "x", "score": "2"}]}})
 assert set(bot.overdue_events(state(), NOW)) == {"t2"}
+# "completed" without a score cannot settle the leg, so a second source is still asked.
+reset({"t1": {"id": "t1", "completed": True, "scores": []}})
+assert set(bot.overdue_events(state(), NOW)) == {"t1", "t2"}
 # tennis non-winner markets cannot be settled from sets
 st = state()
 st["open_tickets"][0]["legs"][0]["market"] = "spreads"

@@ -113,7 +113,7 @@ def match(sport_key, home, away, start, comps):
             a, b = side_score(home, first), side_score(away, second)
             # Both names must agree: clearly on both sides, or exactly on one and in part
             # on the other ("Tenn-Martin Skyhawks" is "UT Martin Skyhawks" to ESPN).
-            good = min(a, b) >= 0.5 or (max(a, b) == 1.0 and min(a, b) >= 0.2)
+            good = min(a, b) >= 0.5 or (max(a, b) == 1.0 and min(a, b) >= 0.34)
             if tennis:
                 good = min(a, b) >= 0.6
             if good:

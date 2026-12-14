@@ -4,6 +4,16 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 14 Dec evening review (impact/confidence/effort)
+- BUILT, live: ESPN public scoreboard as a free results source (data; 4/4/2). Checked against 237 recorded results, 0 disagreements. Replaces the dead Gemini fallback for tennis, football, NBA, NCAAB.
+- BUILT, measuring: tennis back in the safe single and side tests (bet pool; 3/3/1), with shadow "safe_no_tennis" as control. Judge by win rate and chance at close after the Australian Open; drop tennis if its picks win less often than their chance over 30 or more.
+- DROPPED (tested): "predict the close" safe single (unconventional, market microstructure; 3/1/3): for 70%+ favourites morning features explain at most about 0.8 points of the move to kick-off.
+- DROPPED: extremising the consensus of bookmakers (unconventional, forecasting tournaments; 1/2/1): the power de-margin already does it.
+- New: ESPN's own match predictor (BPI) as an independent second opinion on NBA/NCAAB safe picks, collected beside the pick (unconventional, ensemble; 2/2/3); espn.py makes it cheap.
+- New: more sports with heavy favourites (NFL, college football, MMA, boxing) in the safe single's pool (sports; 3/2/2): needs credits (renew 1 Jan) and results (ESPN covers NFL and college football).
+- New: audit line "safe single on days at 85%+ v weaker days" (measurement; 2/4/1).
+- Not built: e-mail alert when the chosen favourite's price drifts before kick-off (timing; 2/1/3): 70%+ drifters still won 90% (n=20).
+
 ## 14 Dec review (impact/confidence/effort)
 - BUILT, live: safe single price floor 1.10 -> 1.05 (selection; 4/4/1). 42 archived days: chance of the day's pick 86.2% -> 89.7%, expected return after tax -5.0% -> -4.8% (average price), -3.1% -> -3.5% (best). NBA 2011-21 closing moneylines (13,885 games): proportional chance calibrated up to 95%+ (0.85-0.88 won 87.0 v 86.4 priced; 0.91-0.94 93.0 v 92.3; 0.94+ 96.6 v 94.9). Football 2012-26: very short prices are rare and the floor barely matters (81.3% -> 81.9% won). Old floor runs as shadow "safe_110"; audit pair safe_cal v safe_110. KILL RULE: after 20 settled days on which they differ, go back to 1.10 if safe_cal has not won more of them than safe_110. safe_120 stopped.
 - BUILT: weak-day warning in the email when the single's chance is below 85% (unconventional, "abstention / selective classification" from machine learning; 3/4/1). Football 2012-26, floor 1.05: every day with a pick 81.9% won (-4.3% after tax), only days at 85%+ 88.3% (-3.2%). No separate shadow: 41 of 42 archived days are already 85%+ at the new floor.
@@ -71,7 +81,7 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 - DROPPED: blend of Pinnacle with BetOnline/BetAnySports (maths, 1/3/1: tiny error gain; lead_ticket covers it); shrink toward the books' average (1/2/1: nothing out of sample).
 - BLOCKED: tennis favourite calibration on tennis-data.co.uk (403 to GitHub's runners; needs the owner to supply files) (leagues, 2/2/2).
 - CHECKED: league_tilt out of sample 2012-16: same direction (Turkey +1.4, Portugal +3.0 v -0.4 overall), weak support, keep.
-- New, URGENT before mid-January: tennis has no score source since Gemini search died; find a free one or keep tennis off the real ticket (data, 3/3/2).
+- DONE 14 Dec (ESPN): tennis has no score source since Gemini search died (data, 3/3/2).
 - New: Scottish Championship malus (-2) if the feed ever lists it (leagues, 1/3/1).
 - New: h2h-only morning requests to buy twice the leagues (budget, 2/2/2: stops the totals/spread shadows, which the data already rejects; decide after the pool table).
 - New: exchange price net of commission as a second best-price ticket (bet execution, 2/2/2; unconventional; depends on the owner having exchange access).

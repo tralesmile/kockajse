@@ -29,6 +29,7 @@ from email.message import EmailMessage
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import espn
 import momentum
 
 ROOT = Path(__file__).resolve().parent
@@ -749,7 +750,8 @@ def overdue_events(state, now, hours=None):
     found = {}
 
     def consider(eid, key, home, away, start, market, max_days=7):
-        if not eid or not start or (eid in SCORES and SCORES[eid].get("completed")):
+        done = SCORES.get(eid) or {}
+        if not eid or not start or (done.get("completed") and done.get("scores")):
             return
         age = now - parse_time(start)
         # Still-pending rows are about to be voided, so even old ones are worth a check.
@@ -810,23 +812,73 @@ def _plausible(key, hs, as_):
     return hs <= 80 and as_ <= 80
 
 
-def fill_missing_scores(state, now):
-    """Second results source for matches the Odds API feed does not cover.
+def final_entry(eid, home, away, hs, as_, source):
+    """A result from a second source, shaped like the scores feed's."""
+    return {"id": eid, "completed": True, "home_team": home, "away_team": away,
+            "source": source,
+            "scores": [{"name": home, "score": f"{hs:g}"}, {"name": away, "score": f"{as_:g}"}]}
 
-    Two separate Gemini calls with Google Search must report the same final score before a
+
+def append_fallback_rows(rows):
+    if not rows:
+        return
+    new = not FALLBACK_PATH.exists()
+    with FALLBACK_PATH.open("a", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=FALLBACK_FIELDS)
+        if new:
+            writer.writeheader()
+        writer.writerows(rows)
+
+
+def espn_fill(state, now):
+    """Results for overdue bets from ESPN's free scoreboard (espn.py; checked on 14 Dec 2026
+    against 237 recorded results without one disagreement). It only returns finished matches,
+    so anything started a couple of hours ago is worth asking."""
+    todo = overdue_events(state, now, hours=CONFIG.get("espn_after_hours", 2))
+    if not todo:
+        return {}
+    try:
+        found = espn.find_scores(todo)
+    except Exception as exc:  # noqa: BLE001 - an optional source must never stop the run
+        print(f"ESPN results failed: {exc}")
+        return {}
+    used, rows = {}, []
+    for eid, (hs, as_, note) in found.items():
+        key, home, away, start = todo[eid]
+        if not _plausible(key, hs, as_):
+            continue
+        used[eid] = SCORES[eid] = final_entry(eid, home, away, hs, as_, "espn")
+        rows.append({"checked": iso(now), "event_id": eid, "sport_key": key,
+                     "match": f"{home} v {away}", "start": start, "home_score": f"{hs:g}",
+                     "away_score": f"{as_:g}", "extra_time": "", "source_1": "espn",
+                     "source_2": note, "used": "yes"})
+    append_fallback_rows(rows)
+    print(f"ESPN results: {len(todo)} waiting, {len(used)} settled.")
+    return used
+
+
+def fill_missing_scores(state, now):
+    """Further results sources for matches the Odds API feed does not cover: first ESPN
+    (espn_fill), then, for what is left, Gemini.
+
+    Gemini: two separate Gemini calls with Google Search must report the same final score before a
     result is used (self-consistency against made-up answers); anything else stays pending.
     Every answer is kept in data/fallback_scores.csv for the review. Costs at most two
     search calls a day, and none on days the feed covers everything.
     """
-    if not CONFIG.get("fallback_scores", True) or not gemini_keys():
+    if not CONFIG.get("fallback_scores", True):
+        return {}
+    use_espn = CONFIG.get("espn_scores", False)
+    if not use_espn and not gemini_keys():
         return {}
     pending_keys = score_keys([leg for t in state.get("open_tickets", []) for leg in t["legs"]]
                               + read_picks() + read_shadow(), now)
     if pending_keys:
         fetch_scores(pending_keys)
+    used = espn_fill(state, now) if use_espn else {}
     todo = overdue_events(state, now)
-    if not todo:
-        return {}
+    if not todo or not gemini_keys():
+        return used
     ids = list(todo)[:CONFIG.get("fallback_max_events", 12)]
     template = (ROOT / "prompts" / "settle.txt").read_text()
 
@@ -838,7 +890,7 @@ def fill_missing_scores(state, now):
 
     first = ask(ids)
     second = ask(list(reversed([i for i in ids if i in first]))) if first else {}
-    used = {}
+    answered = 0
     rows = []
     for eid in ids:
         key, home, away, start = todo[eid]
@@ -852,19 +904,10 @@ def fill_missing_scores(state, now):
                          "source_1": a[3] if a else "", "source_2": b[3] if b else "",
                          "used": "yes" if ok else "no"})
         if ok:
-            used[eid] = SCORES[eid] = {
-                "id": eid, "completed": True, "home_team": home, "away_team": away,
-                "source": "fallback",
-                "scores": [{"name": home, "score": f"{a[0]:g}"},
-                           {"name": away, "score": f"{a[1]:g}"}]}
-    if rows:
-        new = not FALLBACK_PATH.exists()
-        with FALLBACK_PATH.open("a", newline="") as fh:
-            writer = csv.DictWriter(fh, fieldnames=FALLBACK_FIELDS)
-            if new:
-                writer.writeheader()
-            writer.writerows(rows)
-    print(f"Fallback scores: {len(todo)} overdue, {len(first)} answered, {len(used)} used.")
+            answered += 1
+            used[eid] = SCORES[eid] = final_entry(eid, home, away, a[0], a[1], "fallback")
+    append_fallback_rows(rows)
+    print(f"Fallback scores: {len(todo)} overdue, {len(first)} answered, {answered} used.")
     return used
 
 
@@ -1120,7 +1163,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
                    "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120", "safe_110",
-                   "safe_momentum")
+                   "safe_momentum", "safe_no_tennis")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1166,7 +1209,7 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_110", "safe_momentum", "max_chance", "league_tilt", "close_tilt",
+CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_110", "safe_momentum", "safe_no_tennis", "max_chance", "league_tilt", "close_tilt",
                                "momentum_tilt"))
 
 
@@ -1751,6 +1794,7 @@ SHADOW_NAMES = {
     "safe_power": "Safe single, power chances: the 9 Dec morning rule, every sport de-margined by the power method (no AI)",
     "safe_momentum": "Momentum safe single: the safe single after a bonus for football favourites whose price shortened before their previous match, more than the opponent's (no AI)",
     "safe_110": "Safe single with the old 1.10 price floor: does the 1.05 floor really win more often? (no AI)",
+    "safe_no_tennis": "Safe single without tennis: does letting tennis favourites in (14 Dec, evening) win more often? (no AI)",
     "safe_120": "RETIRED 14 Dec. Safe single from the 1.20+ pool only (what the real ticket saw on 9-10 Dec by mistake): is the 1.10-1.20 band better? (no AI)",
     "close_tilt": "Kick-off-adjusted max_chance: each sport's usual move of the favourite's chance from the morning to the start is added before choosing (no AI)",
     "market": "Market only (most likely ticket, no AI)",
@@ -2292,10 +2336,16 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
     # Both look at the ticket list and the wide list (safe_pool), as the real ticket does.
     # "safe_110" (14 Dec) keeps the old 1.10 price floor, to compare with the 1.05 floor on
     # the same days. ("safe_120", the 9-10 Dec pool, stopped on 14 Dec.)
+    # "safe_no_tennis" (14 Dec evening): tennis is back in the pool now that ESPN settles it;
+    # this is the same rule without tennis, to see whether tennis really helps.
     old_floor = (CONFIG.get("real_ticket") or {}).get("control_min_odds", 1.10)
     for name, method, floor in (("safe_cal", "calibrated", None), ("safe_power", "power", None),
-                                ("safe_110", "calibrated", old_floor)):
-        sl = build_safe_single(settleable(safe_pool(cands, wide)), chance=method, min_odds=floor)
+                                ("safe_110", "calibrated", old_floor),
+                                ("safe_no_tennis", "calibrated", None)):
+        pool_ = settleable(safe_pool(cands, wide))
+        if name == "safe_no_tennis":
+            pool_ = [c for c in pool_ if not c.get("sport_key", "").startswith("tennis_")]
+        sl = build_safe_single(pool_, chance=method, min_odds=floor)
         if sl:
             out.append((name, [dict(l, book="average", sharp=l["prob"]) for l in sl]))
     # "safe_momentum" (10 Dec evening review): safe_cal with the momentum bonus (b 0.5).
