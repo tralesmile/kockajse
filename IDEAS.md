@@ -5,7 +5,7 @@ live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ## 14 Dec evening review (impact/confidence/effort)
-- BUILT, live: ESPN public scoreboard as a free results source (data; 4/4/2). Checked against 237 recorded results, 0 disagreements. Replaces the dead Gemini fallback for tennis, football, NBA, NCAAB.
+- BUILT, live: ESPN public scoreboard as a free results source (data; 4/4/2). Checked against 236 recorded results, 0 disagreements. Replaces the dead Gemini fallback for tennis, football, NBA, NCAAB.
 - BUILT, measuring: tennis back in the safe single and side tests (bet pool; 3/3/1), with shadow "safe_no_tennis" as control. Judge by win rate and chance at close after the Australian Open; drop tennis if its picks win less often than their chance over 30 or more.
 - DROPPED (tested): "predict the close" safe single (unconventional, market microstructure; 3/1/3): for 70%+ favourites morning features explain at most about 0.8 points of the move to kick-off.
 - DROPPED: extremising the consensus of bookmakers (unconventional, forecasting tournaments; 1/2/1): the power de-margin already does it.

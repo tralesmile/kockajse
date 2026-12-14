@@ -4,7 +4,7 @@ Newest first. Each new entry is emailed automatically.
 
 ## 2026-12-14 (evening): tennis is back, with a free results source
 
-- Tennis was left off the ticket since 8 Dec because nothing could tell the bot who won. It now reads results from ESPN's free scoreboard. I checked it against 237 results already on record: all 237 matched.
+- Tennis was left off the ticket since 8 Dec because nothing could tell the bot who won. It now reads results from ESPN's free scoreboard. I checked it against 236 results already on record: all 236 agreed.
 - So tennis favourites can be your daily single again. Big tournaments often have very heavy favourites, which is what a high win rate needs. Expect this to matter from the Australian Open in mid-January.
 - The same source now also settles football and basketball bets that the odds feed misses.
 - A side test keeps picking without tennis, so we will see whether tennis really wins more often.
