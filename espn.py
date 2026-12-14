@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent
 BASE = "https://site.api.espn.com/apis/site/v2/sports"
 # Words that say nothing about which team it is.
 GENERIC = {"fc", "cf", "sc", "afc", "club", "the", "de", "cd", "ac", "sk", "fk", "bk", "ca",
-           "ss", "as", "if", "calcio", "bc"}
+           "ss", "as", "if", "calcio", "bc", "and", "1"}
 CACHE = {}
 ERRORS = []
 
@@ -113,7 +113,7 @@ def match(sport_key, home, away, start, comps):
             a, b = side_score(home, first), side_score(away, second)
             # Both names must agree: clearly on both sides, or exactly on one and in part
             # on the other ("Tenn-Martin Skyhawks" is "UT Martin Skyhawks" to ESPN).
-            good = min(a, b) >= 0.5 or (max(a, b) == 1.0 and min(a, b) >= 0.34)
+            good = min(a, b) >= 0.5 or (max(a, b) == 1.0 and min(a, b) >= 0.3)
             if tennis:
                 good = min(a, b) >= 0.6
             if good:
