@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-14: your single can now be an even safer favourite (from 1.05)
+
+- From tomorrow the daily bet may be any favourite paying at least 1.05 (before: 1.10). On 42 past days this raises the chance of winning from about 86% to about 90%, with about the same small loss after tax.
+- The catch: each win pays less. At odds 1.07 a 100 MKD stake wins about 6 MKD after tax, so one loss wipes out about 17 wins. Megawin may pay less than the European average, or not offer such short prices.
+- The old 1.10 rule keeps running as a side test. I will go back to it if the new floor does not win more often after 20 days on which the two differ.
+- New: the email warns you when the day's safest bet is weaker than usual (below 85%, like today's 79%). Skipping those days is the simplest way to win more of the bets you place.
+- Your stake, paper mode and tax setting are unchanged. Nothing beats the 15% tax yet, so keep paper mode on.
+
 ## 2026-12-10 (evening): side test of a "momentum" safe single
 
 - New side test "safe_momentum": the same one-favourite safe single as the real ticket, but football favourites whose price shortened before their previous match get a small bonus when choosing.

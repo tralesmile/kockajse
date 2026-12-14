@@ -13,7 +13,7 @@ def cand(eid, odds, prob, market="h2h"):
 
 
 assert bot.CONFIG["real_ticket"]["rule"] == "safe_single"
-cands = [cand("a", 1.15, 0.83), cand("b", 1.04, 0.93),      # b pays too little
+cands = [cand("a", 1.15, 0.83), cand("b", 1.04, 0.93),      # b pays too little (below 1.05)
          cand("c", 1.12, 0.86), cand("d", 1.30, 0.90, "dc"),  # dc ignored
          cand("e", 1.5, 0.60)]                                # chance below floor
 legs = bot.build_safe_single(cands)
@@ -33,9 +33,15 @@ wide_list = [cand("rsoc", 1.13, 0.876), cand("bour", 1.25, 0.79), cand("low", 1.
 pool = bot.safe_pool(ticket_list, wide_list)
 assert sorted(c["event_id"] for c in pool) == ["bour", "juve", "low", "rsoc"], pool
 t = bot.build_fallback_ticket(ticket_list, wide_list)
-assert t["legs"][0]["event_id"] == "rsoc" and t["total_odds"] == 1.13, t
+assert t["legs"][0]["event_id"] == "low" and t["total_odds"] == 1.06, t
 assert bot.build_fallback_ticket(ticket_list)["legs"][0]["event_id"] == "bour"
 sc = dict(bot.shadow_tickets(ticket_list, wide=wide_list))
-assert sc["safe_cal"][0]["event_id"] == "rsoc", sc["safe_cal"]
-assert sc["safe_120"][0]["event_id"] == "bour", sc["safe_120"]
+# 14 Dec review: floor 1.05; the old 1.10 floor runs beside it.
+assert sc["safe_cal"][0]["event_id"] == "low", sc["safe_cal"]
+assert sc["safe_110"][0]["event_id"] == "rsoc", sc["safe_110"]
+assert "safe_110" in bot.CLOSING_TIERS[1] and "safe_110" in bot.SHADOW_LEGS_CLV
+# Weak-day warning: only for a single below the config threshold.
+assert "Weaker day" in bot.weak_day_line({"legs": [{}], "win_prob": 0.79})
+assert bot.weak_day_line({"legs": [{}], "win_prob": 0.90}) == ""
+assert bot.weak_day_line({"legs": [{}, {}], "win_prob": 0.38}) == ""
 print("safe single tests passed")

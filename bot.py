@@ -1119,7 +1119,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "veto_ticket_best", "prev_rule", "floor_ticket", "h2h_ticket",
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
-                   "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120",
+                   "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120", "safe_110",
                    "safe_momentum")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
@@ -1166,7 +1166,7 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_120", "safe_momentum", "max_chance", "league_tilt", "close_tilt",
+CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_110", "safe_momentum", "max_chance", "league_tilt", "close_tilt",
                                "momentum_tilt"))
 
 
@@ -1747,10 +1747,11 @@ SHADOW_NAMES = {
     "max_chance": "Highest win chance ticket: any fetched match, total odds near the minimum (no AI)",
     "league_tilt": "League-tilted max_chance: favourites in leagues where history shows they beat the sharp price get a small chance bonus (no AI)",
     "momentum_tilt": "Momentum max_chance: favourites whose price shortened in their previous match (more than the opponent's) get a small chance bonus (no AI)",
-    "safe_cal": "Safe single, calibrated: the most likely match winner (70%+, 1.10+, average price), basketball chances de-margined proportionally (no AI)",
+    "safe_cal": "Safe single, calibrated: the most likely match winner (70%+, price floor 1.05 since 14 Dec, 1.10 before; average price), basketball chances de-margined proportionally (no AI)",
     "safe_power": "Safe single, power chances: the 9 Dec morning rule, every sport de-margined by the power method (no AI)",
     "safe_momentum": "Momentum safe single: the safe single after a bonus for football favourites whose price shortened before their previous match, more than the opponent's (no AI)",
-    "safe_120": "Safe single from the 1.20+ pool only (what the real ticket saw on 9-10 Dec by mistake): is the 1.10-1.20 band better? (no AI)",
+    "safe_110": "Safe single with the old 1.10 price floor: does the 1.05 floor really win more often? (no AI)",
+    "safe_120": "RETIRED 14 Dec. Safe single from the 1.20+ pool only (what the real ticket saw on 9-10 Dec by mistake): is the 1.10-1.20 band better? (no AI)",
     "close_tilt": "Kick-off-adjusted max_chance: each sport's usual move of the favourite's chance from the morning to the start is added before choosing (no AI)",
     "market": "Market only (most likely ticket, no AI)",
     "ai_own": "The AI's own ticket",
@@ -2087,15 +2088,18 @@ def calibrated_prob(c):
     return c.get("power_prob")
 
 
-def build_safe_single(cands, odds_key="odds", chance=None):
+def build_safe_single(cands, odds_key="odds", chance=None, min_odds=None):
     """Real ticket rule from 9 Dec 2026 (owner's win-rate goal): the single most likely
     moneyline bet of the day, at the average price, as a one-leg ticket.
 
     The 2.5+ total-odds ticket wins about 35% of the time (13 of 37 on closing chances 35%);
     the same days' banker single wins 86-91% and loses far less after tax (scoreboard:
     banker -1.9% against -15.7% for the real ticket at closing prices). A moneyline only,
-    from config real_ticket min_odds (default 1.10, so the bet pays something) and min_chance;
-    highest chance wins, ties go to the better taxed return. config real_ticket
+    from config real_ticket min_odds and min_chance; highest chance wins, ties go to the better
+    taxed return. min_odds was 1.10 until 14 Dec 2026 and is 1.05 since: on 42 archived days the
+    day's safest favourite rose from 86% to 90% with about the same expected return after tax
+    (-4.8% v -5.0% at the average price), and on NBA 2011-21 closing moneylines favourites
+    priced 85-95%+ won as often as the proportional chance says. config real_ticket
     {"rule": "max_chance"} (or no real_ticket entry) restores the old rule.
     chance: "calibrated" (calibrated_prob) or "power" (power_prob); default from config
     real_ticket "chance" (power when absent).
@@ -2105,7 +2109,7 @@ def build_safe_single(cands, odds_key="odds", chance=None):
         return None
     method = chance or cfg.get("chance", "power")
     get = calibrated_prob if method == "calibrated" else (lambda c: c.get("power_prob"))
-    lo = cfg.get("min_odds", 1.10)
+    lo = cfg.get("min_odds", 1.10) if min_odds is None else min_odds
     hi = cfg.get("max_odds", CONFIG["max_leg_odds"])
     floor = cfg.get("min_chance", 0.70)
     best, best_key, best_prob = None, None, None
@@ -2285,13 +2289,13 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
     # "safe_cal" / "safe_power" (9 Dec evening review): the real-ticket single chosen on
     # calibrated chances (basketball proportional) and on power chances (the morning rule),
     # logged every day so the calibration can be judged on the same days.
-    # From 10 Dec both look at the wide list too (safe_pool), as the real ticket does;
-    # "safe_120" keeps the 9-10 Dec pool (average price 1.20+) so the 1.10-1.20 band's
-    # effect on the win rate is measured on the same days.
-    for name, method, pool in (("safe_cal", "calibrated", safe_pool(cands, wide)),
-                               ("safe_power", "power", safe_pool(cands, wide)),
-                               ("safe_120", "calibrated", cands)):
-        sl = build_safe_single(settleable(pool), chance=method)
+    # Both look at the ticket list and the wide list (safe_pool), as the real ticket does.
+    # "safe_110" (14 Dec) keeps the old 1.10 price floor, to compare with the 1.05 floor on
+    # the same days. ("safe_120", the 9-10 Dec pool, stopped on 14 Dec.)
+    old_floor = (CONFIG.get("real_ticket") or {}).get("control_min_odds", 1.10)
+    for name, method, floor in (("safe_cal", "calibrated", None), ("safe_power", "power", None),
+                                ("safe_110", "calibrated", old_floor)):
+        sl = build_safe_single(settleable(safe_pool(cands, wide)), chance=method, min_odds=floor)
         if sl:
             out.append((name, [dict(l, book="average", sharp=l["prob"]) for l in sl]))
     # "safe_momentum" (10 Dec evening review): safe_cal with the momentum bonus (b 0.5).
@@ -2606,6 +2610,21 @@ def breakeven_line(ticket):
             f"{legs}.<br>")
 
 
+def weak_day_line(ticket):
+    """Warn when the day's safest single is weaker than usual (14 Dec 2026 review): leaving
+    such days out is the simplest way to win a larger share of the bets placed (football
+    2012-2026: 82% won with every day, 88% with days at 85%+ only)."""
+    cfg = CONFIG.get("real_ticket") or {}
+    floor = cfg.get("weak_day_below")
+    chance = ticket.get("win_prob")
+    if (not floor or cfg.get("rule") != "safe_single" or len(ticket.get("legs", [])) != 1
+            or chance is None or chance >= floor):
+        return ""
+    return (f"<p><b>Weaker day than usual:</b> the safest bet found has a {chance:.0%} chance "
+            f"(usually about {floor + 0.05:.0%}). If you want to win as large a share of your "
+            "bets as possible, skip days like this.</p>")
+
+
 def build_email(state, finished, ticket, note, today):
     parts = [f"<h2>Betting report, {today.strftime('%d.%m.%Y')}</h2>"]
 
@@ -2645,6 +2664,7 @@ def build_email(state, finished, ticket, note, today):
             f"Estimated chance from the odds: {ticket['win_prob']:.0%}.<br>"
             f"{breakeven_line(ticket)}"
             f"Picked by: {ticket.get('picked_by', 'rules')}.</p>"
+            f"{weak_day_line(ticket)}"
             "<p><small>Odds are the average of European bookmakers and will differ slightly "
             "at Megawin. Double chance odds are estimated from the win/draw/win prices. "
             "Times are Skopje time.</small></p>")
