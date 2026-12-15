@@ -217,6 +217,57 @@ def outcome(score, home, away, sel):
     return "won" if sel == winner else "lost"
 
 
+def cup_rows():
+    """{event_id: (sport_key, home, away, start)} of every logged football cup match."""
+    out = {}
+    for name in ("picks.csv", "shadow.csv"):
+        path = ROOT / "data" / name
+        if not path.exists():
+            continue
+        with path.open() as fh:
+            for r in csv.DictReader(fh):
+                key = r.get("sport_key", "")
+                if key.startswith("soccer_") and " v " in r.get("match", "") and any(
+                        w in key for w in ("cup", "copa", "coupe", "pokal", "champs", "europa",
+                                           "conference", "trophy", "libertadores")):
+                    home, away = r["match"].split(" v ", 1)
+                    out[r["event_id"]] = (key, home, away, r["start"])
+    return out
+
+
+def probe_extra_time():
+    """What ESPN holds for logged cup matches that did not end at 90 minutes (raw fields)."""
+    lines = ["", "## Cup matches not ended at 90 minutes (raw ESPN fields)", ""]
+    for eid, (key, home, away, start) in sorted(cup_rows().items(), key=lambda kv: kv[1][3]):
+        when = parse_time(start)
+        if when is None:
+            continue
+        comps = []
+        for path, query in paths(key):
+            for day in (when - timedelta(days=1), when):
+                comps.extend(competitions(fetch(path, query, day)))
+        found = match(key, home, away, when, comps)
+        if not found:
+            continue
+        first, second, comp = found
+        status = (comp.get("status") or {}).get("type") or {}
+        if status.get("name") == "STATUS_FULL_TIME" or not status.get("completed"):
+            continue
+        raw = {"status": status.get("name"), "period": (comp.get("status") or {}).get("period"),
+               "comp_keys": sorted(comp), "leg": comp.get("leg"), "series": comp.get("series"),
+               "notes": comp.get("notes"),
+               "sides": [{k: c.get(k) for k in ("id", "homeAway", "score", "linescores",
+                                                  "shootoutScore", "aggregateScore")}
+                         for c in (first, second)],
+               "goals": [{"clock": (d.get("clock") or {}).get("displayValue"),
+                          "team": (d.get("team") or {}).get("id"),
+                          "type": (d.get("type") or {}).get("text"),
+                          "shootout": d.get("shootout"), "value": d.get("scoreValue")}
+                         for d in comp.get("details") or [] if d.get("scoringPlay")]}
+        lines.append(f"- {key} {start[:10]} {home} v {away} `{json.dumps(raw, default=str)}`")
+    return lines
+
+
 def check(limit_per_sport=120, today=None):
     """Compare ESPN with the newest recorded results; return the report text."""
     today = today or datetime.now(timezone.utc)
@@ -244,6 +295,7 @@ def check(limit_per_sport=120, today=None):
         lines.append(f"| {sport} | {len(items)} | {len(found)} | {agree} | {len(found) - agree} |")
     if wrong:
         lines += ["", "## Disagreements", ""] + wrong
+    lines += probe_extra_time()
     if ERRORS:
         lines += ["", f"## Failed requests: {len(ERRORS)}", ""] + [f"- {e}" for e in ERRORS[:5]]
     return "\n".join(lines) + "\n"
