@@ -4,6 +4,15 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 15 Dec evening review (impact/confidence/effort)
+- BUILT, live: football settled on the 90-minute score (data integrity; 4/5/2). The Odds API includes extra time; ESPN goal minutes give the 90-minute score. 7 of 9 logged cup matches past 90 minutes had the wrong score, 3 rows graded wrongly (no real ticket). Reports re-grade them through regrade.py.
+- DROPPED (measured): filter or penalty for domestic-cup favourites (selection; 2/1/1): 70%+ cup favourites won 8 of 9 against 77% priced.
+- Watch: NCAAB favourites 80%+ won 64 of 76 against 89% priced (z -1.35); act only if z passes -2.5.
+- New: ESPN BPI as a second opinion on NCAAB safe picks (unconventional, ensemble; 2/2/3): the GitHub check can reach ESPN, so first fetch the predictor for the settled games and see whether disagreement predicts losses.
+- New: weekly two-source reconciliation of every recorded result, as finance does with trades (unconventional; 3/4/1): run "ESPN results check" and investigate each disagreement; extend it to totals and handicaps.
+- New: abstention gate, bet only when the day's best chance is 90%+ (selection; 3/3/1): score it from safe_cal rows before adding a shadow.
+- DROPPED: "to qualify" bets on cup ties (bet types; 1/2/3): not in the free feed and the price would be under the 1.05 floor for the heavy favourites it would help.
+
 ## 14 Dec evening review (impact/confidence/effort)
 - BUILT, live: ESPN public scoreboard as a free results source (data; 4/4/2). Checked against 236 recorded results, 0 disagreements. Replaces the dead Gemini fallback for tennis, football, NBA, NCAAB.
 - BUILT, measuring: tennis back in the safe single and side tests (bet pool; 3/3/1), with shadow "safe_no_tennis" as control. Judge by win rate and chance at close after the Australian Open; drop tennis if its picks win less often than their chance over 30 or more.

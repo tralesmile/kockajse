@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-15 (evening): cup matches are now scored on 90 minutes
+
+- I found that the bot counted goals from extra time. Bookmakers pay football bets on 90 minutes, so a favourite that drew and then won in extra time was recorded as a win when the bet had lost.
+- It now takes the 90-minute score from ESPN's free scoreboard. A cup result may arrive a day later if ESPN cannot confirm it at once.
+- Past damage is small: one logged pick and two side-test bets were graded wrongly. None of your tickets was. History stays as recorded; the statistics now correct for it.
+- This matters for your daily single, which is often a heavy favourite in a cup match (today's Barcelona is one).
+- Paper mode, stake and tax are unchanged. Nothing beats the 15% tax yet.
+
 ## 2026-12-15: a "worst-case" side test of the daily safe single
 
 - A new side test, "safe_maximin", picks the day's safest favourite using the LOWEST chance any of our sources gives, so a favourite that only one way of calculating likes is passed over.
