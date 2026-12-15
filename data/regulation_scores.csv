@@ -1,0 +1,10 @@
+event_id,sport_key,match,start,status,final_score,score_90
+0f385a5872fb59900213de6415b79b50,soccer_fa_cup,Fleetwood Town v Rochdale,2026-11-07T15:00:00Z,STATUS_FINAL_AET,1:2,1:1
+c9e63cacd0dd6905393db92fe2a98672,soccer_fa_cup,Stafford Rangers FC v Grimsby Town,2026-11-08T12:00:00Z,STATUS_FINAL_PEN,3:3,2:2
+837ec106946e32049004681ebbf2cad1,soccer_fa_cup,Cray Wanderers FC v Stockport County FC,2026-11-08T14:15:00Z,STATUS_FINAL_AET,2:3,2:2
+1564b836c58a5d41b3b07681dcda2a45,soccer_fa_cup,Oldham Athletic v Sheffield Wednesday,2026-11-08T17:15:00Z,STATUS_FINAL_AET,2:1,1:1
+50cbb38b1ea64b2bcae091b4385bab04,soccer_spain_copa_del_rey,Tarancón v Levante,2026-11-12T18:00:00Z,STATUS_FINAL_AET,1:2,1:1
+94d4d813b893bc3225657e0871329de0,soccer_spain_copa_del_rey,CDA Navalcarnero v Real Betis,2026-11-12T18:00:00Z,STATUS_FINAL_AET,2:3,2:2
+5097c74987296cf0630dece4e02b1a0c,soccer_france_coupe_de_france,Stade Béthunois v Nancy,2026-11-14T17:00:00Z,STATUS_FINAL_PEN,3:3,
+9b3a188512d79abef64cd4104a9f6d5c,soccer_spain_copa_del_rey,CE Europa v Rayo Vallecano,2026-12-01T20:00:00Z,STATUS_FINAL_PEN,4:4,4:4
+d4038c995040281107d66dda366b6d5b,soccer_spain_copa_del_rey,Zamora CF v Valladolid,2026-12-02T19:00:00Z,STATUS_FINAL_AET,1:0,0:0
