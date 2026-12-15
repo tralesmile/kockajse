@@ -65,3 +65,4 @@ ticket_no,date,picks,total_odds,stake,result,payout,tax,net_profit,bankroll_afte
 64,2026-12-11,Oregon St Beavers v Lamar Cardinals: Oregon St Beavers to win @1.1 (won),1.1,100,won,110.0,1.5,8.5,-958.9,paper
 65,2026-12-12,Indiana Hoosiers v UCF Knights: Indiana Hoosiers to win @1.1 (won),1.1,100,won,110.0,1.5,8.5,-950.4,paper
 66,2026-12-13,Real Madrid v CA Osasuna: Real Madrid to win @1.11 (won),1.11,100,won,111.0,1.65,9.35,-941.05,paper
+67,2026-12-14,Tenn-Martin Skyhawks v Northwestern St Demons: Tenn-Martin Skyhawks to win @1.19 (lost),1.19,100,lost,0.0,0.0,-100,-1041.05,paper
