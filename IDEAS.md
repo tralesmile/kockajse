@@ -979,3 +979,14 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 - Unconventional: prediction-market price (Polymarket/Kalshi) as a third sharp source (2/2/3): new, needs a free price history.
 - Unconventional: forecasting-tournament extremising of the sharp chance (1/1/1): dropped, lead-book blend showed no gain.
 - Cross-sport leg-correlation check (maths, 1/2/2): dropped, legs sit on different matches.
+
+## Brainstorm 15 Dec 2026 review (impact/confidence/effort)
+- BUILT, shadow safe_maximin: safe single ranked on the LOWEST chance any source gives (unconventional: robust optimisation / winner's curse; selection, 2/2/1). Judge: audit pair safe_maximin v safe_cal, win rate at close and results after about 20 differing days; drop if not higher.
+- NEW: Kelly-style uncertainty haircut per sport (shrink chance by its calibration standard error) (maths, 2/2/2; own data: 90-95% band won 83% v 92% priced, n=53, but pooled 70%+ moneylines 84.1% v 84.7%, so noise: not built).
+- NEW: skip-day rule: stand down when the day's best minimum-source chance is below 85% (timing, 2/2/1; weak_day warning exists, measure it first).
+- NEW: double-chance/draw-no-bet football favourites at 1.05+ (bet types, 2/1/2; no soft DNB price in feed).
+- NEW: second-opinion team ratings from ESPN BPI/NCAAB ratings for the safe single's basketball pick (data, 2/2/3; unconventional ensemble).
+- NEW: forecasting-tournament extremising of the consensus (dropped earlier: power method already does it).
+- NEW: ladder/stand-down staking after a loss (bet types, 1/1/1; owner's money rule, not for the bot).
+- NEW: Polymarket/Kalshi price as third source inside the maximin (data, 2/1/3; credits tight).
+- NEW: NHL/NFL/MMA heavy favourites as extra pool (leagues, 2/2/3; wait for credits on 1 Jan).

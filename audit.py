@@ -548,7 +548,7 @@ def closing_calibration(shadow_rows, closing_rows, edges=(0.0, 0.45, 0.70, 1.01)
 
 
 # Experiments and the ticket they are meant to beat, compared on the same days.
-EXPERIMENT_PAIRS = (("safe_cal", "safe_power"), ("safe_momentum", "safe_cal"), ("safe_cal", "safe_120"), ("safe_cal", "safe_110"), ("safe_cal", "safe_no_tennis"), ("momentum_tilt", "max_chance"), ("close_tilt", "max_chance"), ("league_tilt", "max_chance"),
+EXPERIMENT_PAIRS = (("safe_cal", "safe_power"), ("safe_momentum", "safe_cal"), ("safe_cal", "safe_120"), ("safe_cal", "safe_110"), ("safe_cal", "safe_no_tennis"), ("safe_maximin", "safe_cal"), ("momentum_tilt", "max_chance"), ("close_tilt", "max_chance"), ("league_tilt", "max_chance"),
                     ("max_chance", "actual"), ("tight_ticket", "actual"),
                     ("old_shortlist", "actual"))
 

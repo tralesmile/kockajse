@@ -2,6 +2,13 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-15: a "worst-case" side test of the daily safe single
+
+- A new side test, "safe_maximin", picks the day's safest favourite using the LOWEST chance any of our sources gives, so a favourite that only one way of calculating likes is passed over.
+- Why: picking the maximum of several noisy estimates tends to pick the one that is too optimistic. This test checks whether being pessimistic wins more often.
+- Your real ticket is unchanged; the test runs beside it and is compared on the same days (about 20 days where they differ).
+- Nothing beats the 15% tax yet, so paper mode stays on. Stake and tax are unchanged.
+
 ## 2026-12-14 (evening): tennis is back, with a free results source
 
 - Tennis was left off the ticket since 8 Dec because nothing could tell the bot who won. It now reads results from ESPN's free scoreboard. I checked it against 236 results already on record: all 236 agreed.

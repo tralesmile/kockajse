@@ -1163,7 +1163,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
                    "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120", "safe_110",
-                   "safe_momentum", "safe_no_tennis")
+                   "safe_momentum", "safe_no_tennis", "safe_maximin")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1209,7 +1209,7 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_110", "safe_momentum", "safe_no_tennis", "max_chance", "league_tilt", "close_tilt",
+CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_110", "safe_momentum", "safe_no_tennis", "safe_maximin", "max_chance", "league_tilt", "close_tilt",
                                "momentum_tilt"))
 
 
@@ -1793,6 +1793,7 @@ SHADOW_NAMES = {
     "safe_cal": "Safe single, calibrated: the most likely match winner (70%+, price floor 1.05 since 14 Dec, 1.10 before; average price), basketball chances de-margined proportionally (no AI)",
     "safe_power": "Safe single, power chances: the 9 Dec morning rule, every sport de-margined by the power method (no AI)",
     "safe_momentum": "Momentum safe single: the safe single after a bonus for football favourites whose price shortened before their previous match, more than the opponent's (no AI)",
+    "safe_maximin": "Maximin safe single: the safe single ranked on the LOWEST chance any source gives (sharp, consensus, power, calibrated), so only favourites every source agrees on qualify (15 Dec, no AI)",
     "safe_110": "Safe single with the old 1.10 price floor: does the 1.05 floor really win more often? (no AI)",
     "safe_no_tennis": "Safe single without tennis: does letting tennis favourites in (14 Dec, evening) win more often? (no AI)",
     "safe_120": "RETIRED 14 Dec. Safe single from the 1.20+ pool only (what the real ticket saw on 9-10 Dec by mistake): is the 1.10-1.20 band better? (no AI)",
@@ -2171,6 +2172,25 @@ def build_safe_single(cands, odds_key="odds", chance=None, min_odds=None):
     return [dict(best, odds=best[odds_key], prob=best_prob)]
 
 
+def maximin_pool(pool):
+    """Robust-optimisation twin of the safe single (15 Dec 2026 review; borrowed from
+    robust decision theory and from model-averaging "worst case" ranking).
+
+    Each candidate's chance becomes the LOWEST of the margin-free chances our sources give
+    (calibrated, sharp, consensus, power). A favourite that only one de-margining method
+    likes (the "winner's curse" of picking the maximum of noisy estimates) drops down the
+    list; one all sources agree on keeps its rank. Returns copies with power_prob set to
+    that minimum, for build_safe_single(chance="power")."""
+    out = []
+    for c in pool:
+        vals = [v for v in (calibrated_prob(c), c.get("sharp"), c.get("consensus"),
+                            c.get("power_prob")) if v]
+        if c.get("market") != "h2h" or not vals:
+            continue
+        out.append(dict(c, power_prob=min(vals)))
+    return out
+
+
 def safe_momentum(pool):
     """The safe single chosen on chances tilted by price momentum (10 Dec 2026 evening review).
 
@@ -2348,6 +2368,10 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
         sl = build_safe_single(pool_, chance=method, min_odds=floor)
         if sl:
             out.append((name, [dict(l, book="average", sharp=l["prob"]) for l in sl]))
+    # "safe_maximin" (15 Dec review): safe single ranked on the lowest chance of any source.
+    mm = build_safe_single(maximin_pool(settleable(safe_pool(cands, wide))), chance="power")
+    if mm:
+        out.append(("safe_maximin", [dict(l, book="average", sharp=l["prob"]) for l in mm]))
     # "safe_momentum" (10 Dec evening review): safe_cal with the momentum bonus (b 0.5).
     if MOMENTUM:
         sm = safe_momentum(settleable(safe_pool(cands, wide)))
