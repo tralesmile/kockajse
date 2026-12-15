@@ -1,13 +1,13 @@
 {
-  "measured": "2026-12-15T07:05:43+00:00",
+  "measured": "2026-12-15T07:15:38+00:00",
   "day": "2026-12-15",
   "keys": [
     0,
-    206,
+    169,
     500,
     500
   ],
-  "total": 1206,
+  "total": 1169,
   "core": 43.0,
   "history": {
     "2026-12-02": {
@@ -63,10 +63,10 @@
       "extras_before": 8
     },
     "2026-12-15": {
-      "total": 1206,
+      "total": 1169,
       "extras_before": 5
     }
   },
-  "closing_allowance": 20,
-  "sweep_allowance": 6
+  "closing_allowance": 19,
+  "sweep_allowance": 5
 }

@@ -17,9 +17,9 @@ Each archived day replayed with the ticket rule on match-winner bets (no AI), fo
 | Total odds | Price | Days | Mean legs | Mean odds | Win chance | Return after tax |
 |---|---|---|---|---|---|---|
 | 1.30-1.82 | average | 43 | 1.1 | 1.39 | 72% | -4.8% |
-| 1.60-2.24 | average | 43 | 1.1 | 1.71 | 58% | -7.0% |
+| 1.60-2.24 | average | 43 | 1.2 | 1.70 | 58% | -7.0% |
 | 2.00-2.80 | average | 43 | 1.9 | 2.12 | 46% | -10.0% |
-| 2.50-3.50 | average | 43 | 2.1 | 2.59 | 38% | -11.9% |
+| 2.50-3.50 | average | 43 | 2.1 | 2.59 | 38% | -11.8% |
 | 1.30-1.82 | best | 43 | 1.1 | 1.44 | 73% | -0.9% |
 | 1.60-2.24 | best | 43 | 1.6 | 1.78 | 59% | -1.8% |
 | 2.00-2.80 | best | 43 | 2.3 | 2.22 | 48% | -2.7% |
@@ -249,7 +249,7 @@ Win chance at close is the quick judge (plus is better); wins are slow and noisy
 | safe_cal | safe_110 | 1 | 1 | 0 | - | - | 0 | 0 | 0 |
 | safe_cal | safe_no_tennis | 1 | 0 | 0 | - | - | 0 | 0 | 0 |
 | momentum_tilt | max_chance | 7 | 3 | 3 | +0.2 | 2.9 | 3 | 1 | 2 |
-| close_tilt | max_chance | 8 | 3 | 3 | -1.0 | 2.1 | 3 | 1 | 2 |
+| close_tilt | max_chance | 8 | 4 | 3 | -1.0 | 2.1 | 3 | 1 | 2 |
 | league_tilt | max_chance | 8 | 1 | 1 | -4.8 | - | 1 | 1 | 0 |
 | max_chance | actual | 14 | 7 | 4 | -47.5 | 2.3 | 6 | 4 | 3 |
 | tight_ticket | actual | 1 | 0 | 0 | - | - | 0 | 0 | 0 |
@@ -262,4 +262,4 @@ Daily means from the price archive. A "good match" has a favourite whose chance 
 | Period | Days | Leagues | Matches | Good matches | Ticket win chance |
 |---|---|---|---|---|---|
 | 28 days before 2026-12-09 | 28 | 10.2 | 77 | 9.7 | 38.6% |
-| from 2026-12-09 | 7 | 11.0 | 72 | 8.1 | 37.6% |
+| from 2026-12-09 | 7 | 11.0 | 72 | 8.3 | 37.7% |
