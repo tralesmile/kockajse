@@ -729,8 +729,46 @@ def fetch_scores(keys):
     for key in sorted(set(keys) - FETCHED_KEYS):
         FETCHED_KEYS.add(key)
         for item in api_get(f"/sports/{key}/scores", daysFrom=3):
-            SCORES[item["id"]] = item
+            item = regulation_time(key, item)
+            if item:
+                SCORES[item["id"]] = item
     return SCORES
+
+
+def regulation_time(key, item, now=None):
+    """The scores feed's entry as a bookmaker settles it: after 90 minutes for football.
+
+    The Odds API reports the score after extra time (Tarancón v Levante on 12 Nov: 1:2 in the
+    feed, 1:1 after 90 minutes), so a favourite winning in extra time counted as a won bet.
+    For football ESPN's 90-minute score replaces the feed's. In a cup or knockout that ESPN
+    cannot confirm, the bet waits (None) for cup_wait_hours after kick-off, then the feed's
+    score is used so that nothing is voided for want of a second source."""
+    if not (CONFIG.get("espn_scores") and key.startswith("soccer_") and item.get("completed")
+            and item.get("scores")):
+        return item
+    home, away, start = item.get("home_team"), item.get("away_team"), item.get("commence_time")
+    if not (home and away and start):
+        return item
+    try:
+        found = espn.find_scores({item["id"]: (key, home, away, start)}).get(item["id"])
+    except Exception as exc:  # noqa: BLE001 - an optional source must never stop the run
+        print(f"ESPN 90-minute check failed: {exc}")
+        found = None
+    if found:
+        hs, as_ = found[0], found[1]
+        try:
+            fed = {s["name"]: float(s["score"]) for s in item["scores"]}
+            same = (fed[home], fed[away]) == (hs, as_)
+        except (KeyError, TypeError, ValueError):
+            same = False
+        if same:
+            return item
+        print(f"90-minute score used for {home} v {away}: {hs:g}:{as_:g}.")
+        return final_entry(item["id"], home, away, hs, as_, "espn")
+    age = (now or datetime.now(timezone.utc)) - parse_time(start)
+    if espn.extra_time_possible(key) and age < timedelta(hours=CONFIG.get("cup_wait_hours", 30)):
+        return None
+    return item
 
 
 FETCHED_KEYS = set()

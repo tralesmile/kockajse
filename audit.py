@@ -981,10 +981,12 @@ def markdown(ai, lead, gng=None, sim=None, mb=None, cal=None, leaders=None, join
 def write(data_dir=None, ai_weight=0.2):
     data_dir = Path(data_dir or ROOT / "data")
     import draw_void
+    import regrade
 
     def rows(name):
         """A log as the reports must read it: old handball chances corrected (draw_void.py)."""
-        return draw_void.correct(_read(data_dir / f"{name}.csv"), name, data_dir / "odds")
+        return regrade.correct(
+            draw_void.correct(_read(data_dir / f"{name}.csv"), name, data_dir / "odds"), data_dir)
 
     def two_way(name):
         """Price-move audits compare Pinnacle with itself and with other books as quoted;

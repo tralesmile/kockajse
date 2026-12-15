@@ -53,6 +53,7 @@
   "no_score_without_ai": [],
   "espn_scores": true,
   "espn_after_hours": 2,
+  "cup_wait_hours": 30,
   "league_yield": {"threshold": 0.97, "shrink": 20, "days": 60},
   "ai_weight": 0.2,
   "ticket_market_tiers": [["h2h"], ["h2h", "dc"], null],

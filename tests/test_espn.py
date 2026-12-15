@@ -78,7 +78,7 @@ assert one("basketball_ncaab", "Tennessee Volunteers", "Kansas Jayhawks", data) 
 assert one("basketball_ncaab", "Tennessee State Tigers", "Kansas Jayhawks", data,
            "2027-01-22T10:00:00Z") is None
 
-# Football: only a result after 90 minutes.
+# Football: the result after 90 minutes.
 full = board({"id": "1", "status": done("STATUS_FULL_TIME"), "competitors": [
     team("Real Madrid", 5), team("Osasuna", 0)]})
 assert one("soccer_spain_la_liga", "Real Madrid", "CA Osasuna", full) == (5, 0, "")
@@ -86,6 +86,54 @@ extra = board({"id": "1", "status": done("STATUS_FINAL_AET"), "competitors": [
     team("Real Madrid", 2), team("Osasuna", 1)]})
 assert one("soccer_spain_copa_del_rey", "Real Madrid", "CA Osasuna", extra) is None
 assert espn.paths("basketball_euroleague") == [] and espn.paths("handball_x") == []
+
+
+def goal(team_id, minute, shootout=False):
+    return {"scoringPlay": True, "shootout": shootout, "clock": {"displayValue": minute},
+            "team": {"id": team_id}}
+
+
+def tie(home, away, hs, as_, goals, name="STATUS_FINAL_AET"):
+    return board({"id": "9", "status": done(name), "details": goals, "competitors": [
+        dict(team(home, hs), id="h"), dict(team(away, as_), id="a")]})
+
+
+# Extra time: counted back to 90 minutes; stoppage time counts, extra time and shootouts do not.
+et = tie("Tarancon", "Levante", 1, 2, [goal("h", "53'"), goal("a", "80'"), goal("a", "120'+4'")])
+assert one("soccer_spain_copa_del_rey", "Tarancón", "Levante", et) == (1, 1, "90 minutes")
+late = tie("Navalcarnero", "Real Betis", 2, 3, [goal("a", "5'"), goal("h", "49'"), goal("h", "79'"),
+           goal("a", "90'+2'"), goal("a", "96'")])
+assert one("soccer_spain_copa_del_rey", "Navalcarnero", "Real Betis", late) == (2, 2, "90 minutes")
+pens = tie("Home Town", "Away City", 1, 1, [goal("h", "10'"), goal("a", "20'"),
+           goal("a", "120'", True)], "STATUS_FINAL_PEN")
+assert one("soccer_fa_cup", "Home Town", "Away City", pens) == (1, 1, "90 minutes")
+# Goals that do not add up to the final score are not guessed from.
+gap = tie("Home Town", "Away City", 2, 1, [goal("h", "10'")])
+assert one("soccer_fa_cup", "Home Town", "Away City", gap) is None
+
+# The odds feed reports the score after extra time; the bot settles on 90 minutes.
+assert espn.extra_time_possible("soccer_spain_copa_del_rey")
+assert not espn.extra_time_possible("soccer_spain_la_liga")
+assert not espn.extra_time_possible("basketball_euroleague")
+feed = {"id": "f1", "completed": True, "home_team": "Tarancon", "away_team": "Levante",
+        "commence_time": START, "scores": [{"name": "Tarancon", "score": "1"},
+                                           {"name": "Levante", "score": "2"}]}
+bot.CONFIG.update(espn_scores=True, cup_wait_hours=30)
+bet = {"market": "h2h", "sel": "Levante", "pick": "Levante to win", "point": None}
+assert bot.leg_result(bet, feed) == "won"  # what the feed alone would say
+espn.CACHE.clear()
+espn.fetch = lambda path, query, day: et
+fixed = bot.regulation_time("soccer_spain_copa_del_rey", feed, NOW)
+assert fixed["source"] == "espn" and bot.leg_result(bet, fixed) == "lost"
+# ESPN silent: a cup bet waits, then takes the feed; a league bet takes the feed at once.
+espn.CACHE.clear()
+espn.fetch = lambda path, query, day: {}
+assert bot.regulation_time("soccer_spain_copa_del_rey", feed,
+                           datetime(2027, 1, 19, 20, 0, tzinfo=timezone.utc)) is None
+assert bot.regulation_time("soccer_spain_copa_del_rey", feed,
+                           datetime(2027, 1, 21, 7, 0, tzinfo=timezone.utc)) is feed
+assert bot.regulation_time("soccer_spain_la_liga", feed, NOW) is feed
+assert bot.regulation_time("basketball_nba", feed, NOW) is feed
 
 # In the bot: an overdue tennis ticket leg is settled from ESPN and recorded.
 bot.FALLBACK_PATH = Path("/tmp/test_espn_fallback.csv")

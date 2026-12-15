@@ -7,7 +7,9 @@ settle a match-winner bet with it:
 
 - tennis: sets won. A retirement counts for the player who went through if at least one set
   had been completed (Pinnacle's rule, the price source); a walkover is never settled.
-- football: only matches that ended after 90 minutes (extra time or penalties: left alone).
+- football: the score after 90 minutes plus stoppage time, which is what bookmakers settle on.
+  For matches that went to extra time or penalties it is counted from the goal minutes, and
+  only when those goals add up to ESPN's final score; otherwise nothing is returned.
 - basketball: the final score, overtime included.
 
 Anything unclear returns nothing, so the bet stays pending as before.
@@ -142,6 +144,40 @@ def sets_won(first, second):
     return a_sets, b_sets, done
 
 
+# Competitions where a match can go past 90 minutes (cups, knockouts, play-offs).
+EXTRA_TIME_WORDS = ("cup", "copa", "coupe", "pokal", "champs", "europa", "conference",
+                    "trophy", "libertadores", "sudamericana", "playoff", "shield")
+PAST_90 = ("STATUS_FINAL_AET", "STATUS_FINAL_PEN")
+
+
+def extra_time_possible(sport_key):
+    return sport_key.startswith("soccer_") and any(w in sport_key for w in EXTRA_TIME_WORDS)
+
+
+def regulation_goals(first, second, comp):
+    """(goals first, goals second) after 90 minutes plus stoppage, from the goal events; None
+    when they do not add up to the final score (missing events: no guess)."""
+    total, early = {}, {}
+    for d in comp.get("details") or []:
+        if not d.get("scoringPlay") or d.get("shootout"):
+            continue
+        minute = re.match(r"\s*(\d+)", str((d.get("clock") or {}).get("displayValue") or ""))
+        team = str((d.get("team") or {}).get("id"))
+        if not minute:
+            return None
+        total[team] = total.get(team, 0) + 1
+        if int(minute.group(1)) <= 90:  # "90'+2'" is stoppage time, "96'" is extra time
+            early[team] = early.get(team, 0) + 1
+    ids = [str(first.get("id")), str(second.get("id"))]
+    try:
+        finals = [float(first.get("score")), float(second.get("score"))]
+    except (TypeError, ValueError):
+        return None
+    if [total.get(i, 0) for i in ids] != finals:
+        return None
+    return float(early.get(ids[0], 0)), float(early.get(ids[1], 0))
+
+
 def final_score(sport_key, first, second, comp):
     """(home score, away score, note) when the result may settle a bet, else None."""
     status = (comp.get("status") or {}).get("type") or {}
@@ -164,8 +200,12 @@ def final_score(sport_key, first, second, comp):
         return a, b, ""
     if any(word in detail for word in ("POSTPONE", "CANCEL", "ABANDON", "FORFEIT", "SUSPEND")):
         return None
-    if sport_key.startswith("soccer_") and name != "STATUS_FULL_TIME":
-        return None
+    if sport_key.startswith("soccer_"):
+        if name in PAST_90:
+            goals = regulation_goals(first, second, comp)
+            return (goals[0], goals[1], "90 minutes") if goals else None
+        if name != "STATUS_FULL_TIME":
+            return None
     try:
         return float(first.get("score")), float(second.get("score")), ""
     except (TypeError, ValueError):
@@ -217,8 +257,8 @@ def outcome(score, home, away, sel):
     return "won" if sel == winner else "lost"
 
 
-def cup_rows():
-    """{event_id: (sport_key, home, away, start)} of every logged football cup match."""
+def soccer_rows():
+    """{event_id: (sport_key, home, away, start)} of every logged football match."""
     out = {}
     for name in ("picks.csv", "shadow.csv"):
         path = ROOT / "data" / name
@@ -227,18 +267,22 @@ def cup_rows():
         with path.open() as fh:
             for r in csv.DictReader(fh):
                 key = r.get("sport_key", "")
-                if key.startswith("soccer_") and " v " in r.get("match", "") and any(
-                        w in key for w in ("cup", "copa", "coupe", "pokal", "champs", "europa",
-                                           "conference", "trophy", "libertadores")):
+                if key.startswith("soccer_") and " v " in r.get("match", ""):
                     home, away = r["match"].split(" v ", 1)
                     out[r["event_id"]] = (key, home, away, r["start"])
     return out
 
 
-def probe_extra_time():
-    """What ESPN holds for logged cup matches that did not end at 90 minutes (raw fields)."""
-    lines = ["", "## Cup matches not ended at 90 minutes (raw ESPN fields)", ""]
-    for eid, (key, home, away, start) in sorted(cup_rows().items(), key=lambda kv: kv[1][3]):
+REGULATION_FIELDS = ["event_id", "sport_key", "match", "start", "status", "final_score",
+                     "score_90"]
+
+
+def past_90_rows():
+    """Logged football matches that went past 90 minutes, with both scores. The bot took the
+    odds feed's score (after extra time) until 15 Dec 2026; regrade.py corrects the reports
+    with these rows."""
+    out = []
+    for eid, (key, home, away, start) in sorted(soccer_rows().items(), key=lambda kv: kv[1][3]):
         when = parse_time(start)
         if when is None:
             continue
@@ -251,21 +295,14 @@ def probe_extra_time():
             continue
         first, second, comp = found
         status = (comp.get("status") or {}).get("type") or {}
-        if status.get("name") == "STATUS_FULL_TIME" or not status.get("completed"):
+        if status.get("name") not in PAST_90 or not status.get("completed"):
             continue
-        raw = {"status": status.get("name"), "period": (comp.get("status") or {}).get("period"),
-               "comp_keys": sorted(comp), "leg": comp.get("leg"), "series": comp.get("series"),
-               "notes": comp.get("notes"),
-               "sides": [{k: c.get(k) for k in ("id", "homeAway", "score", "linescores",
-                                                  "shootoutScore", "aggregateScore")}
-                         for c in (first, second)],
-               "goals": [{"clock": (d.get("clock") or {}).get("displayValue"),
-                          "team": (d.get("team") or {}).get("id"),
-                          "type": (d.get("type") or {}).get("text"),
-                          "shootout": d.get("shootout"), "value": d.get("scoreValue")}
-                         for d in comp.get("details") or [] if d.get("scoringPlay")]}
-        lines.append(f"- {key} {start[:10]} {home} v {away} `{json.dumps(raw, default=str)}`")
-    return lines
+        goals = regulation_goals(first, second, comp)
+        out.append({"event_id": eid, "sport_key": key, "match": f"{home} v {away}",
+                    "start": start, "status": status["name"],
+                    "final_score": f"{first.get('score')}:{second.get('score')}",
+                    "score_90": f"{goals[0]:g}:{goals[1]:g}" if goals else ""})
+    return out
 
 
 def check(limit_per_sport=120, today=None):
@@ -295,7 +332,16 @@ def check(limit_per_sport=120, today=None):
         lines.append(f"| {sport} | {len(items)} | {len(found)} | {agree} | {len(found) - agree} |")
     if wrong:
         lines += ["", "## Disagreements", ""] + wrong
-    lines += probe_extra_time()
+    past = past_90_rows()
+    lines += ["", "## Football matches that went past 90 minutes", "",
+              "Bets settle on 90 minutes, so a disagreement above on one of these is the "
+              "recorded result being wrong.", ""]
+    lines += [f"- {r['start'][:10]} {r['match']}: final {r['final_score']}, after 90 minutes "
+              f"{r['score_90'] or 'unknown'}" for r in past]
+    with (ROOT / "data" / "regulation_scores.csv").open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=REGULATION_FIELDS)
+        writer.writeheader()
+        writer.writerows(past)
     if ERRORS:
         lines += ["", f"## Failed requests: {len(ERRORS)}", ""] + [f"- {e}" for e in ERRORS[:5]]
     return "\n".join(lines) + "\n"

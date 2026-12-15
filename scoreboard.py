@@ -340,10 +340,14 @@ def write(data_dir=None, tax=None, names=None, picks_path=None, closing_path=Non
         import json
         tax = json.loads((ROOT / "config.json").read_text())["tax_rate"]
     import draw_void
+    import regrade
     odds = data_dir / "odds"
-    stats, md, page = build(draw_void.correct(_read(data_dir / "shadow.csv"), "shadow", odds),
+    shadow = regrade.correct(draw_void.correct(_read(data_dir / "shadow.csv"), "shadow", odds),
+                             data_dir)
+    stats, md, page = build(shadow,
                             draw_void.correct(_read(closing_path), "closing", odds), tax, names,
-                            draw_void.correct(_read(picks_path), "picks", odds))
+                            regrade.correct(draw_void.correct(_read(picks_path), "picks", odds),
+                                            data_dir))
     (data_dir / "scoreboard.md").write_text(md)
     return stats, md, page
 
