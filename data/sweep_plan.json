@@ -1,26 +1,40 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "slots": [
     {
-      "id": "basketball_euroleague@2026-12-15T17:00:00Z",
-      "sport_key": "basketball_euroleague",
-      "first": "2026-12-15T17:00:00Z",
-      "last": "2026-12-15T17:15:00Z",
+      "id": "soccer_japan_j_league@2026-12-16T10:00:00Z",
+      "sport_key": "soccer_japan_j_league",
+      "first": "2026-12-16T10:00:00Z",
+      "last": "2026-12-16T10:00:00Z",
       "events": 2
     },
     {
-      "id": "soccer_spain_copa_del_rey@2026-12-15T18:00:00Z",
+      "id": "soccer_saudi_arabia_pro_league@2026-12-16T14:30:00Z",
+      "sport_key": "soccer_saudi_arabia_pro_league",
+      "first": "2026-12-16T14:30:00Z",
+      "last": "2026-12-16T14:45:00Z",
+      "events": 2
+    },
+    {
+      "id": "soccer_spain_copa_del_rey@2026-12-16T18:00:00Z",
       "sport_key": "soccer_spain_copa_del_rey",
-      "first": "2026-12-15T18:00:00Z",
-      "last": "2026-12-15T18:00:00Z",
+      "first": "2026-12-16T18:00:00Z",
+      "last": "2026-12-16T18:00:00Z",
+      "events": 3
+    },
+    {
+      "id": "soccer_england_efl_cup@2026-12-16T19:30:00Z",
+      "sport_key": "soccer_england_efl_cup",
+      "first": "2026-12-16T19:30:00Z",
+      "last": "2026-12-16T20:00:00Z",
       "events": 2
     },
     {
-      "id": "soccer_england_league1@2026-12-15T19:45:00Z",
-      "sport_key": "soccer_england_league1",
-      "first": "2026-12-15T19:45:00Z",
-      "last": "2026-12-15T19:45:00Z",
-      "events": 3
+      "id": "basketball_nba@2026-12-17T01:10:00Z",
+      "sport_key": "basketball_nba",
+      "first": "2026-12-17T01:10:00Z",
+      "last": "2026-12-17T01:40:00Z",
+      "events": 5
     }
   ]
 }
