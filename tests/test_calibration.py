@@ -17,7 +17,7 @@ def cand(eid, sport, odds, power, sharp, market="h2h"):
 
 
 # calibrated_prob: basketball h2h -> proportional sharp; football and other markets -> power.
-b = cand("b", "basketball_ncaab", 1.11, 0.905, 0.880)
+b = cand("b", "basketball_nba", 1.11, 0.905, 0.880)
 f = cand("f", "soccer_epl", 1.12, 0.890, 0.870)
 assert bot.calibrated_prob(b) == 0.880
 assert bot.calibrated_prob(f) == 0.890
@@ -28,6 +28,23 @@ assert bot.calibrated_prob(dict(b, sharp=None, consensus=0.87)) == 0.87
 assert bot.build_safe_single([b, f], chance="power")[0]["event_id"] == "b"
 legs = bot.build_safe_single([b, f], chance="calibrated")
 assert legs[0]["event_id"] == "f" and legs[0]["prob"] == 0.890, legs
+# 16 Dec: college basketball uses the average of the two chances; the old rule is the control.
+n = dict(b, sport_key="basketball_ncaab", event_id="n")
+assert math.isclose(bot.calibrated_prob(n), 0.8925) and bot.proportional_prob(n) == 0.880
+assert bot.calibrated_prob(dict(n, market="spreads")) == 0.905
+assert bot.build_safe_single([n, f], chance="calibrated")[0]["event_id"] == "n"
+assert bot.build_safe_single([n, f], chance="proportional")[0]["event_id"] == "f"
+sh = dict(bot.shadow_tickets([n, f]))
+assert sh["safe_cal"][0]["event_id"] == "n" and sh["safe_prop"][0]["event_id"] == "f"
+assert "safe_prop" in bot.CLOSING_TIERS[1] and "safe_prop" in bot.SHADOW_LEGS_CLV
+college = {"market": "h2h", "sport_key": "basketball_ncaab", "close_power": "0.9",
+           "close_prop": "0.87"}
+assert math.isclose(scoreboard.basketball_chance(college, 0.9), 0.885)
+no_prop = dict(college, close_prop="")
+assert scoreboard.power_to_proportional(0.9) < scoreboard.basketball_chance(no_prop, 0.9) < 0.9
+for p in (0.75, 0.9, 0.95):
+    assert math.isclose(scoreboard.power_to_proportional(scoreboard.power_from_proportional(p)),
+                        p, abs_tol=1e-6)
 # The configured real ticket uses calibrated chances.
 assert bot.CONFIG["real_ticket"].get("chance") == "calibrated"
 assert bot.build_fallback_ticket([b, f])["legs"][0]["event_id"] == "f"

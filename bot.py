@@ -1201,7 +1201,8 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
                    "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120", "safe_110",
-                   "safe_momentum", "safe_no_tennis", "safe_maximin")
+                   "safe_momentum", "safe_no_tennis", "safe_maximin",
+                   "safe_prop")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
 
 
@@ -1247,7 +1248,7 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("safe_cal", "safe_power", "safe_110", "safe_momentum", "safe_no_tennis", "safe_maximin", "max_chance", "league_tilt", "close_tilt",
+CLOSING_TIERS = (("actual",), ("safe_cal", "safe_prop", "safe_power", "safe_110", "safe_momentum", "safe_no_tennis", "safe_maximin", "max_chance", "league_tilt", "close_tilt",
                                "momentum_tilt"))
 
 
@@ -1828,7 +1829,8 @@ SHADOW_NAMES = {
     "max_chance": "Highest win chance ticket: any fetched match, total odds near the minimum (no AI)",
     "league_tilt": "League-tilted max_chance: favourites in leagues where history shows they beat the sharp price get a small chance bonus (no AI)",
     "momentum_tilt": "Momentum max_chance: favourites whose price shortened in their previous match (more than the opponent's) get a small chance bonus (no AI)",
-    "safe_cal": "Safe single, calibrated: the most likely match winner (70%+, price floor 1.05 since 14 Dec, 1.10 before; average price), basketball chances de-margined proportionally (no AI)",
+    "safe_prop": "Safe single, college basketball chances as before 16 Dec (proportional): the control of the college basketball change (no AI)",
+    "safe_cal": "Safe single, calibrated: the most likely match winner (70%+, price floor 1.05 since 14 Dec, 1.10 before; average price), basketball chances de-margined proportionally (college basketball: average of proportional and power since 16 Dec) (no AI)",
     "safe_power": "Safe single, power chances: the 9 Dec morning rule, every sport de-margined by the power method (no AI)",
     "safe_momentum": "Momentum safe single: the safe single after a bonus for football favourites whose price shortened before their previous match, more than the opponent's (no AI)",
     "safe_maximin": "Maximin safe single: the safe single ranked on the LOWEST chance any source gives (sharp, consensus, power, calibrated), so only favourites every source agrees on qualify (15 Dec, no AI)",
@@ -2154,6 +2156,22 @@ def proportional_sports():
     return tuple((CONFIG.get("calibration") or {}).get("proportional_sports", ["basketball"]))
 
 
+def blend_leagues():
+    """Leagues whose match winners use the average of the proportional and power chances
+    (config calibration.blend_leagues; college basketball since 16 Dec 2026)."""
+    return tuple((CONFIG.get("calibration") or {}).get("blend_leagues", []))
+
+
+def proportional_prob(c):
+    """The 9-15 Dec chance: proportional for match winners in proportional_sports(), power for
+    everything else. Kept as the control of the college basketball change (shadow safe_prop)."""
+    if (c.get("market") == "h2h" and sport_of(c.get("sport_key", "")) in proportional_sports()):
+        p = c.get("sharp") if c.get("sharp") is not None else c.get("consensus")
+        if p:
+            return p
+    return c.get("power_prob")
+
+
 def calibrated_prob(c):
     """The best-calibrated margin-free chance of a candidate (9 Dec 2026 evening review).
 
@@ -2163,12 +2181,18 @@ def calibrated_prob(c):
     proportional better by 10.5 +- 3.6 x0.0001. NHL and NFL showed no such gap. Our own 143
     basketball favourites of 70%+ (Pinnacle, Nov-Dec 2026) won 79.0% v 80.4% proportional
     and 82.2% power. So match winners in proportional_sports() use the proportional sharp
-    chance ("sharp", or the consensus without a sharp price); everything else power_prob."""
-    if (c.get("market") == "h2h" and sport_of(c.get("sport_key", "")) in proportional_sports()):
-        p = c.get("sharp") if c.get("sharp") is not None else c.get("consensus")
-        if p:
-            return p
-    return c.get("power_prob")
+    chance ("sharp", or the consensus without a sharp price); everything else power_prob.
+
+    16 Dec 2026: college basketball is different from the NBA of 2011-21. On 15,506 NCAA games
+    of 2023-26 (fav_study.py, data/study/) favourites of 70%+ beat the proportional chance by
+    about 2 points (85%+: won 93.4%, priced 91.2%, every season), while the power chance was
+    about 0.6 high; the average of the two fitted best with Shin (log loss better than
+    proportional by 21.4 +- 4.2 x0.0001, all three seasons). So blend_leagues() use it."""
+    p = proportional_prob(c)
+    power = c.get("power_prob")
+    if c.get("market") == "h2h" and c.get("sport_key") in blend_leagues() and p and power:
+        return (p + power) / 2
+    return p
 
 
 def build_safe_single(cands, odds_key="odds", chance=None, min_odds=None):
@@ -2184,14 +2208,16 @@ def build_safe_single(cands, odds_key="odds", chance=None, min_odds=None):
     (-4.8% v -5.0% at the average price), and on NBA 2011-21 closing moneylines favourites
     priced 85-95%+ won as often as the proportional chance says. config real_ticket
     {"rule": "max_chance"} (or no real_ticket entry) restores the old rule.
-    chance: "calibrated" (calibrated_prob) or "power" (power_prob); default from config
+    chance: "calibrated" (calibrated_prob), "proportional" (proportional_prob, the control)
+    or "power" (power_prob); default from config
     real_ticket "chance" (power when absent).
     Returns the legs list or None."""
     cfg = CONFIG.get("real_ticket") or {}
     if cfg.get("rule") != "safe_single":
         return None
     method = chance or cfg.get("chance", "power")
-    get = calibrated_prob if method == "calibrated" else (lambda c: c.get("power_prob"))
+    get = {"calibrated": calibrated_prob, "proportional": proportional_prob}.get(
+        method, lambda c: c.get("power_prob"))
     lo = cfg.get("min_odds", 1.10) if min_odds is None else min_odds
     hi = cfg.get("max_odds", CONFIG["max_leg_odds"])
     floor = cfg.get("min_chance", 0.70)
@@ -2397,7 +2423,9 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
     # "safe_no_tennis" (14 Dec evening): tennis is back in the pool now that ESPN settles it;
     # this is the same rule without tennis, to see whether tennis really helps.
     old_floor = (CONFIG.get("real_ticket") or {}).get("control_min_odds", 1.10)
+    # "safe_prop" (16 Dec): safe_cal without the college basketball blend (the 9-15 Dec rule).
     for name, method, floor in (("safe_cal", "calibrated", None), ("safe_power", "power", None),
+                                ("safe_prop", "proportional", None),
                                 ("safe_110", "calibrated", old_floor),
                                 ("safe_no_tennis", "calibrated", None)):
         pool_ = settleable(safe_pool(cands, wide))

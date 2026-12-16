@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-16: college basketball favourites were rated too low
+
+- I checked 15,506 college basketball games from the last three seasons. Heavy favourites won about 2 points MORE often than the bot assumed (at 85% and up: 93% won, 91% assumed), in every season.
+- From tomorrow your daily single uses a corrected chance for college basketball, so it will sometimes pick a college favourite instead of a football one. On 44 past days it would have changed the pick on 5.
+- What to expect: a small gain, a fraction of a point in win rate overall. The old calculation keeps running beside it for comparison.
+- Also tested and not used: eight other ways of choosing the favourite, and a "skip it, the price drifted" warning. None added as much as half a point.
+- Stake, paper mode and tax are unchanged. Nothing beats the 15% tax yet.
+
 ## 2026-12-15 (evening): cup matches are now scored on 90 minutes
 
 - I found that the bot counted goals from extra time. Bookmakers pay football bets on 90 minutes, so a favourite that drew and then won in extra time was recorded as a win when the bet had lost.

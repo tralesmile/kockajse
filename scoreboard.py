@@ -29,6 +29,7 @@ Nothing here changes which ticket is emailed; it only reads the logs.
 Run: python scoreboard.py   (writes data/scoreboard.md and prints it)
 """
 import csv
+import json
 import math
 from pathlib import Path
 
@@ -41,6 +42,9 @@ BURN_IN = 10        # the variance is estimated from the data, so the test start
                     # from bet 2 the plug-in variance made 17% false alarms in 200 null
                     # simulations of 150 bets (sd 0.3); from bet 10, 2.5% (alpha 5%)
 ALPHA = 0.05
+# College basketball is scored at the average of the two chances (16 Dec 2026 review).
+BLEND_LEAGUES = tuple((json.loads((ROOT / "config.json").read_text()).get("calibration") or {})
+                      .get("blend_leagues", []))
 
 
 def _key(event_id, market, sel, point):
@@ -75,19 +79,32 @@ def power_to_proportional(p, margin=PROP_MARGIN):
     return x / total
 
 
+def power_from_proportional(prop, margin=PROP_MARGIN):
+    """Inverse of power_to_proportional, for rows that recorded no power chance."""
+    lo, hi = prop, 0.9999
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if power_to_proportional(mid, margin) < prop else (lo, mid)
+    return (lo + hi) / 2
+
+
 def basketball_chance(row, p):
     """Basketball match winners are scored at the proportional closing chance (9 Dec evening
     review: the power method overstates basketball favourites by about 2 points at 70-90%,
     NBA 2011-21 and our own captures). Uses close_prop where recorded, otherwise converts the
-    power chance with a typical margin; every other bet is unchanged."""
+    power chance with a typical margin; every other bet is unchanged. College basketball
+    (config calibration.blend_leagues) is scored at the average of the proportional and power chances
+    (16 Dec 2026)."""
     if row.get("market") != "h2h" or not str(row.get("sport_key", "")).startswith("basketball"):
         return p
-    prop = _f(row.get("close_prop"))
-    if prop is not None:
-        return prop
-    if _f(row.get("close_power")) is not None or row.get("source") in POWER_SOURCES:
-        return power_to_proportional(p)
-    return p
+    prop, power = _f(row.get("close_prop")), _f(row.get("close_power"))
+    if prop is None:
+        if power is None and row.get("source") not in POWER_SOURCES:
+            return p
+        prop, power = power_to_proportional(p), p if power is None else power
+    if row.get("sport_key") in BLEND_LEAGUES:
+        return (prop + (power_from_proportional(prop) if power is None else power)) / 2
+    return prop
 
 
 LATE_POWER = ("late_power", "late_wide", "late_floor", "late_sweep")  # fair_chance is power

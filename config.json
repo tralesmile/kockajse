@@ -34,7 +34,7 @@
   ],
   "ai_shortlist": 12,
   "ai_shortlist_math_tickets": 2,
-  "retired_shadows": ["late_value", "late_ticket", "late_ticket_best", "value_single", "safe_120"],
+  "retired_shadows": ["safe_power", "late_value", "late_ticket", "late_ticket_best", "value_single", "safe_120"],
   "research_retry_none": 3,
   "skip_keys_containing": [
     "preseason",
@@ -46,7 +46,7 @@
   "ai_options": 6,
   "tight_max_total_odds": 2.65,
   "real_ticket": {"rule": "safe_single", "min_odds": 1.05, "min_chance": 0.70, "chance": "calibrated", "control_min_odds": 1.10, "weak_day_below": 0.85},
-  "calibration": {"proportional_sports": ["basketball"]},
+  "calibration": {"proportional_sports": ["basketball"], "blend_leagues": ["basketball_ncaab"]},
   "league_tilt": {"soccer_turkey_super_league": 0.024, "soccer_portugal_primeira_liga": 0.015},
   "close_tilt": {"shrink": 40, "min_bets": 30},
   "momentum": {"b": 0.2, "max_age_days": 30, "clip": 0.6, "real_ticket": false, "safe_b": 0.5},

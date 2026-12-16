@@ -13,7 +13,7 @@ def cand(eid, sel, odds, prob, sport="soccer_epl"):
 
 
 pool = [cand("e1", "Alpha", 1.18, 0.84), cand("e2", "Beta", 1.22, 0.82),
-        cand("e3", "Gamma", 1.12, 0.86, "basketball_ncaab")]
+        cand("e3", "Gamma", 1.12, 0.86, "basketball_nba")]
 pool[2]["sharp"] = 0.83  # proportional chance used for basketball
 saved = dict(bot.MOMENTUM)
 try:

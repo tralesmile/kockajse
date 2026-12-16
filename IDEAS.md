@@ -4,6 +4,18 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 16 Dec review (impact/confidence/effort)
+- BUILT, live: college basketball chance = average of proportional and power (maths; 3/4/2). 15,506 NCAA games 2023-26: proportional 2 points too low at the top, all three seasons; blend better by 21.4 +- 4.2 x0.0001. Control: shadow safe_prop (audit pair safe_cal v safe_prop). safe_power retired.
+- BUILT: fav_study.py + workflow "Favourite study" (data; 3/4/3): ESPN's free closing moneylines of past games, run in Actions. Reusable for calibration of other sports.
+- WATCH: NBA 2023-26 also favours the blend (+16 +- 8), NBA 2011-21 favours proportional; rerun the study after the 2026/27 season before changing NBA.
+- DROPPED: "skip, price drifted" alert before kick-off (timing; 2/4/2). Football 2012-26, 7,150 favourites 70%+: fallers won clearly less, but skipping them adds under 0.5 points at the safe single's end.
+- DROPPED: other ranking keys (selection; 2/4/1): lowest odds, average-book power, min/mean of sharp and average, sharp-average gap both ways, Shin, Portugal bonus. 3,665 days: none beats Pinnacle power by more than 1 net win.
+- NEW (owner's choice): stand down when the best chance is under 88% (abstention; 3/3/1). Football replay: days at 88%+ won 91-92% on ~210 days per period.
+- NEW (unconventional): "2 goals ahead" early-payout promotions raise the hit rate at the same price; ask whether Megawin offers one. The bot cannot score it without goal timelines.
+- NEW (unconventional): ESPN odds as a free price source for US games the Odds API budget does not reach (data; 2/2/3).
+- NEW: same study for women's college basketball and college football before adding them (data; 2/3/2).
+- NEW: football power chance looks 1-2 points LOW for average odds 1.08-1.18 (80,000 matches); signal_lab's recalibration gains nothing overall, so watch only.
+
 ## 15 Dec evening review (impact/confidence/effort)
 - BUILT, live: football settled on the 90-minute score (data integrity; 4/5/2). The Odds API includes extra time; ESPN goal minutes give the 90-minute score. 7 of 9 logged cup matches past 90 minutes had the wrong score, 3 rows graded wrongly (no real ticket). Reports re-grade them through regrade.py.
 - DROPPED (measured): filter or penalty for domestic-cup favourites (selection; 2/1/1): 70%+ cup favourites won 8 of 9 against 77% priced.
