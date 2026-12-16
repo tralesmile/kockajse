@@ -1011,3 +1011,12 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 - NEW: ladder/stand-down staking after a loss (bet types, 1/1/1; owner's money rule, not for the bot).
 - NEW: Polymarket/Kalshi price as third source inside the maximin (data, 2/1/3; credits tight).
 - NEW: NHL/NFL/MMA heavy favourites as extra pool (leagues, 2/2/3; wait for credits on 1 Jan).
+
+## Brainstorm 16 Dec 2026 evening review (impact/confidence/effort)
+- BUILT, live, control safe_nospread: average the college basketball chance with the point spread's (data/maths, 3/3/2). Study: 404 v 397 of 437 days; live gain likely much smaller (Pinnacle gap sd 1.1 points). Drop if the 2027-season rows of data/study/ show "only price won" at or above "only spread won". Do not judge by chance at close (closing rows hold no spread).
+- DROPPED (tested on 18,924 games): own margin-rating second opinion (unconventional, sports analytics; replaces the ESPN BPI idea, 2/1/3); rest/back-to-back (2/1/2); recent results v price (2/1/2); home/away/neutral tilt (1/1/1: NCAAB and NBA point opposite ways); early-season (1/1/1).
+- DROPPED: spread sd scaled by the total (1/1/1); maximin of spread and price (unconventional, robust optimisation; 1/1/1).
+- DROPPED: women's college basketball study (3 events in 44 price days).
+- BLOCKED: tennis favourite calibration before the Australian Open (2/2/2): the odds history is in third-party repositories the scheduled task cannot read. The owner could add them in a new chat, or supply tennis-data.co.uk files.
+- NEW: spread blend for NBA once a season with more ESPN lines exists (2/1/2); NFL spreads v moneyline for the January pool (2/2/2).
+

@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-16 (evening): your college basketball pick now also reads the point spread
+
+- College basketball is where your daily single comes from most days (28 of the last 44). The bot now averages the win price with the chance implied by the point spread (the expected winning margin), a market that is often more accurate.
+- On 15,397 past games, favourites with a large spread for their price won more often than the price said. Replaying the daily pick over three seasons, it won 404 of 437 days instead of 397 (92.4% instead of 90.8%), better or equal in every season.
+- Expect less than that: the study used US bookmakers, and the bot's sharper source disagrees with itself much less. On your last 44 days it changes the pick only 3 times, and your own results are too few to confirm it.
+- The previous rule keeps running beside it for comparison. It costs no extra odds credits.
+- Stake, paper mode and tax are unchanged. Nothing beats the 15% tax yet.
+
 ## 2026-12-16: college basketball favourites were rated too low
 
 - I checked 15,506 college basketball games from the last three seasons. Heavy favourites won about 2 points MORE often than the bot assumed (at 85% and up: 93% won, 91% assumed), in every season.

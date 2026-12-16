@@ -26,6 +26,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
+from statistics import NormalDist
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "study"
@@ -223,7 +224,52 @@ def report(rows):
         out += ["", "### The day's safe single (highest chance, odds 1.05 or more)", "",
                 "| Rule | Days | Won | Priced | Gap (points) |", "|---|---|---|---|---|",
                 line("safe single", list(days.values()), "prop"), ""]
+    out += spread_report(rows)
     return "\n".join(out) + "\n"
+
+
+def with_spread(rows, sd):
+    """College favourites that have a point spread, with "blend" (average of proportional and
+    power) and "mix" (that averaged with the spread-implied chance Phi(spread / sd))."""
+    out = []
+    for row in rows:
+        f = favourite(row)
+        if not f or row["league"] != "mens-college-basketball":
+            continue
+        try:
+            spread = float(row.get("spread"))
+        except (TypeError, ValueError):
+            continue
+        by = -spread if f["home"] or american(row["home_ml"]) < american(row["away_ml"]) else spread
+        if not 0 < by <= 60:  # the line must favour the same team as the prices
+            continue
+        blend = (f["prop"] + f["power"]) / 2
+        out.append(dict(f, blend=blend, mix=(blend + NormalDist().cdf(by / sd)) / 2))
+    return out
+
+
+def spread_report(rows, sd=11.0):
+    """Does averaging in the point spread's chance pick the safe single better?"""
+    favs = with_spread(rows, sd)
+    if not favs:
+        return []
+    out = ["## Point spread: does it add to the win price? (college)", "",
+           f"Spread-implied chance Phi(spread / {sd:g}), averaged with the blended price chance. "
+           "The day's safe single (70%+, odds 1.05 or more) chosen on each.", "",
+           "| Season | Days | Won, price only | Won, with spread | Only spread won | Only price won |",
+           "|---|---|---|---|---|---|"]
+    for season in sorted({f["season"] for f in favs}):
+        days = {}
+        for f in favs:
+            if f["season"] == season and f["odds"] >= 1.05 and f["blend"] >= 0.70:
+                days.setdefault(f["date"], []).append(f)
+        pairs = [(max(v, key=lambda f: f["blend"]), max(v, key=lambda f: f["mix"]))
+                 for v in days.values()]
+        out.append(f"| {season} | {len(pairs)} | {sum(a['won'] for a, _ in pairs)} | "
+                   f"{sum(b['won'] for _, b in pairs)} | "
+                   f"{sum(b['won'] and not a['won'] for a, b in pairs)} | "
+                   f"{sum(a['won'] and not b['won'] for a, b in pairs)} |")
+    return out + [""]
 
 
 def main(argv=None):

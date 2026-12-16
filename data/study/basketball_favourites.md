@@ -84,3 +84,13 @@ Built by fav_study.py from ESPN's closing moneylines (a US bookmaker). "prop" re
 |---|---|---|---|---|
 | safe single | 437 | 85.6% | 84.3% | +1.3 ± 1.7 |
 
+## Point spread: does it add to the win price? (college)
+
+Spread-implied chance Phi(spread / 11), averaged with the blended price chance. The day's safe single (70%+, odds 1.05 or more) chosen on each.
+
+| Season | Days | Won, price only | Won, with spread | Only spread won | Only price won |
+|---|---|---|---|---|---|
+| 2024 | 146 | 132 | 134 | 2 | 0 |
+| 2025 | 145 | 130 | 134 | 4 | 0 |
+| 2026 | 146 | 135 | 136 | 1 | 0 |
+
