@@ -25,6 +25,10 @@ odds = {"items": [
      "awayTeamOdds": {"moneyLine": 600}}]}
 check("live provider skipped, close preferred", fs.moneylines(odds) == ("Book", "-1000", 600))
 check("no odds", fs.moneylines({}) is None)
+lined = {"items": [dict(odds["items"][0], spread=-30.5, overUnder=160),
+                   dict(odds["items"][1], spread=-12.5, overUnder=141.5)]}
+check("spread and total from the moneyline provider", fs.point_lines(lined, "Book") == (-12.5, 141.5))
+check("missing lines are blank", fs.point_lines(odds, "Book") == ("", ""))
 
 row = {"league": "nba", "season": 2025, "date": "2025-01-01", "home_ml": "-1000",
        "away_ml": "650", "home_score": "90", "away_score": "80", "neutral": "0"}

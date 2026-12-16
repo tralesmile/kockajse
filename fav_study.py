@@ -33,7 +33,7 @@ SITE = "https://site.api.espn.com/apis/site/v2/sports/basketball"
 CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues"
 LEAGUES = {"mens-college-basketball": "groups=50&limit=500", "nba": "limit=100"}
 FIELDS = ["league", "season", "date", "event_id", "home", "away", "home_score", "away_score",
-          "neutral", "provider", "home_ml", "away_ml"]
+          "neutral", "provider", "home_ml", "away_ml", "spread", "total"]
 BANDS = [(0.70, 0.80), (0.80, 0.85), (0.85, 0.90), (0.90, 0.93), (0.93, 0.95), (0.95, 1.01)]
 FAILED = []
 
@@ -88,6 +88,16 @@ def moneylines(odds):
     return None
 
 
+def point_lines(odds, provider):
+    """(point spread, total points) of the provider the moneylines came from; "" when absent.
+    ESPN's "spread" is the home team's handicap (negative when the home team is favoured)."""
+    for item in odds.get("items") or []:
+        if str((item.get("provider") or {}).get("name", "")) == provider:
+            spread, total = item.get("spread"), item.get("overUnder")
+            return ("" if spread is None else spread), ("" if total is None else total)
+    return "", ""
+
+
 def games(league, day):
     """Finished games of one day from the scoreboard."""
     data = get(f"{SITE}/{league}/scoreboard?dates={day:%Y%m%d}&{LEAGUES[league]}")
@@ -110,10 +120,12 @@ def games(league, day):
 
 def with_odds(row):
     league, eid = row["league"], row["event_id"]
-    found = moneylines(get(f"{CORE}/{league}/events/{eid}/competitions/{eid}/odds"))
+    odds = get(f"{CORE}/{league}/events/{eid}/competitions/{eid}/odds")
+    found = moneylines(odds)
     if not found:
         return None
-    row.update(provider=found[0], home_ml=found[1], away_ml=found[2])
+    spread, total = point_lines(odds, found[0])
+    row.update(provider=found[0], home_ml=found[1], away_ml=found[2], spread=spread, total=total)
     return row
 
 
