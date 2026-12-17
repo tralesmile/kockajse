@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 FIELDS = ["event_id", "sport_key", "home", "away", "start", "home_score", "away_score",
           "note", "source", "added"]
+OUT_OF_SAMPLE = "2026-12-17"  # rules above were written this day: later days are a fair test
 RETRY_DAYS = 10      # how long a match without a score is asked for again
 FAVOURITE = 1.6      # an event is collected when some side's average price is below this
 
@@ -191,6 +192,11 @@ RULES = {
                                     lambda c: c["sport_key"] != "basketball_ncaab"),
     "handball left out": (bot.calibrated_prob, 1.05,
                           lambda c: not c["sport_key"].startswith("handball")),
+    "home favourites only": (bot.calibrated_prob, 1.05, lambda c: c["sel"] == c["home"]),
+    "price 1.07 or shorter first": (lambda c: c["mean_odds"] <= 1.075 and 1 + bot.calibrated_prob(c)
+                                    or bot.calibrated_prob(c), 1.05, None),
+    "only matches the sharp bookmaker prices": (bot.calibrated_prob, 1.05,
+                                                lambda c: c.get("sharp") is not None),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }
@@ -240,7 +246,7 @@ def rule_table(played, days):
             lines.append(f"| {name} | 0 | - | - | - | - | - | - |")
             continue
         wins = sum(won for _, won in picks.values())
-        claimed = sum(RULES[name][0](c) for c, _ in picks.values()) / n
+        claimed = sum(RULES[name][0](c) % 1 for c, _ in picks.values()) / n
         ret = sum(((1 + (c["odds"] - 1) * (1 - tax)) if won else 0) - 1
                   for c, won in picks.values()) / n
         differ = [d for d, (c, _) in picks.items() if d in real
@@ -298,6 +304,25 @@ def calibration_table(rows):
     return lines
 
 
+PRICE_BANDS = ((1.0, 1.07), (1.07, 1.12), (1.12, 1.18), (1.18, 1.25), (1.25, 1.6))
+
+
+def price_table(rows):
+    """Realised win rate and return after tax by average price, every settled favourite."""
+    tax = bot.CONFIG["tax_rate"]
+    lines = ["| Average price | Matches | Won | Calibrated chance | Return after tax |",
+             "|---|---|---|---|---|"]
+    for lo, hi in PRICE_BANDS:
+        part = [(c, w) for c, w in rows if lo <= c["odds"] < hi]
+        if not part:
+            continue
+        n = len(part)
+        ret = sum(((1 + (c["odds"] - 1) * (1 - tax)) if w else 0) - 1 for c, w in part) / n
+        lines.append(f"| {lo:.2f} to under {hi:.2f} | {n} | {sum(w for _, w in part) / n:.1%} "
+                     f"| {sum(bot.calibrated_prob(c) for c, _ in part) / n:.1%} | {ret:+.1%} |")
+    return lines
+
+
 def report(pools, results, logged, errors=()):
     rows = settled_favourites(pools, results, logged)
     lines = ["# Favourite replay", "",
@@ -310,7 +335,14 @@ def report(pools, results, logged, errors=()):
              "during them, so treat differences as leads to test, not proof. Days with "
              "different bets are what count: fewer than about 20 cannot separate two rules.",
              ""]
-    lines += rule_table(replay(pools, results, logged), len(pools))
+    played = replay(pools, results, logged)
+    lines += rule_table(played, len(pools))
+    fresh = {name: {d: v for d, v in picks.items() if d >= OUT_OF_SAMPLE}
+             for name, picks in played.items()}
+    lines += ["", f"### Only days from {OUT_OF_SAMPLE} (a fair test of every rule above)", ""]
+    lines += rule_table(fresh, sum(day >= OUT_OF_SAMPLE for day, _ in pools))
+    lines += ["", "## Every settled favourite by average price", ""]
+    lines += price_table(rows)
     lines += ["", "## Are the chances right? Every settled favourite", "",
               "Positive: favourites won more often than the method said. z beyond 2 either "
               "way deserves a look.", ""]

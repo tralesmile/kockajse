@@ -2,6 +2,13 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-17: every favourite is now scored, so new ideas can be tested at once
+
+- Until now a result was recorded only for bets the bot or a side test had chosen. The bot now also collects, free, the result of every favourite it priced: 892 settled so far.
+- It replays your daily bet over all past days with other ways of choosing. Your current rule would have won 40 of 43 days (93%); none of the other ways did better where they chose differently.
+- The same data shows that favourites given 80-90% have so far won about 80%, so the chance printed in your email may be a few points too high in that range. Much larger past data disagrees, so nothing changes yet.
+- Even at 93% the replay lost about 2% of the stake per bet after the 15% tax, so keep paper mode on. Your ticket, stake and tax are unchanged.
+
 ## 2026-12-16 (evening): your college basketball pick now also reads the point spread
 
 - College basketball is where your daily single comes from most days (28 of the last 44). The bot now averages the win price with the chance implied by the point spread (the expected winning margin), a market that is often more accurate.

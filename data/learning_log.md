@@ -1729,3 +1729,19 @@ Built: bot.add_spread_chances (spread_prob on NCAAB match winners, sharp line fi
 CAUTION for reading safe_cal v safe_nospread: closing rows hold no spread, so "win chance at close" favours safe_nospread by construction. Judge this pair by results only.
 LEADERS: win rate: banker (most likely bet of the day), about 88% at close; real safe single about 90% expected. Return after tax at close: late tax-proof singles -2.0%, late wide favourites -2.7%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: after January, rerun "Favourite study" with the new season's games (the table in data/study/ then tests this out of sample); how often the pick differs live. Next different strategy: NHL/NFL/MMA heavy-favourite pool after 1 Jan.
+
+
+## 2026-12-17 (review): every priced favourite settled and replayed
+
+Measured:
+- Ticket 69 won. Real safe singles since 10 Dec: 5 of 7; ticket 70 (Al-Hilal 1.05) open. No lost pick to re-read. AI v no-AI (veto_ticket, tax_market, actual): no AI days since 1 Dec (search quota 429, older model 404), prompts unchanged.
+- Only 780 of 7,504 archived match-winner prices had a result. NEW fav_replay.py (Actions, ESPN): 1,388 matches with scores, 892 settled favourites of 70%+; 434 overlaps with logged results, 0 disagreements.
+- Daily single replayed (45 days): real rule 40/43 (93.0%, -1.8% after tax); without spread 38/43; power only 40/44; sharp/average 38/42; floor 1.02 37/39; floor 1.10 32/43; college basketball left out 32/38. No rule beats the real one on differing days.
+- Calibration on all favourites (won minus claimed): calibrated -2.2 points (z -1.7), power -3.2 (z -2.6), sharp -0.7, average -0.3; log loss calibrated 0.4917, sharp 0.4917, power 0.4936, average 0.4924. Up to 30 Nov -3.2 (NCAAB -4.9), December -0.6. 80-90% band 79.6% v 84.9%.
+- By average price: 1.00-1.07 won 95.4% (n=130); 1.07-1.18 about 80% v 85% (n=273). Football history (mirror, Pinnacle power 70%+, about 9,000): 1.07-1.12 home 89.4 v 90.1, 1.12-1.18 86.6 v 85.8, away similar: no such gap, so noise or early-season college basketball.
+- Odds credits 1,067 with 14 days left (fine). Actions minutes 16,553 this month, repository public (free).
+Researched: de-vig comparisons (walrusquant rust-bet-tracker blog, jiming-chen devigger: no outcome-based ranking of methods), arXiv 2607.14430 (prediction-market calibration and parlay mark-up; nothing on the 85-95% band), searches for handball calibration and road-favourite bias (nothing usable).
+Ideas considered (10): favourite replay (built), home favourites / short price first / sharp-priced only (added to the replay), live recalibration (watch), price-band and away filters (dropped on history), email hit-rate line, confidence-bound abstention, rule bandit (all new). Scores in IDEAS.md.
+Built: fav_replay.py, workflow "Favourite replay" (daily 11:43 UTC), data/results_all.csv, data/fav_replay.md, IMPROVING.md step, tests/test_fav_replay.py; all tests pass. No preview run (picking is unchanged).
+LEADERS: win rate: banker / real safe single (replay 93.0%; live 5 of 7); floor 1.02 94.9% in replay but equal where it differs. Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: the "Only days from 2026-12-17" table; the 80-90% band as it grows; add totals and handicaps to the replay. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.

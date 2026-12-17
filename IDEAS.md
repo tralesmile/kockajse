@@ -4,6 +4,18 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 17 Dec review (impact/confidence/effort)
+- BUILT, live: favourite replay (measurement; unconventional, from forecasting tournaments and quant research: score the whole universe, not only what you traded; 4/5/3). fav_replay.py + workflow "Favourite replay" (daily): every priced favourite settled free from ESPN (data/results_all.csv, 0 disagreements with 434 logged results), daily single replayed with 17 ranking rules (data/fav_replay.md). First read: real rule 40 of 43 days (93.0%); none of the other rules beats it on differing days (floor 1.02: 28 v 27).
+- MEASURING in the replay (fair test from 17 Dec): home favourites only; prices 1.07 or shorter first; sharp-priced matches only; floor 1.02. Switch only after about 20 differing days with a clear lead.
+- WATCH: live 80-90% favourites won 79.6% against 84.9% claimed (n=321, z about -2.4; power worst, z -2.6 on all 70%+). Not acted on: 9,000 historical football favourites at the same prices and 15,000 NCAA games say the chances are right, and December alone is -0.6 points. Re-check when the 80-90% band has 700 matches; then a shrink fitted on the replay (machine-learning recalibration, unconventional) is the candidate.
+- DROPPED (history, 9,000 favourites): avoid prices 1.07-1.18 (live 80% v 85%; history won 86.6% v 85.8% priced); avoid away favourites in football (same calibration as home).
+- NEW: show in the email how often favourites at the pick's price have won on the bot's own record (transparency; 2/3/1).
+- NEW (unconventional, selective classification / conformal prediction): stand down when the lower confidence bound of the pick's group in the replay is under the owner's target (2/2/2).
+- NEW (unconventional, bandit): let the real rule follow the replay's best rule automatically once one leads by 2 se (2/2/2); not before 40 differing days, to avoid chasing noise.
+- NEW: add totals and handicaps to the replay (same scores settle them) to re-test which bet types hold up (data; 2/4/2).
+- NEW: store each favourite's last pre-match price from ESPN beside the score, to see which mornings' favourites drift and lose (timing; 2/2/3).
+- Open: NHL/NFL/MMA pool after 1 Jan; late safe single.
+
 ## 16 Dec review (impact/confidence/effort)
 - BUILT, live: college basketball chance = average of proportional and power (maths; 3/4/2). 15,506 NCAA games 2023-26: proportional 2 points too low at the top, all three seasons; blend better by 21.4 +- 4.2 x0.0001. Control: shadow safe_prop (audit pair safe_cal v safe_prop). safe_power retired.
 - BUILT: fav_study.py + workflow "Favourite study" (data; 3/4/3): ESPN's free closing moneylines of past games, run in Actions. Reusable for calibration of other sports.

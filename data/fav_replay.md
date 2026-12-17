@@ -20,8 +20,43 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | lead bookmakers' tilt | 44 of 45 | 40 | 90.9% | 92.3% | -3.8% | 8 | 7 v 8 |
 | college basketball left out | 38 of 45 | 32 | 84.2% | 88.0% | -8.0% | 24 | 19 v 22 |
 | handball left out | 42 of 45 | 39 | 92.9% | 90.8% | -2.0% | 0 | - |
+| home favourites only | 43 of 45 | 40 | 93.0% | 90.8% | -1.9% | 3 | 3 v 3 |
+| price 1.07 or shorter first | 43 of 45 | 40 | 93.0% | 90.8% | -1.9% | 2 | 2 v 2 |
+| only matches the sharp bookmaker prices | 41 of 45 | 38 | 92.7% | 90.4% | -1.3% | 9 | 8 v 8 |
 | real rule, floor 1.02 | 39 of 45 | 37 | 94.9% | 93.9% | -2.5% | 29 | 28 v 27 |
 | real rule, floor 1.10 | 43 of 45 | 32 | 74.4% | 86.8% | -18.2% | 39 | 30 v 38 |
+
+### Only days from 2026-12-17 (a fair test of every rule above)
+
+| Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax | Days with another bet than the real rule | Wins there: rule v real |
+|---|---|---|---|---|---|---|---|
+| real rule (calibrated chance) | 0 | - | - | - | - | - | - |
+| without the point spread | 0 | - | - | - | - | - | - |
+| power chance everywhere | 0 | - | - | - | - | - | - |
+| sharp price, no power step | 0 | - | - | - | - | - | - |
+| average of all bookmakers | 0 | - | - | - | - | - | - |
+| lowest chance any source gives | 0 | - | - | - | - | - | - |
+| at most 2 points above the average bookmaker | 0 | - | - | - | - | - | - |
+| handball without the power step | 0 | - | - | - | - | - | - |
+| shortest average price | 0 | - | - | - | - | - | - |
+| lead bookmakers' tilt | 0 | - | - | - | - | - | - |
+| college basketball left out | 0 | - | - | - | - | - | - |
+| handball left out | 0 | - | - | - | - | - | - |
+| home favourites only | 0 | - | - | - | - | - | - |
+| price 1.07 or shorter first | 0 | - | - | - | - | - | - |
+| only matches the sharp bookmaker prices | 0 | - | - | - | - | - | - |
+| real rule, floor 1.02 | 0 | - | - | - | - | - | - |
+| real rule, floor 1.10 | 0 | - | - | - | - | - | - |
+
+## Every settled favourite by average price
+
+| Average price | Matches | Won | Calibrated chance | Return after tax |
+|---|---|---|---|---|
+| 1.00 to under 1.07 | 130 | 95.4% | 93.7% | -1.8% |
+| 1.07 to under 1.12 | 110 | 81.8% | 88.3% | -11.8% |
+| 1.12 to under 1.18 | 163 | 79.1% | 84.3% | -11.3% |
+| 1.18 to under 1.25 | 166 | 78.3% | 79.3% | -7.5% |
+| 1.25 to under 1.60 | 322 | 72.4% | 73.7% | -8.8% |
 
 ## Are the chances right? Every settled favourite
 

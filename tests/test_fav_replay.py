@@ -82,3 +82,9 @@ check("replay counts the real rule's win", "| 1 of 1 | 1 | 100.0%" in table)
 check("replay pairs the differing day", "| 1 | 0 v 1 |" in table)
 text = fr.report(pools, known, {})
 check("report has both parts", "ranking rules" in text and "Every settled favourite" in text)
+
+short = fr.choose(pools[0][1], "price 1.07 or shorter first")
+check("tiered rule falls back to the chance when nothing is that short", short["event_id"] == "a")
+check("price table lists the settled band", "| 1.07 to under 1.12 | 1 |" in "\n".join(
+    fr.price_table(fr.settled_favourites(pools, known, {}))))
+check("report has the fair-test section", "a fair test" in text)
