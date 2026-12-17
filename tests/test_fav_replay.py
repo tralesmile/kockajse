@@ -1,0 +1,84 @@
+"""Tests for fav_replay.py (no network)."""
+import sys
+import tempfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import bot
+import fav_replay as fr
+
+
+def check(name, ok):
+    if not ok:
+        raise SystemExit(f"FAIL: {name}")
+    print(f"ok: {name}")
+
+
+def event(eid, start, home_price, away_price, key="basketball_ncaab", books=8):
+    return {"id": eid, "sport_key": key, "sport_title": key, "home_team": "Home " + eid,
+            "away_team": "Away " + eid, "commence_time": start,
+            "bookmakers": [{"key": f"book{i}", "markets": [{"key": "h2h", "outcomes": [
+                {"name": "Home " + eid, "price": home_price},
+                {"name": "Away " + eid, "price": away_price}]}]} for i in range(books)]}
+
+
+fetched = datetime(2026, 12, 1, 7, 0, tzinfo=timezone.utc)
+events = [event("a", "2026-12-01T18:00:00Z", 1.08, 8.0),
+          event("b", "2026-12-01T19:00:00Z", 1.20, 4.6),
+          event("early", "2026-12-01T07:30:00Z", 1.06, 9.0),
+          event("later", "2026-12-04T19:00:00Z", 1.05, 9.5),
+          event("even", "2026-12-01T20:00:00Z", 1.90, 1.90)]
+pools = fr.day_pools([("2026-12-01", fetched, events)])
+ids = {c["event_id"] for c in pools[0][1]}
+check("pool keeps the day's window only", ids == {"a", "b", "even"})
+wanted = fr.wanted_events(pools)
+check("only matches with a favourite are collected", set(wanted) == {"a", "b"})
+check("thinly quoted matches are left out",
+      not fr.day_pools([("d", fetched, [event("t", "2026-12-01T18:00:00Z", 1.1, 7, books=3)])])[0][1])
+
+check("real rule takes the most likely favourite",
+      fr.choose(pools[0][1], fr.REAL)["event_id"] == "a")
+check("real rule matches the bot's own safe single",
+      bot.build_safe_single(pools[0][1], chance="calibrated", min_odds=1.05)[0]["event_id"] == "a")
+check("floor 1.10 takes the other one",
+      fr.choose(pools[0][1], "real rule, floor 1.10")["event_id"] == "b")
+check("left-out filter", fr.choose(pools[0][1], "college basketball left out") is None)
+
+asked = {}
+
+
+def finder(todo):
+    asked.update(todo)
+    return {"a": (80.0, 60.0, "")}
+
+
+now = datetime(2026, 12, 3, tzinfo=timezone.utc)
+rows, n = fr.collect(wanted, {}, now, finder)
+check("finished matches are asked for", n == 2 and set(asked) == {"a", "b"} and len(rows) == 1)
+check("too recent a match waits",
+      fr.collect(wanted, {}, datetime(2026, 12, 1, 19, 0, tzinfo=timezone.utc), finder)[1] == 0)
+asked.clear()
+fr.collect(wanted, {"x": {}}, datetime(2027, 1, 20, tzinfo=timezone.utc), finder)
+check("old misses are not asked for again", not asked)
+
+with tempfile.TemporaryDirectory() as tmp:
+    path = Path(tmp) / "results_all.csv"
+    known = fr.write_results({}, rows, path)
+    changed = [dict(rows[0], home_score="1")]
+    fr.write_results(fr.read_results(path), changed, path)
+    check("a recorded score never changes", fr.read_results(path)["a"]["home_score"] == "80")
+
+c = fr.choose(pools[0][1], fr.REAL)
+check("settled from the score", fr.settle(c, known, {}) is True)
+other = fr.choose(pools[0][1], "real rule, floor 1.10")
+check("unknown stays unknown", fr.settle(other, known, {}) is None)
+check("logged outcome fills the gap",
+      fr.settle(other, known, {(other["event_id"], other["sel"]): False}) is False)
+
+played = fr.replay(pools, known, {(other["event_id"], other["sel"]): False})
+table = "\n".join(fr.rule_table(played, len(pools)))
+check("replay counts the real rule's win", "| 1 of 1 | 1 | 100.0%" in table)
+check("replay pairs the differing day", "| 1 | 0 v 1 |" in table)
+text = fr.report(pools, known, {})
+check("report has both parts", "ranking rules" in text and "Every settled favourite" in text)

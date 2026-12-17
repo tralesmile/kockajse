@@ -1,0 +1,41 @@
+name: Favourite replay
+
+# Settles every favourite the bot priced from ESPN's free scoreboard (fav_replay.py) and
+# replays the daily single with other ranking rules: data/results_all.csv, data/fav_replay.md.
+# No Odds API or Gemini requests.
+on:
+  schedule:
+    - cron: "43 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fav-replay
+  cancel-in-progress: false
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect results and replay
+        run: |
+          python fav_replay.py
+          git config user.name "betting-bot"
+          git config user.email "betting-bot@users.noreply.github.com"
+          git add data/results_all.csv data/fav_replay.md
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Favourite replay"
+          git config merge.botdata.driver "python merge_data.py %O %A %B %P"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep $((10 * i))
+          done
+          exit 1

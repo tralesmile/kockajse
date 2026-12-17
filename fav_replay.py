@@ -1,0 +1,336 @@
+"""Every favourite the bot priced, settled for free, and the daily single replayed on them.
+
+The pick and shadow logs hold results for only the bets some rule chose (780 of 7,500 archived
+match-winner prices on 17 Dec 2026), so a new way of choosing the daily single had to wait weeks
+for its own results. This script reads the price archive (data/odds), asks ESPN (espn.py) for the
+score of every priced match with a favourite, and writes
+
+  data/results_all.csv  one row per finished match (new rows only; a recorded score never changes)
+  data/fav_replay.md    calibration of each chance method on all favourites, and every ranking
+                        rule replayed on every archived day against the real rule
+
+ESPN is reachable from GitHub Actions, not from the review sandbox: the "Favourite replay"
+workflow runs it daily. No Odds API or Gemini requests.
+
+    python fav_replay.py            collect new results, then write the report
+    python fav_replay.py --report   only write the report
+"""
+import csv
+import gzip
+import json
+import math
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import bot
+import draw_void
+import espn
+import regrade
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+FIELDS = ["event_id", "sport_key", "home", "away", "start", "home_score", "away_score",
+          "note", "source", "added"]
+RETRY_DAYS = 10      # how long a match without a score is asked for again
+FAVOURITE = 1.6      # an event is collected when some side's average price is below this
+
+
+def read_snapshots(folder=None):
+    """[(day, fetched datetime, [event in the feed's shape])] from the price archive."""
+    out = []
+    for path in sorted(Path(folder or DATA / "odds").glob("*.json.gz")):
+        with gzip.open(path, "rt") as fh:
+            data = json.load(fh)
+        events = []
+        for e in data.get("events", []):
+            books = [{"key": key, "markets": [
+                {"key": mk, "outcomes": [
+                    dict(name=n, price=price, **({"point": pt} if pt is not None else {}))
+                    for n, pt, price in outs]}
+                for mk, outs in markets.items()]} for key, markets in e.get("books", {}).items()]
+            events.append({"id": e["id"], "sport_key": e["sport_key"],
+                           "sport_title": e["sport_key"], "home_team": e["home"],
+                           "away_team": e["away"], "commence_time": e["start"],
+                           "bookmakers": books})
+        out.append((path.name[:10], bot.parse_time(data["fetched"]), events))
+    return out
+
+
+def day_pools(snapshots):
+    """[(day, match-winner candidates the morning run could choose from)], built as the daily
+    run builds its safe-single pool: enough bookmakers, average price within the limits, start
+    within the day's window."""
+    lo = min(bot.CONFIG.get("value_min_odds", 1.05), 1.01)
+    out = []
+    for day, fetched, events in snapshots:
+        first = fetched + timedelta(minutes=bot.CONFIG["min_minutes_before_start"])
+        local = fetched.astimezone(bot.TZ).replace(hour=0, minute=0, second=0, microsecond=0)
+        last = local + timedelta(days=1, hours=bot.CONFIG["last_start_hour_local"])
+        pool = []
+        for e in events:
+            if not first <= bot.parse_time(e["commence_time"]) <= last:
+                continue
+            pool.extend(c for c in bot.candidates_from_event(e, min_odds=lo)
+                        if c["market"] == "h2h")
+        out.append((day, pool))
+    return out
+
+
+def wanted_events(pools):
+    """{event_id: (sport_key, home, away, start)} of every match with a favourite."""
+    out = {}
+    for _, pool in pools:
+        for c in pool:
+            if c["odds"] <= FAVOURITE:
+                out[c["event_id"]] = (c["sport_key"], c["home"], c["away"], c["start"])
+    return out
+
+
+def read_results(path=None):
+    path = Path(path or DATA / "results_all.csv")
+    if not path.exists():
+        return {}
+    with path.open() as fh:
+        return {r["event_id"]: r for r in csv.DictReader(fh)}
+
+
+def collect(events, known, now, finder=None):
+    """New result rows for the events without one that have finished long enough ago."""
+    backfill = not known
+    todo = {}
+    for eid, row in events.items():
+        start = bot.parse_time(row[3])
+        age = now - start
+        if (eid not in known and espn.paths(row[0]) and age >= timedelta(hours=4)
+                and (backfill or age <= timedelta(days=RETRY_DAYS))):
+            todo[eid] = row
+    found = (finder or espn.find_scores)(todo) if todo else {}
+    rows = []
+    for eid, score in found.items():
+        key, home, away, start = todo[eid]
+        rows.append({"event_id": eid, "sport_key": key, "home": home, "away": away,
+                     "start": start, "home_score": f"{score[0]:g}",
+                     "away_score": f"{score[1]:g}", "note": score[2], "source": "espn",
+                     "added": f"{now:%Y-%m-%d}"})
+    return rows, len(todo)
+
+
+def write_results(known, rows, path=None):
+    path = Path(path or DATA / "results_all.csv")
+    everything = dict(known)
+    for r in rows:
+        everything.setdefault(r["event_id"], r)
+    with path.open("w", newline="") as fh:
+        writer = csv.DictWriter(fh, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(sorted(everything.values(), key=lambda r: (r["start"], r["event_id"])))
+    return everything
+
+
+def logged_outcomes():
+    """{(event_id, side): won} from the pick and shadow logs (corrected as the reports correct
+    them): the only source for sports ESPN does not cover, such as handball."""
+    out = {}
+    for name, kind in (("picks.csv", "pick"), ("shadow.csv", "shadow")):
+        path = DATA / name
+        if not path.exists():
+            continue
+        with path.open() as fh:
+            rows = list(csv.DictReader(fh))
+        rows = draw_void.correct(regrade.correct(rows, DATA), kind, DATA / "odds")
+        for r in rows:
+            if r.get("market") == "h2h" and r.get("result") in ("won", "lost"):
+                out[(r["event_id"], r["sel"])] = r["result"] == "won"
+    return out
+
+
+def settle(c, results, logged):
+    """True or False when the candidate's result is known, else None."""
+    row = results.get(c["event_id"])
+    if row:
+        score = (float(row["home_score"]), float(row["away_score"]))
+        return espn.outcome(score, row["home"], row["away"], c["sel"]) == "won"
+    return logged.get((c["event_id"], c["sel"]))
+
+
+# ------------------------------------------------------------ rules ----
+def _sharp_or_consensus(c):
+    return c.get("sharp") if c.get("sharp") is not None else c.get("consensus")
+
+
+def _minimum(c):
+    return min(v for v in (bot.calibrated_prob(c), c.get("sharp"), c.get("consensus"),
+                           c.get("power_prob")) if v)
+
+
+def _capped(c, gap=0.02):
+    return min(bot.calibrated_prob(c), c["consensus"] + gap)
+
+
+def _handball_plain(c):
+    if c["sport_key"].startswith("handball"):
+        return _sharp_or_consensus(c)
+    return bot.calibrated_prob(c)
+
+
+REAL = "real rule (calibrated chance)"
+# name -> (chance used to rank, price floor, candidate filter)
+RULES = {
+    REAL: (bot.calibrated_prob, 1.05, None),
+    "without the point spread": (bot.blended_prob, 1.05, None),
+    "power chance everywhere": (lambda c: c.get("power_prob"), 1.05, None),
+    "sharp price, no power step": (_sharp_or_consensus, 1.05, None),
+    "average of all bookmakers": (lambda c: c.get("consensus"), 1.05, None),
+    "lowest chance any source gives": (_minimum, 1.05, None),
+    "at most 2 points above the average bookmaker": (_capped, 1.05, None),
+    "handball without the power step": (_handball_plain, 1.05, None),
+    "shortest average price": (lambda c: 1 / c["mean_odds"], 1.05, None),
+    "lead bookmakers' tilt": (lambda c: c.get("lead_prob"), 1.05, None),
+    "college basketball left out": (bot.calibrated_prob, 1.05,
+                                    lambda c: c["sport_key"] != "basketball_ncaab"),
+    "handball left out": (bot.calibrated_prob, 1.05,
+                          lambda c: not c["sport_key"].startswith("handball")),
+    "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
+    "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
+}
+
+
+def choose(pool, rule):
+    """The one bet a rule takes from a day's pool (same order as bot.build_safe_single: the
+    highest chance to four places, ties to the better taxed return), or None."""
+    chance, floor, keep = RULES[rule]
+    cfg = bot.CONFIG.get("real_ticket") or {}
+    best, best_key = None, None
+    for c in pool:
+        if keep and not keep(c):
+            continue
+        p = chance(c)
+        if not p or p < cfg.get("min_chance", 0.70) or not floor <= c["odds"] <= 2.0:
+            continue
+        key = (round(p, 4), bot.taxed_return(p, c["odds"]))
+        if best_key is None or key > best_key:
+            best, best_key = c, key
+    return best
+
+
+def replay(pools, results, logged):
+    """{rule: {day: (candidate, won)}} for the days the rule's pick has a known result."""
+    out = {name: {} for name in RULES}
+    for day, pool in pools:
+        for name in RULES:
+            c = choose(pool, name)
+            if c is None:
+                continue
+            won = settle(c, results, logged)
+            if won is not None:
+                out[name][day] = (c, won)
+    return out
+
+
+def rule_table(played, days):
+    tax = bot.CONFIG["tax_rate"]
+    lines = ["| Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax "
+             "| Days with another bet than the real rule | Wins there: rule v real |",
+             "|---|---|---|---|---|---|---|---|"]
+    real = played[REAL]
+    for name, picks in played.items():
+        n = len(picks)
+        if not n:
+            lines.append(f"| {name} | 0 | - | - | - | - | - | - |")
+            continue
+        wins = sum(won for _, won in picks.values())
+        claimed = sum(RULES[name][0](c) for c, _ in picks.values()) / n
+        ret = sum(((1 + (c["odds"] - 1) * (1 - tax)) if won else 0) - 1
+                  for c, won in picks.values()) / n
+        differ = [d for d, (c, _) in picks.items() if d in real
+                  and (c["event_id"], c["sel"]) != (real[d][0]["event_id"], real[d][0]["sel"])]
+        pair = f"{sum(picks[d][1] for d in differ)} v {sum(real[d][1] for d in differ)}"
+        lines.append(f"| {name} | {n} of {days} | {wins} | {wins / n:.1%} | {claimed:.1%} "
+                     f"| {ret:+.1%} | {len(differ)} | {pair if differ else '-'} |")
+    return lines
+
+
+METHODS = [("calibrated", bot.calibrated_prob), ("power", lambda c: c.get("power_prob")),
+           ("sharp", _sharp_or_consensus), ("average", lambda c: c.get("consensus"))]
+
+
+def settled_favourites(pools, results, logged, floor=0.70):
+    """One (candidate, won) per match side with a calibrated chance of at least floor, at the
+    first price the bot saw."""
+    seen, out = set(), []
+    for _, pool in pools:
+        for c in pool:
+            key = (c["event_id"], c["sel"])
+            if key in seen or (bot.calibrated_prob(c) or 0) < floor:
+                continue
+            seen.add(key)
+            won = settle(c, results, logged)
+            if won is not None:
+                out.append((c, won))
+    return out
+
+
+def calibration_table(rows):
+    """Won minus claimed (points) with z for each chance method, by sport and by band."""
+    groups = [("all favourites 70%+", lambda c: True)]
+    groups += [(f"{lo:.0%}-{hi:.0%}", lambda c, lo=lo, hi=hi:
+                lo <= bot.calibrated_prob(c) < hi)
+               for lo, hi in ((0.70, 0.80), (0.80, 0.85), (0.85, 0.90), (0.90, 1.01))]
+    groups += [(key, lambda c, key=key: c["sport_key"].startswith(key) and
+                bot.calibrated_prob(c) >= 0.8)
+               for key in ("basketball_ncaab", "basketball_nba", "soccer", "handball", "tennis")]
+    lines = ["| Group (calibrated chance) | Matches | Won | "
+             + " | ".join(f"Won minus {m} (z)" for m, _ in METHODS) + " |",
+             "|---|---|---|" + "---|" * len(METHODS)]
+    for label, keep in groups:
+        part = [(c, w) for c, w in rows if keep(c)]
+        if not part:
+            continue
+        n, wins = len(part), sum(w for _, w in part)
+        cells = []
+        for _, chance in METHODS:
+            ps = [chance(c) for c, _ in part]
+            sd = math.sqrt(sum(p * (1 - p) for p in ps)) or 1
+            cells.append(f"{(wins - sum(ps)) / n * 100:+.1f} ({(wins - sum(ps)) / sd:+.1f})")
+        name = label if "%" in label else f"{label}, 80%+"
+        lines.append(f"| {name} | {n} | {wins / n:.1%} | " + " | ".join(cells) + " |")
+    return lines
+
+
+def report(pools, results, logged, errors=()):
+    rows = settled_favourites(pools, results, logged)
+    lines = ["# Favourite replay", "",
+             "Built by fav_replay.py. Every match the bot priced that had a favourite, with "
+             "its result from ESPN (handball and other sports ESPN lacks: only from the bot's "
+             "own logs, so those rows are the bets some rule chose).", "",
+             "## The daily single, replayed with other ranking rules", "",
+             "Morning prices of each archived day; one bet a day; average price; 15% tax. "
+             "The rules were written after many of these days, and the real rule changed "
+             "during them, so treat differences as leads to test, not proof. Days with "
+             "different bets are what count: fewer than about 20 cannot separate two rules.",
+             ""]
+    lines += rule_table(replay(pools, results, logged), len(pools))
+    lines += ["", "## Are the chances right? Every settled favourite", "",
+              "Positive: favourites won more often than the method said. z beyond 2 either "
+              "way deserves a look.", ""]
+    lines += calibration_table(rows)
+    if errors:
+        lines += ["", f"Failed ESPN requests in the last run: {len(errors)}"]
+    return "\n".join(lines) + "\n"
+
+
+def main(argv=()):
+    pools = day_pools(read_snapshots())
+    known = read_results()
+    if "--report" not in argv:
+        rows, asked = collect(wanted_events(pools), known, datetime.now(timezone.utc))
+        print(f"Asked ESPN for {asked} matches, found {len(rows)}.")
+        known = write_results(known, rows)
+    text = report(pools, known, logged_outcomes(), espn.ERRORS)
+    (DATA / "fav_replay.md").write_text(text)
+    print(text)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
