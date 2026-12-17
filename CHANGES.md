@@ -2,6 +2,14 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-17 (evening): the "weaker day" warning now starts at 90%
+
+- Your email now warns you when the day's safest bet has under a 90% chance (before: under 85%). Your pick, stake and tax are unchanged.
+- On three seasons of college basketball, picks of 90% or more won about 94 times in 100 and weaker ones about 88. Skipping warned days is the easiest way to raise your success rate; expect to skip roughly one day in five or more.
+- The gain over betting every day is small (about 2 wins in 100), and it does not make the bets profitable after the 15% tax. Keep paper mode on.
+- I also tested ESPN's own team-strength ratings as a second opinion on 9,700 games. They did not reliably improve the daily pick, so they are not used.
+- If you want the bot to send no ticket at all on weak days, tell me and I will change it.
+
 ## 2026-12-17: every favourite is now scored, so new ideas can be tested at once
 
 - Until now a result was recorded only for bets the bot or a side test had chosen. The bot now also collects, free, the result of every favourite it priced: 892 settled so far.

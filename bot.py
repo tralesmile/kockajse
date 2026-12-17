@@ -2813,9 +2813,10 @@ def breakeven_line(ticket):
 
 
 def weak_day_line(ticket):
-    """Warn when the day's safest single is weaker than usual (14 Dec 2026 review): leaving
-    such days out is the simplest way to win a larger share of the bets placed (football
-    2012-2026: 82% won with every day, 88% with days at 85%+ only)."""
+    """Warn when the day's safest single is weaker than usual (14 Dec 2026 review; the line
+    moved from 85% to 90% on 17 Dec): leaving such days out is the simplest way to win a
+    larger share of the bets placed. Three seasons of college basketball replayed: picks of
+    90%+ won 94.5% (309 days), weaker ones 88% (125 days)."""
     cfg = CONFIG.get("real_ticket") or {}
     floor = cfg.get("weak_day_below")
     chance = ticket.get("win_prob")
@@ -2823,8 +2824,9 @@ def weak_day_line(ticket):
             or chance is None or chance >= floor):
         return ""
     return (f"<p><b>Weaker day than usual:</b> the safest bet found has a {chance:.0%} chance "
-            f"(usually about {floor + 0.05:.0%}). If you want to win as large a share of your "
-            "bets as possible, skip days like this.</p>")
+            f"(most days reach {floor:.0%}). On past college basketball games, picks under "
+            "90% won about 88 times in 100 and stronger ones about 94. If you want to win as "
+            "large a share of your bets as possible, skip days like this.</p>")
 
 
 def build_email(state, finished, ticket, note, today):

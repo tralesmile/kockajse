@@ -234,6 +234,31 @@ def replay(pools, results, logged):
     return out
 
 
+GATES = (0.0, 0.85, 0.88, 0.90, 0.92, 0.93)
+
+
+def gate_table(picks, days):
+    """The real rule's days again, betting only when its pick's claimed chance reaches a
+    gate (selective betting: fewer bets for a higher hit rate)."""
+    tax = bot.CONFIG["tax_rate"]
+    lines = ["| Bet only when the chance is at least | Days with a bet | Share of days | Won "
+             "| Win rate | Mean claimed chance | Return after tax per bet |",
+             "|---|---|---|---|---|---|---|"]
+    for gate in GATES:
+        part = [(c, won) for c, won in picks.values() if bot.calibrated_prob(c) >= gate]
+        n = len(part)
+        if not n:
+            lines.append(f"| {gate:.0%} | 0 | 0% | - | - | - | - |")
+            continue
+        wins = sum(won for _, won in part)
+        claimed = sum(bot.calibrated_prob(c) for c, _ in part) / n
+        ret = sum(((1 + (c["odds"] - 1) * (1 - tax)) if won else 0) - 1 for c, won in part) / n
+        label = "any (today's rule)" if not gate else f"{gate:.0%}"
+        lines.append(f"| {label} | {n} | {n / days:.0%} | {wins} | {wins / n:.1%} "
+                     f"| {claimed:.1%} | {ret:+.1%} |")
+    return lines
+
+
 def rule_table(played, days):
     tax = bot.CONFIG["tax_rate"]
     lines = ["| Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax "
@@ -337,6 +362,11 @@ def report(pools, results, logged, errors=()):
              ""]
     played = replay(pools, results, logged)
     lines += rule_table(played, len(pools))
+    lines += ["", "## Betting only on strong days", "",
+              "The real rule's pick, skipped when its chance is under the gate. Days skipped "
+              "are days without a bet. With only a few losses the won share is largely luck: the "
+              "mean claimed chance is the better guide to what a gate buys.", ""]
+    lines += gate_table(played[REAL], len(played[REAL]) or 1)
     fresh = {name: {d: v for d, v in picks.items() if d >= OUT_OF_SAMPLE}
              for name, picks in played.items()}
     lines += ["", f"### Only days from {OUT_OF_SAMPLE} (a fair test of every rule above)", ""]

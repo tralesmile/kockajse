@@ -43,5 +43,6 @@ assert "safe_110" in bot.CLOSING_TIERS[1] and "safe_110" in bot.SHADOW_LEGS_CLV
 # Weak-day warning: only for a single below the config threshold.
 assert "Weaker day" in bot.weak_day_line({"legs": [{}], "win_prob": 0.79})
 assert bot.weak_day_line({"legs": [{}], "win_prob": 0.90}) == ""
+assert "most days reach 90%" in bot.weak_day_line({"legs": [{}], "win_prob": 0.89})
 assert bot.weak_day_line({"legs": [{}, {}], "win_prob": 0.38}) == ""
 print("safe single tests passed")

@@ -26,6 +26,19 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | real rule, floor 1.02 | 39 of 45 | 37 | 94.9% | 93.9% | -2.5% | 29 | 28 v 27 |
 | real rule, floor 1.10 | 43 of 45 | 32 | 74.4% | 86.8% | -18.2% | 39 | 30 v 38 |
 
+## Betting only on strong days
+
+The real rule's pick, skipped when its chance is under the gate. Days skipped are days without a bet. With only a few losses the won share is largely luck: the mean claimed chance is the better guide to what a gate buys.
+
+| Bet only when the chance is at least | Days with a bet | Share of days | Won | Win rate | Mean claimed chance | Return after tax per bet |
+|---|---|---|---|---|---|---|
+| any (today's rule) | 43 | 100% | 40 | 93.0% | 90.8% | -1.8% |
+| 85% | 42 | 98% | 40 | 95.2% | 91.1% | +0.5% |
+| 88% | 39 | 91% | 38 | 97.4% | 91.4% | +2.6% |
+| 90% | 35 | 81% | 34 | 97.1% | 91.7% | +2.2% |
+| 92% | 12 | 28% | 12 | 100.0% | 92.8% | +4.6% |
+| 93% | 4 | 9% | 4 | 100.0% | 93.8% | +4.5% |
+
 ### Only days from 2026-12-17 (a fair test of every rule above)
 
 | Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax | Days with another bet than the real rule | Wins there: rule v real |

@@ -88,3 +88,8 @@ check("tiered rule falls back to the chance when nothing is that short", short["
 check("price table lists the settled band", "| 1.07 to under 1.12 | 1 |" in "\n".join(
     fr.price_table(fr.settled_favourites(pools, known, {}))))
 check("report has the fair-test section", "a fair test" in text)
+gates = fr.gate_table(played[fr.REAL], 1)
+check("gate table counts the day for any chance", "| any (today's rule) | 1 | 100% | 1 |" in "\n".join(gates))
+check("a gate above the pick's chance leaves no bet", "| 93% |" in gates[-1])
+check("report has the gate table", "Betting only on strong days" in text)
+

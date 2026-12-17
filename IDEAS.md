@@ -4,6 +4,17 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 17 Dec evening review (impact/confidence/effort)
+- DROPPED (tested on 9,681 games): ESPN BPI as a second opinion (unconventional, ensemble; 3/3/2). bpi_study.py, data/study/bpi.md. College: BPI alone nearly matches the price (log loss 0.3907 v 0.3843) and favourites it rates 10+ points under an 85%+ price won 83% v 89% priced, but the gain appears only in 2024 (fixed blends -15 to +0 in 2025-26, fitted model -8.9 +- 7.8 x0.0001) and no rule moves the daily single (402 price only, 398-403 with BPI, 434 days). NBA: nothing. Do not repeat without a new season.
+- BUILT, live: weak-day warning moved from 85% to 90% (selective betting; 3/4/1). College 2024-26: 90%+ days won 94.5% (309), weaker ones 88% (125). The pick itself is unchanged.
+- BUILT, live: "betting only on strong days" table in data/fav_replay.md (measurement; 2/4/1).
+- NEW (owner's choice): send no ticket under 90% instead of only warning (about 29% fewer betting days in the college replay).
+- NEW: November college favourites of 80-90% won 2.4 points under the power chance over three seasons (every later month above it): before Nov 2027, test proportional-only for November (maths, seasonality; 2/3/1).
+- NEW (unconventional, ensemble): BPI as a tie-break only among candidates within 0.5 point of the best chance (1/2/2); likely too small to measure.
+- NEW: Bart Torvik's ratings as a rating source independent of ESPN (data; 2/2/3): needs a reachable history file.
+- NEW (unconventional, prediction markets/tournaments): score each chance method with a running Brier "league table" on the replay and weight the blend by it (2/2/2); wait for 2,000 favourites.
+- NEW: same BPI fetch for college football bowls and NFL before adding them to the pool (data; 1/2/2).
+
 ## 17 Dec review (impact/confidence/effort)
 - BUILT, live: favourite replay (measurement; unconventional, from forecasting tournaments and quant research: score the whole universe, not only what you traded; 4/5/3). fav_replay.py + workflow "Favourite replay" (daily): every priced favourite settled free from ESPN (data/results_all.csv, 0 disagreements with 434 logged results), daily single replayed with 17 ranking rules (data/fav_replay.md). First read: real rule 40 of 43 days (93.0%); none of the other rules beats it on differing days (floor 1.02: 28 v 27).
 - MEASURING in the replay (fair test from 17 Dec): home favourites only; prices 1.07 or shorter first; sharp-priced matches only; floor 1.02. Switch only after about 20 differing days with a clear lead.

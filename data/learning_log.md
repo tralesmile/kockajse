@@ -1745,3 +1745,18 @@ Ideas considered (10): favourite replay (built), home favourites / short price f
 Built: fav_replay.py, workflow "Favourite replay" (daily 11:43 UTC), data/results_all.csv, data/fav_replay.md, IMPROVING.md step, tests/test_fav_replay.py; all tests pass. No preview run (picking is unchanged).
 LEADERS: win rate: banker / real safe single (replay 93.0%; live 5 of 7); floor 1.02 94.9% in replay but equal where it differs. Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: the "Only days from 2026-12-17" table; the 80-90% band as it grows; add totals and handicaps to the replay. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-17 (evening review): ESPN BPI tested and dropped; weak-day warning moved to 90%
+
+Measured:
+- Since the morning nothing new settled (ticket 70, Al-Hilal 1.05, open). Real safe singles 10-16 Dec: 5 of 7; the two losses (63, 67) were below-85% days, with no research to show they were foreseeable. AI v no-AI: no AI days since 1 Dec, prompts unchanged.
+- NEW DATA (bpi_study.py, workflow "BPI study"): ESPN's pre-game projection for 9,681 of the study's favourites (NCAAB 8,140, NBA 1,541). College: BPI alone log loss 0.3907 v price 0.3843; where BPI is 10+ points under an 85%+ price favourites won 83% v 89% priced (n=102, same sign all three seasons). But out of season it does not hold: fixed blends 0.1-0.5 gain only in 2024, fitted model -8.9 +- 7.8 x0.0001; daily single on 434 days 402 (price), 398 (quarter), 403 (half), 400 (veto 10+), 403 (fit). NBA: no gain. Dropped.
+- Selective betting on the same college days (price+spread chance): all 434 days won 92.6%; 90%+ (309 days) 94.5%; under 90% (125) 88%; 93%+ (74) 94.6%. Live replay: 90%+ 34 of 35, but a lucky sample (claimed 91.7%).
+- College calibration by month, 80-90% (2024-26): November won 2.4 points under the power chance, December to March at or above it; matches this autumn's live shortfall. Recorded in IDEAS for next November.
+Researched: github.com/chrismcguirk07/cbb-betting-model (reports BPI agreement lifting spread results against OPENING lines; no moneylines): at closing moneylines we find no reliable gain. Searches on selective prediction/abstention in sports betting (nothing sports-specific), Bart Torvik data (sportsdataverse wrappers; new idea), free LLM APIs with search (would need the owner's new key; AI has shown no measured value, not pursued).
+Ideas considered (9): BPI second opinion (tested, dropped), weak-day line at 90% (built), gate table in replay (built), stand down under 90% (owner's choice), November proportional (new), BPI tie-break (unconventional, new), Torvik ratings (new), Brier-weighted method blend (unconventional, forecasting tournaments, new), BPI for NFL/college football (new). Scores in IDEAS.md.
+Built: bpi_study.py + workflow, tests/test_bpi_study.py; "Betting only on strong days" table in fav_replay.py; config real_ticket.weak_day_below 0.85 -> 0.90 and new warning text. No preview run (picking is unchanged).
+LEADERS: win rate: banker / real safe single (replay 93.0%; live 5 of 7); betting only 90%+ days is the best measured way up (94.5% v 92.6% on college history). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: warned v unwarned days in the replay table; the "Only days from 2026-12-17" table. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
