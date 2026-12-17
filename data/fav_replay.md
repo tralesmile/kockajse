@@ -55,7 +55,7 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | 1.00 to under 1.07 | 130 | 95.4% | 93.7% | -1.8% |
 | 1.07 to under 1.12 | 110 | 81.8% | 88.3% | -11.8% |
 | 1.12 to under 1.18 | 163 | 79.1% | 84.3% | -11.3% |
-| 1.18 to under 1.25 | 166 | 78.3% | 79.3% | -7.5% |
+| 1.18 to under 1.25 | 167 | 78.4% | 79.3% | -7.4% |
 | 1.25 to under 1.60 | 322 | 72.4% | 73.7% | -8.8% |
 
 ## Are the chances right? Every settled favourite
@@ -64,8 +64,8 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 892 | 79.1% | -2.2 (-1.7) | -3.2 (-2.6) | -0.7 (-0.5) | -0.3 (-0.2) |
-| 70%-80% | 424 | 73.6% | -1.1 (-0.5) | -1.7 (-0.8) | +0.1 (+0.1) | +0.5 (+0.2) |
+| all favourites 70%+ | 893 | 79.2% | -2.2 (-1.7) | -3.2 (-2.5) | -0.7 (-0.5) | -0.3 (-0.2) |
+| 70%-80% | 425 | 73.6% | -1.1 (-0.5) | -1.6 (-0.8) | +0.2 (+0.1) | +0.5 (+0.2) |
 | 80%-85% | 179 | 77.1% | -5.5 (-1.9) | -6.5 (-2.4) | -4.1 (-1.4) | -3.6 (-1.2) |
 | 85%-90% | 142 | 83.1% | -4.2 (-1.5) | -5.6 (-2.1) | -2.5 (-0.9) | -2.0 (-0.7) |
 | 90%-101% | 147 | 93.9% | +0.4 (+0.2) | -1.1 (-0.6) | +2.7 (+1.2) | +3.1 (+1.3) |
