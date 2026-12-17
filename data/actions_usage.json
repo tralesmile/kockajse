@@ -1,14 +1,15 @@
 {
-  "measured": "2026-12-17T09:06:07+00:00",
+  "measured": "2026-12-17T09:42:31+00:00",
   "private": false,
   "cycle_start": "2026-12-01",
-  "minutes": 16553,
-  "closing_today": 255,
+  "minutes": 16593,
+  "closing_today": 292,
   "day": "2026-12-17",
   "per_workflow": {
-    "Closing prices": 16168,
+    "Closing prices": 16205,
+    "Email bot updates": 18,
+    "Favourite replay": 2,
     "Daily ticket": 314,
-    "Email bot updates": 17,
     "Favourite study": 17,
     "ESPN results check": 5,
     "Historical backtest": 32
