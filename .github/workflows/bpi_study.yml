@@ -1,0 +1,29 @@
+name: BPI study
+
+# Fetches ESPN's pre-game projection (BPI) for the favourites of data/study and tests it on top
+# of the price (bpi_study.py). No Odds API or Gemini requests. Started by hand by the review.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect and report
+        run: |
+          python bpi_study.py
+          git config user.name "betting-bot"
+          git config user.email "betting-bot@users.noreply.github.com"
+          git add data/study
+          git diff --cached --quiet && exit 0
+          git commit -q -m "BPI study"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 10; done
+          exit 1
