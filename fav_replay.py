@@ -175,6 +175,21 @@ def _handball_plain(c):
     return bot.calibrated_prob(c)
 
 
+def _haircut(c, cut=0.03):
+    """Calibrated chance, minus 3 points for football and tennis, where the replay's 80%+
+    favourites won 4.7 and 16.7 points under it (small samples: a lead, not proof)."""
+    p = bot.calibrated_prob(c)
+    if p and c["sport_key"].startswith(("soccer", "tennis")):
+        return p - cut
+    return p
+
+
+def _not_november_college(c):
+    """College basketball favourites won 2.4 points under their power chance in November
+    over 2024-26 (17 Dec evening study); every other sport stays in."""
+    return not (c["sport_key"] == "basketball_ncaab" and str(c.get("start", ""))[5:7] == "11")
+
+
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
 RULES = {
@@ -197,6 +212,12 @@ RULES = {
                                     or bot.calibrated_prob(c), 1.05, None),
     "only matches the sharp bookmaker prices": (bot.calibrated_prob, 1.05,
                                                 lambda c: c.get("sharp") is not None),
+    "football and tennis chance cut by 3 points": (_haircut, 1.05, None),
+    "tennis left out": (bot.calibrated_prob, 1.05, lambda c: not c["sport_key"].startswith("tennis")),
+    "football left out": (bot.calibrated_prob, 1.05, lambda c: not c["sport_key"].startswith("soccer")),
+    "basketball only (college and NBA)": (bot.calibrated_prob, 1.05,
+                                          lambda c: c["sport_key"].startswith("basketball")),
+    "no college basketball in November": (bot.calibrated_prob, 1.05, _not_november_college),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }

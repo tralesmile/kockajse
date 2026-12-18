@@ -93,3 +93,13 @@ check("gate table counts the day for any chance", "| any (today's rule) | 1 | 10
 check("a gate above the pick's chance leaves no bet", "| 93% |" in gates[-1])
 check("report has the gate table", "Betting only on strong days" in text)
 
+
+# 18 Dec 2026: sport filters and the haircut rule
+for name in ("tennis left out", "football left out", "basketball only (college and NBA)",
+             "no college basketball in November", "football and tennis chance cut by 3 points"):
+    check(f"rule exists: {name}", name in fr.RULES)
+soccer = dict(pools[0][1][0], sport_key="soccer_epl")
+check("football haircut takes 3 points", abs(fr._haircut(soccer) - (fr.bot.calibrated_prob(soccer) - 0.03)) < 1e-9)
+nov = dict(pools[0][1][0], sport_key="basketball_ncaab", start="2026-11-20T00:00:00Z")
+check("November college basketball is filtered", fr._not_november_college(nov) is False)
+check("December college basketball stays", fr._not_november_college(dict(nov, start="2026-12-01T00:00:00Z")) is True)

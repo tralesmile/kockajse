@@ -4,6 +4,12 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 18 Dec review (impact/confidence/effort)
+- BUILT in the replay (no live change): football+tennis 3-point haircut (2/2/1), tennis left out (1/2/1), football left out (2/2/1), basketball only (2/2/1), no college basketball in November (2/2/1). Result on 46 days: all within noise of the real rule (7v7, 1v1, 10v9, 11v10); the November rule is worse (10 v 13), DROPPED. Judge the rest on the "Only days from 2026-12-17" table once about 20 differing days exist.
+- NEW (maths): Shin de-vig as a replay rule; needs the opposing price in the candidate (2/2/3).
+- NEW (unconventional, selective prediction): conformal-style abstention using per-sport calibration residuals instead of a fixed 90% gate (2/2/3).
+- WATCH: Walsh and Joshi 2024 (calibration over accuracy for model selection) agrees with the current design.
+
 ## 17 Dec evening review (impact/confidence/effort)
 - DROPPED (tested on 9,681 games): ESPN BPI as a second opinion (unconventional, ensemble; 3/3/2). bpi_study.py, data/study/bpi.md. College: BPI alone nearly matches the price (log loss 0.3907 v 0.3843) and favourites it rates 10+ points under an 85%+ price won 83% v 89% priced, but the gain appears only in 2024 (fixed blends -15 to +0 in 2025-26, fitted model -8.9 +- 7.8 x0.0001) and no rule moves the daily single (402 price only, 398-403 with BPI, 434 days). NBA: nothing. Do not repeat without a new season.
 - BUILT, live: weak-day warning moved from 85% to 90% (selective betting; 3/4/1). College 2024-26: 90%+ days won 94.5% (309), weaker ones 88% (125). The pick itself is unchanged.

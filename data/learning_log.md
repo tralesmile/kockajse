@@ -1760,3 +1760,16 @@ Built: bpi_study.py + workflow, tests/test_bpi_study.py; "Betting only on strong
 LEADERS: win rate: banker / real safe single (replay 93.0%; live 5 of 7); betting only 90%+ days is the best measured way up (94.5% v 92.6% on college history). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: warned v unwarned days in the replay table; the "Only days from 2026-12-17" table. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
 
+
+
+## 2026-12-18 (review): five more rules in the favourite replay; nothing to switch
+
+Measured:
+- Ticket 70 won (Al-Hilal 1.05); real safe singles since 10 Dec 6 of 8, both losses on sub-85% days. No lost pick to re-read. AI v no-AI: still no AI days (search quota), prompts unchanged.
+- Replay now 46 days (44 settled): real rule 41/44 (93.2%, -1.7% after tax).
+- NEW rules, days where they pick differently, wins rule v real: football and tennis chance cut 3 points 7 v 7; tennis left out 1 v 1; football left out 10 v 9; basketball only 11 v 10; no college basketball in November 10 v 13 (worse: the November shortfall does not show in the daily single). None separates from the real rule (needs ~20 differing days with a clear lead).
+Researched: Walsh and Joshi, "Machine learning for sports betting: accuracy or calibration?" (2024): choosing models on calibration, not accuracy, gives higher return, the approach the bot already uses; open-source projects found (georgedouzas/sports-betting, nfl-predictions, mlb-kalshi-bot) are value-model/ROI projects with no heavy-favourite selective-betting angle to borrow. Search was thin.
+Ideas considered (8): sport haircut, tennis out, football out, basketball only, no-November college basketball (all built as replay rules); Shin de-vig rule (needs the opposing price in the candidate, new); live isotonic recalibration of 80-90% (watch); stand-down under 90% (owner's choice, unchanged). Scores in IDEAS.md.
+Built: five replay rules + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: banker / real safe single (replay 93.2%; live 6 of 8); basketball-only and football-left-out show 95.5-95.6% but differ on 10-11 days only (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: the five new rules in the "Only days from 2026-12-17" table; add them to a shadow only after 20 differing days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
