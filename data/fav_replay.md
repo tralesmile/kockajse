@@ -28,7 +28,7 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | football left out | 45 of 46 | 43 | 95.6% | 90.2% | +1.1% | 10 | 10 v 9 |
 | basketball only (college and NBA) | 44 of 46 | 42 | 95.5% | 89.9% | +1.1% | 11 | 11 v 10 |
 | no college basketball in November | 41 of 46 | 35 | 85.4% | 89.6% | -8.7% | 13 | 10 v 13 |
-| real rule, floor 1.02 | 39 of 46 | 37 | 94.9% | 93.9% | -2.5% | 29 | 28 v 27 |
+| real rule, floor 1.02 | 40 of 46 | 38 | 95.0% | 94.0% | -2.3% | 30 | 29 v 28 |
 | real rule, floor 1.10 | 43 of 46 | 32 | 74.4% | 86.8% | -18.2% | 39 | 30 v 38 |
 
 ## Betting only on strong days
@@ -68,18 +68,18 @@ The real rule's pick, skipped when its chance is under the gate. Days skipped ar
 | football left out | 1 of 2 | 1 | 100.0% | 84.7% | +11.0% | 1 | 1 v 1 |
 | basketball only (college and NBA) | 1 of 2 | 1 | 100.0% | 84.7% | +11.0% | 1 | 1 v 1 |
 | no college basketball in November | 1 of 2 | 1 | 100.0% | 94.5% | +4.2% | 0 | - |
-| real rule, floor 1.02 | 0 | - | - | - | - | - | - |
+| real rule, floor 1.02 | 1 of 2 | 1 | 100.0% | 95.6% | +2.6% | 1 | 1 v 1 |
 | real rule, floor 1.10 | 0 | - | - | - | - | - | - |
 
 ## Every settled favourite by average price
 
 | Average price | Matches | Won | Calibrated chance | Return after tax |
 |---|---|---|---|---|
-| 1.00 to under 1.07 | 131 | 95.4% | 93.8% | -1.8% |
+| 1.00 to under 1.07 | 135 | 95.6% | 93.8% | -1.7% |
 | 1.07 to under 1.12 | 110 | 81.8% | 88.3% | -11.8% |
 | 1.12 to under 1.18 | 166 | 79.5% | 84.3% | -10.9% |
-| 1.18 to under 1.25 | 168 | 78.6% | 79.3% | -7.2% |
-| 1.25 to under 1.60 | 325 | 72.6% | 73.7% | -8.4% |
+| 1.18 to under 1.25 | 171 | 78.9% | 79.3% | -6.8% |
+| 1.25 to under 1.60 | 326 | 72.7% | 73.7% | -8.3% |
 
 ## Are the chances right? Every settled favourite
 
@@ -87,13 +87,13 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 901 | 79.4% | -2.0 (-1.6) | -3.0 (-2.4) | -0.5 (-0.4) | -0.1 (-0.1) |
-| 70%-80% | 428 | 73.8% | -0.9 (-0.4) | -1.5 (-0.7) | +0.4 (+0.2) | +0.7 (+0.3) |
-| 80%-85% | 182 | 77.5% | -5.1 (-1.8) | -6.2 (-2.3) | -3.7 (-1.3) | -3.2 (-1.1) |
+| all favourites 70%+ | 909 | 79.5% | -1.9 (-1.5) | -2.8 (-2.3) | -0.4 (-0.3) | +0.1 (+0.0) |
+| 70%-80% | 431 | 74.0% | -0.7 (-0.3) | -1.3 (-0.6) | +0.5 (+0.2) | +0.9 (+0.4) |
+| 80%-85% | 183 | 77.6% | -5.0 (-1.8) | -6.0 (-2.2) | -3.6 (-1.2) | -3.0 (-1.0) |
 | 85%-90% | 143 | 83.2% | -4.1 (-1.5) | -5.4 (-2.1) | -2.4 (-0.8) | -1.9 (-0.6) |
-| 90%-101% | 148 | 93.9% | +0.5 (+0.2) | -1.1 (-0.6) | +2.7 (+1.2) | +3.2 (+1.3) |
-| basketball_ncaab, 80%+ | 324 | 85.2% | -3.2 (-1.8) | -4.8 (-2.9) | -1.6 (-0.9) | -1.3 (-0.7) |
+| 90%-101% | 152 | 94.1% | +0.6 (+0.3) | -1.0 (-0.6) | +2.8 (+1.2) | +3.3 (+1.4) |
+| basketball_ncaab, 80%+ | 326 | 85.3% | -3.2 (-1.8) | -4.8 (-2.9) | -1.6 (-0.9) | -1.2 (-0.7) |
 | basketball_nba, 80%+ | 38 | 86.8% | +2.5 (+0.4) | +0.5 (+0.1) | +2.5 (+0.4) | +3.2 (+0.5) |
-| soccer, 80%+ | 90 | 81.1% | -4.7 (-1.3) | -4.7 (-1.3) | -1.7 (-0.4) | -0.8 (-0.2) |
+| soccer, 80%+ | 93 | 81.7% | -4.2 (-1.2) | -4.2 (-1.2) | -1.3 (-0.3) | -0.3 (-0.1) |
 | handball, 80%+ | 8 | 87.5% | +0.7 (+0.1) | +0.7 (+0.1) | +7.0 (+0.5) | +5.1 (+0.4) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
