@@ -1,19 +1,26 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "slots": [
     {
-      "id": "soccer_spain_copa_del_rey@2026-12-17T18:00:00Z",
-      "sport_key": "soccer_spain_copa_del_rey",
-      "first": "2026-12-17T18:00:00Z",
-      "last": "2026-12-17T18:00:00Z",
+      "id": "soccer_france_coupe_de_france@2026-12-18T17:00:00Z",
+      "sport_key": "soccer_france_coupe_de_france",
+      "first": "2026-12-18T17:00:00Z",
+      "last": "2026-12-18T17:00:00Z",
+      "events": 3
+    },
+    {
+      "id": "soccer_germany_bundesliga2@2026-12-18T17:30:00Z",
+      "sport_key": "soccer_germany_bundesliga2",
+      "first": "2026-12-18T17:30:00Z",
+      "last": "2026-12-18T17:30:00Z",
       "events": 2
     },
     {
-      "id": "basketball_ncaab@2026-12-18T02:00:00Z",
+      "id": "basketball_ncaab@2026-12-18T23:30:00Z",
       "sport_key": "basketball_ncaab",
-      "first": "2026-12-18T02:00:00Z",
-      "last": "2026-12-18T02:30:00Z",
-      "events": 4
+      "first": "2026-12-18T23:30:00Z",
+      "last": "2026-12-19T00:00:00Z",
+      "events": 11
     }
   ]
 }
