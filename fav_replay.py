@@ -280,6 +280,63 @@ def gate_table(picks, days):
     return lines
 
 
+def favourites_by_day(pools, results, logged, floor=0.70):
+    """[(day, candidate, won)] like settled_favourites, in day order, with the first day seen."""
+    seen, out = set(), []
+    for day, pool in pools:
+        for c in pool:
+            key = (c["event_id"], c["sel"])
+            if key in seen or (bot.calibrated_prob(c) or 0) < floor:
+                continue
+            seen.add(key)
+            won = settle(c, results, logged)
+            if won is not None:
+                out.append((day, c, won))
+    return out
+
+
+def sport_group(c):
+    k = c["sport_key"]
+    return k.split("_")[0] if not k.startswith("basketball") else k
+
+
+WALK_MIN = 30
+WALK_Z = (None, 2.0, 1.5, 1.0)
+
+
+def walkforward_table(picks, fav_rows):
+    """Learned abstention (selective prediction): on each day, look only at favourites of 70%+
+    in the pick's sport group that were played on EARLIER days; when they won clearly less than
+    claimed (z below minus the cut, at least WALK_MIN of them) the day goes without a bet."""
+    tax = bot.CONFIG["tax_rate"]
+    lines = ["| Skip a day when its sport's earlier favourites fell short by z | Days with a bet "
+             "| Won | Win rate | Mean claimed chance | Return after tax per bet |",
+             "|---|---|---|---|---|---|"]
+    for cut in WALK_Z:
+        part = []
+        for day, (c, won) in sorted(picks.items()):
+            g = sport_group(c)
+            prior = [(r, w) for d, r, w in fav_rows if d < day and sport_group(r) == g]
+            skip = False
+            if cut is not None and len(prior) >= WALK_MIN:
+                ps = [bot.calibrated_prob(r) for r, _ in prior]
+                var = sum(p * (1 - p) for p in ps)
+                z = (sum(w for _, w in prior) - sum(ps)) / var ** 0.5 if var else 0
+                skip = z < -cut
+            if not skip:
+                part.append((c, won))
+        n = len(part)
+        label = "never (today's rule)" if cut is None else f"{-cut:g}"
+        if not n:
+            lines.append(f"| {label} | 0 | - | - | - | - |")
+            continue
+        wins = sum(w for _, w in part)
+        claimed = sum(bot.calibrated_prob(c) for c, _ in part) / n
+        ret = sum(((1 + (c["odds"] - 1) * (1 - tax)) if w else 0) - 1 for c, w in part) / n
+        lines.append(f"| {label} | {n} | {wins} | {wins / n:.1%} | {claimed:.1%} | {ret:+.1%} |")
+    return lines
+
+
 def rule_table(played, days):
     tax = bot.CONFIG["tax_rate"]
     lines = ["| Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax "
@@ -388,6 +445,11 @@ def report(pools, results, logged, errors=()):
               "are days without a bet. With only a few losses the won share is largely luck: the "
               "mean claimed chance is the better guide to what a gate buys.", ""]
     lines += gate_table(played[REAL], len(played[REAL]) or 1)
+    lines += ["", "## Learned abstention (walk-forward)", "",
+              "The real rule's pick, skipped when favourites of 70%+ in the same sport group on "
+              "earlier days won clearly less than claimed (needs 30 of them). No day looks at "
+              "its own or later results.", ""]
+    lines += walkforward_table(played[REAL], favourites_by_day(pools, results, logged))
     fresh = {name: {d: v for d, v in picks.items() if d >= OUT_OF_SAMPLE}
              for name, picks in played.items()}
     lines += ["", f"### Only days from {OUT_OF_SAMPLE} (a fair test of every rule above)", ""]

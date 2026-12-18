@@ -44,6 +44,17 @@ The real rule's pick, skipped when its chance is under the gate. Days skipped ar
 | 92% | 13 | 30% | 13 | 100.0% | 92.9% | +4.6% |
 | 93% | 5 | 11% | 5 | 100.0% | 93.9% | +4.4% |
 
+## Learned abstention (walk-forward)
+
+The real rule's pick, skipped when favourites of 70%+ in the same sport group on earlier days won clearly less than claimed (needs 30 of them). No day looks at its own or later results.
+
+| Skip a day when its sport's earlier favourites fell short by z | Days with a bet | Won | Win rate | Mean claimed chance | Return after tax per bet |
+|---|---|---|---|---|---|
+| never (today's rule) | 44 | 41 | 93.2% | 90.9% | -1.7% |
+| -2 | 27 | 25 | 92.6% | 91.2% | -2.4% |
+| -1.5 | 23 | 22 | 95.7% | 91.7% | +0.9% |
+| -1 | 22 | 21 | 95.5% | 91.7% | +0.7% |
+
 ### Only days from 2026-12-17 (a fair test of every rule above)
 
 | Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax | Days with another bet than the real rule | Wins there: rule v real |

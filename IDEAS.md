@@ -4,6 +4,12 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 18 Dec evening review (impact/confidence/effort)
+- BUILT in the replay (no live change): learned abstention, walk-forward (selective prediction / conformal-style; unconventional; 2/2/2). A day is skipped when 70%+ favourites of the pick's sport group on EARLIER days won clearly less than claimed (z cut 2, 1.5, 1). 44 days: never 41/44 (93.2%); cut 2: 25/27 (92.6%); cut 1.5: 22/23 (95.7%); cut 1: 21/22 (95.5%). It halves the betting days for about 2 points; no better than the plain 90% gate. LEAD only, re-read at about 100 days.
+- NEW (maths): replace the sport-group split with a per-sport isotonic fit, walk-forward (2/2/3).
+- NEW (unconventional, finance): Kelly-style "confidence x price" ranking: the pick with the best lower confidence bound of win rate in its price band, not the point chance (2/2/2).
+- NEW (data): NHL/NFL/MMA heavy favourites after 1 Jan (unchanged).
+
 ## 18 Dec review (impact/confidence/effort)
 - BUILT in the replay (no live change): football+tennis 3-point haircut (2/2/1), tennis left out (1/2/1), football left out (2/2/1), basketball only (2/2/1), no college basketball in November (2/2/1). Result on 46 days: all within noise of the real rule (7v7, 1v1, 10v9, 11v10); the November rule is worse (10 v 13), DROPPED. Judge the rest on the "Only days from 2026-12-17" table once about 20 differing days exist.
 - NEW (maths): Shin de-vig as a replay rule; needs the opposing price in the candidate (2/2/3).

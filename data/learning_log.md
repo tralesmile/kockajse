@@ -1773,3 +1773,15 @@ Ideas considered (8): sport haircut, tennis out, football out, basketball only, 
 Built: five replay rules + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: banker / real safe single (replay 93.2%; live 6 of 8); basketball-only and football-left-out show 95.5-95.6% but differ on 10-11 days only (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: the five new rules in the "Only days from 2026-12-17" table; add them to a shadow only after 20 differing days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-18 (evening review): learned abstention added to the favourite replay
+
+Measured:
+- Nothing new settled since the morning (repository unchanged: ticket 70 won, real safe singles since 10 Dec 6 of 8; no lost pick to re-read). AI v no-AI: still no AI days (search quota), prompts unchanged. Odds credits and Actions minutes were fine this morning.
+- NEW table in data/fav_replay.md: walk-forward abstention. Skipping days when the pick's sport group had underperformed its claimed chance on earlier days: never 41/44 (93.2%, -1.7% after tax); z cut -2: 25/27 (92.6%); -1.5: 22/23 (95.7%, +0.9%); -1: 21/22 (95.5%, +0.7%). It removes 40-50% of the days for about 2 points: the same trade as the 90% gate, not better.
+Researched: selective classification / conformal abstention (the idea in IDEAS since the morning); earlier-review sources unchanged. Search was not repeated: nothing new settled to test.
+Ideas considered (4 new, 8 with the morning's): walk-forward abstention (built), per-sport isotonic fit, lower-confidence-bound price-band ranking (unconventional, finance), NHL/NFL/MMA after 1 Jan. Scores in IDEAS.md.
+Built: fav_replay.favourites_by_day, walkforward_table and a report section, plus tests. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: banker / real safe single (replay 93.2%; live 6 of 8); abstention rules show 95.5-95.7% on 22-23 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: the walk-forward table at about 100 days; the five sport rules in the "Only days from 2026-12-17" table. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.

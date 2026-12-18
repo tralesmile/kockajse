@@ -103,3 +103,14 @@ check("football haircut takes 3 points", abs(fr._haircut(soccer) - (fr.bot.calib
 nov = dict(pools[0][1][0], sport_key="basketball_ncaab", start="2026-11-20T00:00:00Z")
 check("November college basketball is filtered", fr._not_november_college(nov) is False)
 check("December college basketball stays", fr._not_november_college(dict(nov, start="2026-12-01T00:00:00Z")) is True)
+
+
+# 18 Dec evening: learned abstention
+rows_wf = [(f"2026-11-{i:02d}", dict(pools[0][1][0], sport_key="soccer_epl"), False) for i in range(1, 31)]
+day_pick = {"2026-12-01": (dict(pools[0][1][0], sport_key="soccer_epl"), True)}
+wf = "\n".join(fr.walkforward_table(day_pick, rows_wf))
+check("walk-forward: today's rule bets", "| never (today's rule) | 1 | 1 |" in wf)
+check("walk-forward: a losing sport history skips the day", "| -1 | 0 | - |" in wf)
+check("walk-forward: too little history never skips",
+      "| -1 | 1 | 1 |" in "\n".join(fr.walkforward_table(day_pick, rows_wf[:5])))
+check("walk-forward: report section", "Learned abstention" in text)
