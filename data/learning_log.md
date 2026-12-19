@@ -1799,3 +1799,16 @@ Ideas considered (8): disagreement penalty (built, replay), bookmaker-count filt
 Built: one replay rule + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: banker / real safe single (replay 93.3%; live 7 of 9); gated days (90%+) show 97% on 36 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: disagreement rule once about 20 differing days exist; walk-forward table at about 100 days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-19 (evening review): lower-confidence-bound and median-source rules tried in the favourite replay
+
+Measured:
+- Nothing new settled since the morning (ticket 71 won, ticket 72 Hampton 1.05 open); real safe singles since 10 Dec 7 of 9, both losses on sub-85% days, no research to show they were foreseeable. AI v no-AI: still no AI days (search quota), prompts unchanged. Odds credits 953 with 12 days left (fine).
+- Replay, 47 days (45 settled): real rule 42/45 (93.3%, -1.5% after tax).
+- NEW rule "lower confidence bound" (chance minus one standard error over the number of bookmakers pricing the match; finance/Kelly-style): 43/46 (93.5%), differs on 13 days, wins there 12 v 12. NEW rule "median of the sources' chances": 42/45, differs on 3 days, 3 v 3. Neither separates from the real rule.
+Researched: no new search (nothing new settled; the morning's sources stand).
+Ideas considered (4): lower bound (built, replay), median of sources (built, replay), per-sport isotonic fit, Shin de-vig (backlog). Scores in IDEAS.md.
+Built: two replay rules + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: banker / real safe single (replay 93.3%; live 7 of 9); gated days (90%+) 97% on 36 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: lower bound at about 20 differing days (now 13, tied); walk-forward table at about 100 days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.

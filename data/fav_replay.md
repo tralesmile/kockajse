@@ -29,6 +29,8 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | basketball only (college and NBA) | 45 of 47 | 43 | 95.6% | 89.9% | +1.2% | 11 | 11 v 10 |
 | no college basketball in November | 42 of 47 | 36 | 85.7% | 89.6% | -8.4% | 13 | 10 v 13 |
 | chance minus half the source disagreement | 44 of 47 | 41 | 93.2% | 88.8% | -1.7% | 2 | 2 v 2 |
+| lower confidence bound (chance minus one standard error over the bookmakers) | 46 of 47 | 43 | 93.5% | 82.3% | -0.7% | 13 | 12 v 12 |
+| median of the sources' chances | 45 of 47 | 42 | 93.3% | 90.2% | -1.5% | 3 | 3 v 3 |
 | real rule, floor 1.02 | 41 of 47 | 39 | 95.1% | 94.0% | -2.2% | 31 | 30 v 29 |
 | real rule, floor 1.10 | 45 of 47 | 34 | 75.6% | 86.9% | -17.0% | 41 | 32 v 40 |
 
@@ -81,6 +83,8 @@ The real rule's pick, skipped when favourites of 70%+ in the same sport group on
 | basketball only (college and NBA) | 2 of 3 | 2 | 100.0% | 87.2% | +8.5% | 1 | 1 v 1 |
 | no college basketball in November | 2 of 3 | 2 | 100.0% | 92.1% | +5.1% | 0 | - |
 | chance minus half the source disagreement | 2 of 3 | 2 | 100.0% | 89.8% | +5.1% | 0 | - |
+| lower confidence bound (chance minus one standard error over the bookmakers) | 2 of 3 | 2 | 100.0% | 84.5% | +6.8% | 1 | 1 v 1 |
+| median of the sources' chances | 2 of 3 | 2 | 100.0% | 91.1% | +5.1% | 0 | - |
 | real rule, floor 1.02 | 2 of 3 | 2 | 100.0% | 95.5% | +2.1% | 2 | 2 v 2 |
 | real rule, floor 1.10 | 2 of 3 | 2 | 100.0% | 89.1% | +9.4% | 2 | 2 v 2 |
 

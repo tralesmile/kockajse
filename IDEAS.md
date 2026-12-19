@@ -4,6 +4,11 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 19 Dec evening review (impact/confidence/effort)
+- BUILT in the replay (no live change): lower confidence bound ranking (unconventional, finance/Kelly; 2/2/1): 13 differing days, 12 v 12, 93.5% v 93.3%. Re-read at about 20 differing days.
+- BUILT in the replay: median of the sources' chances (maths; 1/2/1): 3 differing days, 3 v 3.
+- Backlog unchanged: per-sport isotonic fit, Shin de-vig, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%.
+
 ## 19 Dec review (impact/confidence/effort)
 - BUILT in the replay (no live change): chance minus half the disagreement between sources (unconventional, finance risk penalty; 2/2/1). 2 differing days, 2 v 2; re-read at about 20.
 - DROPPED (tried): only matches priced by 12+ bookmakers (data; 1/2/1). 43 days: 88.4% v 93.3%, 23 v 25 on 27 differing days.

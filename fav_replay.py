@@ -199,6 +199,26 @@ def _disagreement_penalised(c):
     return bot.calibrated_prob(c) - 0.5 * (max(vals) - min(vals)) if vals else None
 
 
+def _lower_bound(c, z=1.0):
+    """Lower confidence bound (finance/Kelly style): the calibrated chance minus z standard
+    errors of an average over the bookmakers that priced the match, so a thinly priced
+    favourite is ranked below an equally likely, well priced one."""
+    p = bot.calibrated_prob(c)
+    n = max(c.get("books") or 1, 1)
+    return p - z * (p * (1 - p) / n) ** 0.5 if p else None
+
+
+def _median_source(c):
+    """Median of the sources' chances (calibrated, sharp, average, power): robust to one
+    source being off."""
+    vals = sorted(v for v in (bot.calibrated_prob(c), c.get("sharp"), c.get("consensus"),
+                              c.get("power_prob")) if v)
+    if not vals:
+        return None
+    m = len(vals) // 2
+    return vals[m] if len(vals) % 2 else (vals[m - 1] + vals[m]) / 2
+
+
 def _well_covered(c, minimum=12):
     """Matches priced by at least `minimum` bookmakers: a thin market is easier to get wrong."""
     return (c.get("books") or 0) >= minimum
@@ -233,6 +253,8 @@ RULES = {
                                           lambda c: c["sport_key"].startswith("basketball")),
     "no college basketball in November": (bot.calibrated_prob, 1.05, _not_november_college),
     "chance minus half the source disagreement": (_disagreement_penalised, 1.05, None),
+    "lower confidence bound (chance minus one standard error over the bookmakers)": (_lower_bound, 1.05, None),
+    "median of the sources' chances": (_median_source, 1.05, None),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }

@@ -120,5 +120,8 @@ check("walk-forward: report section", "Learned abstention" in text)
 check("rule exists: disagreement penalty", "chance minus half the source disagreement" in fr.RULES)
 agree = dict(pools[0][1][0], sharp=0.9, consensus=0.9, power_prob=0.9, prob=0.9)
 split = dict(agree, sharp=0.9, consensus=0.8, power_prob=0.9)
+check("rules exist: lower bound and median", "median of the sources' chances" in fr.RULES and any("lower confidence" in k for k in fr.RULES))
+_c = dict(agree); _c["books"] = 4; _d = dict(agree); _d["books"] = 40
+check("thin market ranked lower", fr._lower_bound(_c) < fr._lower_bound(_d))
 check("disputed favourite scores lower than an agreed one", fr._disagreement_penalised(split) < fr._disagreement_penalised(agree))
 check("well covered counts bookmakers", fr._well_covered(dict(books=15)) and not fr._well_covered(dict(books=5)))
