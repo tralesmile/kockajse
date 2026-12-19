@@ -1785,3 +1785,17 @@ Ideas considered (4 new, 8 with the morning's): walk-forward abstention (built),
 Built: fav_replay.favourites_by_day, walkforward_table and a report section, plus tests. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: banker / real safe single (replay 93.2%; live 6 of 8); abstention rules show 95.5-95.7% on 22-23 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: the walk-forward table at about 100 days; the five sport rules in the "Only days from 2026-12-17" table. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-19 (review): uncertainty-penalty and thin-market rules tried in the favourite replay
+
+Measured:
+- Ticket 71 won (Kansas St 1.07); real safe singles since 10 Dec 7 of 9, both losses on sub-85% days. Ticket 72 (Hampton 1.05, 91%) open. No lost pick to re-read. AI v no-AI: still no AI days (search quota), prompts unchanged.
+- Replay now 47 days (45 settled): real rule 42/45 (93.3%, -1.5% after tax).
+- NEW rule "chance minus half the source disagreement" (finance-style risk penalty: calibrated chance less half the spread of calibrated, sharp, average and power chances): 41/44, differs on 2 days, 2 v 2. No signal yet.
+- TRIED and DROPPED: "matches priced by 12+ bookmakers only": 38/43 (88.4%), differs on 27 days, wins there 23 v 25 (worse than real).
+Researched: one web search (calibration over accuracy, opticodds; Polymarket v bookmaker edge, dev.to; sports-betting toolbox): all value-model or calibration material the bot already follows; nothing new for a heavy-favourite selective strategy.
+Ideas considered (8): disagreement penalty (built, replay), bookmaker-count filter (tried, dropped), per-sport isotonic fit, lower-confidence-bound price-band ranking, Shin de-vig, NHL/NFL/MMA after 1 Jan, owner-choice stand-down under 90%, Brier-weighted blend (all backlog, unchanged). Scores in IDEAS.md.
+Built: one replay rule + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: banker / real safe single (replay 93.3%; live 7 of 9); gated days (90%+) show 97% on 36 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: disagreement rule once about 20 differing days exist; walk-forward table at about 100 days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.

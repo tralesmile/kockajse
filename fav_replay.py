@@ -190,6 +190,20 @@ def _not_november_college(c):
     return not (c["sport_key"] == "basketball_ncaab" and str(c.get("start", ""))[5:7] == "11")
 
 
+def _disagreement_penalised(c):
+    """Model-uncertainty penalty (finance: rank by value minus a risk term): the calibrated
+    chance minus half the spread between the sources' chances (calibrated, sharp, average,
+    power). A favourite every source agrees on keeps its chance, a disputed one loses."""
+    vals = [v for v in (bot.calibrated_prob(c), c.get("sharp"), c.get("consensus"),
+                        c.get("power_prob")) if v]
+    return bot.calibrated_prob(c) - 0.5 * (max(vals) - min(vals)) if vals else None
+
+
+def _well_covered(c, minimum=12):
+    """Matches priced by at least `minimum` bookmakers: a thin market is easier to get wrong."""
+    return (c.get("books") or 0) >= minimum
+
+
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
 RULES = {
@@ -218,6 +232,7 @@ RULES = {
     "basketball only (college and NBA)": (bot.calibrated_prob, 1.05,
                                           lambda c: c["sport_key"].startswith("basketball")),
     "no college basketball in November": (bot.calibrated_prob, 1.05, _not_november_college),
+    "chance minus half the source disagreement": (_disagreement_penalised, 1.05, None),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }

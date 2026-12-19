@@ -114,3 +114,11 @@ check("walk-forward: a losing sport history skips the day", "| -1 | 0 | - |" in 
 check("walk-forward: too little history never skips",
       "| -1 | 1 | 1 |" in "\n".join(fr.walkforward_table(day_pick, rows_wf[:5])))
 check("walk-forward: report section", "Learned abstention" in text)
+
+
+# 19 Dec: disagreement-penalised rule (the 12+ bookmakers rule was tried and dropped)
+check("rule exists: disagreement penalty", "chance minus half the source disagreement" in fr.RULES)
+agree = dict(pools[0][1][0], sharp=0.9, consensus=0.9, power_prob=0.9, prob=0.9)
+split = dict(agree, sharp=0.9, consensus=0.8, power_prob=0.9)
+check("disputed favourite scores lower than an agreed one", fr._disagreement_penalised(split) < fr._disagreement_penalised(agree))
+check("well covered counts bookmakers", fr._well_covered(dict(books=15)) and not fr._well_covered(dict(books=5)))

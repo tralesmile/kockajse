@@ -4,6 +4,11 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 19 Dec review (impact/confidence/effort)
+- BUILT in the replay (no live change): chance minus half the disagreement between sources (unconventional, finance risk penalty; 2/2/1). 2 differing days, 2 v 2; re-read at about 20.
+- DROPPED (tried): only matches priced by 12+ bookmakers (data; 1/2/1). 43 days: 88.4% v 93.3%, 23 v 25 on 27 differing days.
+- Backlog unchanged: per-sport isotonic fit, lower-confidence-bound ranking, Shin de-vig, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%.
+
 ## 18 Dec evening review (impact/confidence/effort)
 - BUILT in the replay (no live change): learned abstention, walk-forward (selective prediction / conformal-style; unconventional; 2/2/2). A day is skipped when 70%+ favourites of the pick's sport group on EARLIER days won clearly less than claimed (z cut 2, 1.5, 1). 44 days: never 41/44 (93.2%); cut 2: 25/27 (92.6%); cut 1.5: 22/23 (95.7%); cut 1: 21/22 (95.5%). It halves the betting days for about 2 points; no better than the plain 90% gate. LEAD only, re-read at about 100 days.
 - NEW (maths): replace the sport-group split with a per-sport isotonic fit, walk-forward (2/2/3).
