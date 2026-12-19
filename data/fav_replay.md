@@ -29,7 +29,7 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | basketball only (college and NBA) | 45 of 47 | 43 | 95.6% | 89.9% | +1.2% | 11 | 11 v 10 |
 | no college basketball in November | 42 of 47 | 36 | 85.7% | 89.6% | -8.4% | 13 | 10 v 13 |
 | chance minus half the source disagreement | 44 of 47 | 41 | 93.2% | 88.8% | -1.7% | 2 | 2 v 2 |
-| real rule, floor 1.02 | 40 of 47 | 38 | 95.0% | 94.0% | -2.3% | 30 | 29 v 28 |
+| real rule, floor 1.02 | 41 of 47 | 39 | 95.1% | 94.0% | -2.2% | 31 | 30 v 29 |
 | real rule, floor 1.10 | 45 of 47 | 34 | 75.6% | 86.9% | -17.0% | 41 | 32 v 40 |
 
 ## Betting only on strong days
@@ -81,18 +81,18 @@ The real rule's pick, skipped when favourites of 70%+ in the same sport group on
 | basketball only (college and NBA) | 2 of 3 | 2 | 100.0% | 87.2% | +8.5% | 1 | 1 v 1 |
 | no college basketball in November | 2 of 3 | 2 | 100.0% | 92.1% | +5.1% | 0 | - |
 | chance minus half the source disagreement | 2 of 3 | 2 | 100.0% | 89.8% | +5.1% | 0 | - |
-| real rule, floor 1.02 | 1 of 3 | 1 | 100.0% | 95.6% | +2.6% | 1 | 1 v 1 |
+| real rule, floor 1.02 | 2 of 3 | 2 | 100.0% | 95.5% | +2.1% | 2 | 2 v 2 |
 | real rule, floor 1.10 | 2 of 3 | 2 | 100.0% | 89.1% | +9.4% | 2 | 2 v 2 |
 
 ## Every settled favourite by average price
 
 | Average price | Matches | Won | Calibrated chance | Return after tax |
 |---|---|---|---|---|
-| 1.00 to under 1.07 | 135 | 95.6% | 93.8% | -1.7% |
-| 1.07 to under 1.12 | 113 | 82.3% | 88.4% | -11.3% |
-| 1.12 to under 1.18 | 168 | 79.8% | 84.3% | -10.6% |
-| 1.18 to under 1.25 | 172 | 79.1% | 79.3% | -6.6% |
-| 1.25 to under 1.60 | 330 | 72.7% | 73.7% | -8.3% |
+| 1.00 to under 1.07 | 138 | 95.7% | 93.8% | -1.6% |
+| 1.07 to under 1.12 | 116 | 82.8% | 88.3% | -10.8% |
+| 1.12 to under 1.18 | 171 | 79.5% | 84.2% | -10.8% |
+| 1.18 to under 1.25 | 175 | 79.4% | 79.3% | -6.2% |
+| 1.25 to under 1.60 | 332 | 72.6% | 73.7% | -8.5% |
 
 ## Are the chances right? Every settled favourite
 
@@ -100,13 +100,13 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 919 | 79.7% | -1.8 (-1.4) | -2.7 (-2.2) | -0.2 (-0.2) | +0.2 (+0.1) |
-| 70%-80% | 436 | 74.1% | -0.6 (-0.3) | -1.2 (-0.6) | +0.6 (+0.3) | +1.0 (+0.4) |
-| 80%-85% | 185 | 77.8% | -4.8 (-1.7) | -5.8 (-2.1) | -3.4 (-1.2) | -2.8 (-1.0) |
-| 85%-90% | 146 | 83.6% | -3.8 (-1.4) | -5.1 (-2.0) | -2.0 (-0.7) | -1.5 (-0.5) |
-| 90%-101% | 152 | 94.1% | +0.6 (+0.3) | -1.0 (-0.6) | +2.8 (+1.2) | +3.3 (+1.4) |
-| basketball_ncaab, 80%+ | 327 | 85.3% | -3.1 (-1.8) | -4.7 (-2.9) | -1.6 (-0.8) | -1.2 (-0.6) |
-| basketball_nba, 80%+ | 38 | 86.8% | +2.5 (+0.4) | +0.5 (+0.1) | +2.5 (+0.4) | +3.2 (+0.5) |
+| all favourites 70%+ | 933 | 79.7% | -1.7 (-1.4) | -2.7 (-2.2) | -0.2 (-0.2) | +0.2 (+0.2) |
+| 70%-80% | 441 | 74.1% | -0.6 (-0.3) | -1.2 (-0.6) | +0.6 (+0.3) | +1.0 (+0.5) |
+| 80%-85% | 188 | 77.7% | -4.9 (-1.8) | -6.0 (-2.2) | -3.6 (-1.2) | -3.0 (-1.0) |
+| 85%-90% | 149 | 83.9% | -3.4 (-1.3) | -4.8 (-1.8) | -1.7 (-0.6) | -1.2 (-0.4) |
+| 90%-101% | 155 | 94.2% | +0.7 (+0.4) | -0.9 (-0.5) | +3.0 (+1.3) | +3.4 (+1.5) |
+| basketball_ncaab, 80%+ | 334 | 85.6% | -2.8 (-1.6) | -4.5 (-2.8) | -1.3 (-0.7) | -0.9 (-0.5) |
+| basketball_nba, 80%+ | 40 | 85.0% | +0.7 (+0.1) | -1.3 (-0.2) | +0.7 (+0.1) | +1.4 (+0.2) |
 | soccer, 80%+ | 95 | 82.1% | -3.9 (-1.1) | -3.9 (-1.1) | -0.9 (-0.2) | -0.0 (-0.0) |
 | handball, 80%+ | 8 | 87.5% | +0.7 (+0.1) | +0.7 (+0.1) | +7.0 (+0.5) | +5.1 (+0.4) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
