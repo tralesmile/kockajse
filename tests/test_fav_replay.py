@@ -125,3 +125,9 @@ _c = dict(agree); _c["books"] = 4; _d = dict(agree); _d["books"] = 40
 check("thin market ranked lower", fr._lower_bound(_c) < fr._lower_bound(_d))
 check("disputed favourite scores lower than an agreed one", fr._disagreement_penalised(split) < fr._disagreement_penalised(agree))
 check("well covered counts bookmakers", fr._well_covered(dict(books=15)) and not fr._well_covered(dict(books=5)))
+
+
+# 20 Dec: unanimity gate
+check("rule exists: unanimous sources", any(k.startswith("unanimous") for k in fr.RULES))
+check("unanimity passes when all sources agree", fr._all_sources_agree(agree))
+check("unanimity fails when one source is low", not fr._all_sources_agree(dict(agree, consensus=0.8)))

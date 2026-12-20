@@ -224,6 +224,13 @@ def _well_covered(c, minimum=12):
     return (c.get("books") or 0) >= minimum
 
 
+def _all_sources_agree(c, floor=0.85):
+    """Agreement gate (committee / unanimity voting): only favourites whose LOWEST source
+    chance (calibrated, sharp, average, power) is at least `floor` are eligible. Unlike the
+    'lowest chance' ranking it can leave a day without a bet instead of taking a weaker pick."""
+    return _minimum(c) >= floor
+
+
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
 RULES = {
@@ -255,6 +262,7 @@ RULES = {
     "chance minus half the source disagreement": (_disagreement_penalised, 1.05, None),
     "lower confidence bound (chance minus one standard error over the bookmakers)": (_lower_bound, 1.05, None),
     "median of the sources' chances": (_median_source, 1.05, None),
+    "unanimous sources: every source gives 85%+ (else no bet)": (bot.calibrated_prob, 1.05, _all_sources_agree),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }

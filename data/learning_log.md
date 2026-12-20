@@ -1812,3 +1812,16 @@ Ideas considered (4): lower bound (built, replay), median of sources (built, rep
 Built: two replay rules + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: banker / real safe single (replay 93.3%; live 7 of 9); gated days (90%+) 97% on 36 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: lower bound at about 20 differing days (now 13, tied); walk-forward table at about 100 days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-20 (review): unanimity gate added to the favourite replay
+
+Measured:
+- Ticket 72 won (Hampton 1.05); real safe singles since 10 Dec 8 of 10, both losses on sub-85% days. Ticket 73 open. No lost pick to re-read. AI v no-AI: still no AI days (search quota), prompts unchanged. Odds credits 895 (fine).
+- Replay now 48 days (46 settled): real rule 43/46 (93.5%, -1.4% after tax).
+- NEW rule "unanimous sources" (committee voting: bet only when the lowest of the calibrated, sharp, average and power chances is 85%+, else no bet): 43/45 (95.6%, +0.7% after tax), it skips 1 settled day (a loss) and bets the same pick on every other day. Same trade as the 90% gate and the walk-forward abstention (fewer days, about 2 points): a lead, not proof.
+Researched: no new search; the 17-19 Dec sources stand and nothing new settled to test.
+Ideas considered (4): unanimity gate (built, replay), per-sport isotonic fit, Shin de-vig, NHL/NFL/MMA after 1 Jan (backlog). Scores in IDEAS.md.
+Built: one replay rule + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: banker / real safe single (replay 93.5%; live 8 of 10); abstention gates (90%+, walk-forward, unanimity) show 95-97% on 36-45 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.9%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: unanimity gate against the 90% gate at about 20 skipped days; walk-forward at about 100 days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
