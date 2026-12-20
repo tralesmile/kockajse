@@ -1,47 +1,47 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "slots": [
     {
-      "id": "soccer_germany_liga3@2026-12-19T13:00:00Z",
-      "sport_key": "soccer_germany_liga3",
-      "first": "2026-12-19T13:00:00Z",
-      "last": "2026-12-19T13:00:00Z",
-      "events": 5
+      "id": "soccer_germany_bundesliga2@2026-12-20T12:30:00Z",
+      "sport_key": "soccer_germany_bundesliga2",
+      "first": "2026-12-20T12:30:00Z",
+      "last": "2026-12-20T12:30:00Z",
+      "events": 3
     },
     {
-      "id": "soccer_italy_serie_b@2026-12-19T14:00:00Z",
-      "sport_key": "soccer_italy_serie_b",
-      "first": "2026-12-19T14:00:00Z",
-      "last": "2026-12-19T14:00:00Z",
-      "events": 5
+      "id": "soccer_epl@2026-12-20T14:00:00Z",
+      "sport_key": "soccer_epl",
+      "first": "2026-12-20T14:00:00Z",
+      "last": "2026-12-20T14:00:00Z",
+      "events": 3
     },
     {
-      "id": "soccer_france_coupe_de_france@2026-12-19T14:30:00Z",
-      "sport_key": "soccer_france_coupe_de_france",
-      "first": "2026-12-19T14:30:00Z",
-      "last": "2026-12-19T14:30:00Z",
-      "events": 4
+      "id": "soccer_italy_serie_a@2026-12-20T14:00:00Z",
+      "sport_key": "soccer_italy_serie_a",
+      "first": "2026-12-20T14:00:00Z",
+      "last": "2026-12-20T14:00:00Z",
+      "events": 2
     },
     {
-      "id": "soccer_england_league1@2026-12-19T15:00:00Z",
-      "sport_key": "soccer_england_league1",
-      "first": "2026-12-19T15:00:00Z",
-      "last": "2026-12-19T15:00:00Z",
-      "events": 9
+      "id": "handball_germany_bundesliga@2026-12-20T17:00:00Z",
+      "sport_key": "handball_germany_bundesliga",
+      "first": "2026-12-20T17:00:00Z",
+      "last": "2026-12-20T17:00:00Z",
+      "events": 2
     },
     {
-      "id": "soccer_efl_champ@2026-12-19T15:00:00Z",
-      "sport_key": "soccer_efl_champ",
-      "first": "2026-12-19T15:00:00Z",
-      "last": "2026-12-19T15:00:00Z",
-      "events": 6
+      "id": "soccer_spain_la_liga@2026-12-20T17:30:00Z",
+      "sport_key": "soccer_spain_la_liga",
+      "first": "2026-12-20T17:30:00Z",
+      "last": "2026-12-20T17:30:00Z",
+      "events": 2
     },
     {
-      "id": "basketball_ncaab@2026-12-19T22:00:00Z",
-      "sport_key": "basketball_ncaab",
-      "first": "2026-12-19T22:00:00Z",
-      "last": "2026-12-19T22:30:00Z",
-      "events": 8
+      "id": "basketball_nba@2026-12-20T20:10:00Z",
+      "sport_key": "basketball_nba",
+      "first": "2026-12-20T20:10:00Z",
+      "last": "2026-12-20T20:40:00Z",
+      "events": 2
     }
   ]
 }
