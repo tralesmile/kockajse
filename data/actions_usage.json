@@ -1,13 +1,13 @@
 {
-  "measured": "2026-12-20T12:07:58+00:00",
+  "measured": "2026-12-20T12:44:28+00:00",
   "private": false,
   "cycle_start": "2026-12-01",
-  "minutes": 20339,
-  "closing_today": 417,
+  "minutes": 20377,
+  "closing_today": 454,
   "day": "2026-12-20",
   "per_workflow": {
-    "Closing prices": 19894,
-    "Daily ticket": 365,
+    "Closing prices": 19931,
+    "Daily ticket": 366,
     "Favourite replay": 5,
     "Email bot updates": 19,
     "BPI study": 2,
