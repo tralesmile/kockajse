@@ -231,6 +231,16 @@ def _all_sources_agree(c, floor=0.85):
     return _minimum(c) >= floor
 
 
+def _tight_sources(c, width=0.03):
+    """Precision gate (measurement-error view): only favourites whose four source chances
+    (calibrated, sharp, average, power) lie within `width` of each other. A level of
+    agreement says nothing about whether the level is high, so it differs from the
+    unanimity gate (a floor) and from the disagreement penalty (a ranking)."""
+    vals = [v for v in (bot.calibrated_prob(c), c.get("sharp"), c.get("consensus"),
+                        c.get("power_prob")) if v]
+    return bool(vals) and max(vals) - min(vals) <= width
+
+
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
 RULES = {
@@ -263,6 +273,7 @@ RULES = {
     "lower confidence bound (chance minus one standard error over the bookmakers)": (_lower_bound, 1.05, None),
     "median of the sources' chances": (_median_source, 1.05, None),
     "unanimous sources: every source gives 85%+ (else no bet)": (bot.calibrated_prob, 1.05, _all_sources_agree),
+    "tight sources: all four chances within 3 points (else no bet)": (bot.calibrated_prob, 1.05, _tight_sources),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }

@@ -127,6 +127,10 @@ check("disputed favourite scores lower than an agreed one", fr._disagreement_pen
 check("well covered counts bookmakers", fr._well_covered(dict(books=15)) and not fr._well_covered(dict(books=5)))
 
 
+# 20 Dec evening: precision gate
+check("rule exists: tight sources", any(k.startswith("tight sources") for k in fr.RULES))
+check("tight passes when sources are close", fr._tight_sources(agree))
+check("tight fails when one source is 5 points off", not fr._tight_sources(dict(agree, consensus=agree["consensus"] - 0.05)))
 # 20 Dec: unanimity gate
 check("rule exists: unanimous sources", any(k.startswith("unanimous") for k in fr.RULES))
 check("unanimity passes when all sources agree", fr._all_sources_agree(agree))

@@ -32,6 +32,7 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | lower confidence bound (chance minus one standard error over the bookmakers) | 47 of 48 | 44 | 93.6% | 82.3% | -0.6% | 13 | 12 v 12 |
 | median of the sources' chances | 46 of 48 | 43 | 93.5% | 90.2% | -1.4% | 3 | 3 v 3 |
 | unanimous sources: every source gives 85%+ (else no bet) | 45 of 48 | 43 | 95.6% | 91.2% | +0.7% | 0 | - |
+| tight sources: all four chances within 3 points (else no bet) | 47 of 48 | 37 | 78.7% | 86.0% | -13.4% | 40 | 32 v 39 |
 | real rule, floor 1.02 | 41 of 48 | 39 | 95.1% | 94.0% | -2.2% | 31 | 30 v 29 |
 | real rule, floor 1.10 | 46 of 48 | 35 | 76.1% | 87.0% | -16.4% | 42 | 33 v 41 |
 
@@ -87,6 +88,7 @@ The real rule's pick, skipped when favourites of 70%+ in the same sport group on
 | lower confidence bound (chance minus one standard error over the bookmakers) | 3 of 4 | 3 | 100.0% | 83.3% | +6.0% | 1 | 1 v 1 |
 | median of the sources' chances | 3 of 4 | 3 | 100.0% | 91.1% | +4.8% | 0 | - |
 | unanimous sources: every source gives 85%+ (else no bet) | 3 of 4 | 3 | 100.0% | 91.7% | +4.8% | 0 | - |
+| tight sources: all four chances within 3 points (else no bet) | 3 of 4 | 3 | 100.0% | 85.8% | +10.5% | 3 | 3 v 3 |
 | real rule, floor 1.02 | 2 of 4 | 2 | 100.0% | 95.5% | +2.1% | 2 | 2 v 2 |
 | real rule, floor 1.10 | 3 of 4 | 3 | 100.0% | 89.1% | +9.1% | 3 | 3 v 3 |
 
