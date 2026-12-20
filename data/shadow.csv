@@ -2325,3 +2325,4 @@ date,strategy,shadow_id,event_id,sport_key,match,start,market,sel,point,pick,odd
 2026-12-20,late_wide,2026-12-20-late_wide-1,dc73c042bead40dff852df4d43b732e6,soccer_france_coupe_de_france,Sablé FC v Rennes,2026-12-20T13:45:00Z,h2h,Rennes,,Rennes to win,1.08,unibet_se,0.9418,0.0171,pending,
 2026-12-20,late_wide,2026-12-20-late_wide-2,a85ed111c9bb30d510c1ad79ca69b038,soccer_france_coupe_de_france,Paris FC v Sochaux,2026-12-20T13:45:00Z,h2h,Paris FC,,Paris FC to win,1.2,unibet_se,0.8472,0.0166,pending,
 2026-12-20,late_wide,2026-12-20-late_wide-3,eb74f4925b098c7942bba0bcfea08168,soccer_france_coupe_de_france,Lyon v Nancy,2026-12-20T13:45:00Z,h2h,Lyon,,Lyon to win,1.42,codere_it,0.7299,0.0365,pending,
+2026-12-20,late_wide,2026-12-20-late_wide-4,434fa060d6c5745075b1c0a24cb69dbb,handball_germany_bundesliga,TVB Stuttgart v HC Erlangen,2026-12-20T15:30:00Z,h2h,TVB Stuttgart,,TVB Stuttgart to win,1.68,winamax_de,0.6223,0.0454,pending,
