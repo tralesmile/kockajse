@@ -135,3 +135,10 @@ check("tight fails when one source is 5 points off", not fr._tight_sources(dict(
 check("rule exists: unanimous sources", any(k.startswith("unanimous") for k in fr.RULES))
 check("unanimity passes when all sources agree", fr._all_sources_agree(agree))
 check("unanimity fails when one source is low", not fr._all_sources_agree(dict(agree, consensus=0.8)))
+# 21 Dec: depth gate
+check("rule exists: deep days", fr.DEPTH_NAME in fr.RULES)
+_pool = [dict(agree, event_id=str(i)) for i in range(3)]
+check("deep day: three safe matches pass", fr._deep_day(_pool))
+check("deep day: two safe matches fail", not fr._deep_day(_pool[:2]))
+check("deep day: the same match twice counts once", not fr._deep_day([_pool[0], dict(_pool[0]), _pool[1]]))
+check("choose returns no bet on a shallow day", fr.choose(_pool[:2], fr.DEPTH_NAME) is None)

@@ -4,6 +4,10 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 21 Dec review (impact/confidence/effort)
+- BUILT in the replay (no live change): day-depth gate (winner's-curse view; 2/2/2): bet only when 3+ different matches reach 85% (else no bet). 47 days: depth 3 bets 43 days, 42 won (97.7%) v real 44/47; the 4 skipped days won 2 of 4. Depth 2 skips 2 days, both losses; depth 4 skips 7 (5 won), so the signal is only in the thinnest days. Lead, re-read at about 20 skipped days.
+- NEW (unconventional, finance/bandit): none built; backlog unchanged: per-sport isotonic fit, Shin de-vig, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%.
+
 ## 20 Dec evening review (impact/confidence/effort)
 - BUILT in the replay, DROPPED on the result (unconventional, measurement-error view; 1/2/1): precision gate, all four source chances within 3 points else no bet. 47 days: 37 won (78.7%), differs on 40 days, wins there 32 v 39: agreement on a level is not agreement on a high level. Do not repeat.
 - Considered, not built: day-depth gate (bet only when 3+ candidates are 85%+; winner's-curse view; 2/2/2, needs a pool-level filter), per-sport isotonic fit, Shin de-vig, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%, two-leg safe double (about 87% by arithmetic, lower than the single; 1/5/1, dropped), draw-no-bet on football favourites (higher win rate, shorter price, tax kills it; 1/3/2).

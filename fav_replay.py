@@ -241,6 +241,16 @@ def _tight_sources(c, width=0.03):
     return bool(vals) and max(vals) - min(vals) <= width
 
 
+DEPTH_NAME = "deep days only: 3+ different matches at 85%+ (else no bet)"
+
+
+def _deep_day(pool, need=3, floor=0.85):
+    """Pool-level gate (winner's-curse view): a day whose best favourite stands alone is more
+    likely to owe its top rank to a mis-priced chance than a day with several equally safe
+    favourites. True when at least `need` different matches reach `floor` (calibrated)."""
+    return len({c["event_id"] for c in pool if (bot.calibrated_prob(c) or 0) >= floor}) >= need
+
+
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
 RULES = {
@@ -274,6 +284,7 @@ RULES = {
     "median of the sources' chances": (_median_source, 1.05, None),
     "unanimous sources: every source gives 85%+ (else no bet)": (bot.calibrated_prob, 1.05, _all_sources_agree),
     "tight sources: all four chances within 3 points (else no bet)": (bot.calibrated_prob, 1.05, _tight_sources),
+    DEPTH_NAME: (bot.calibrated_prob, 1.05, None),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }
@@ -283,6 +294,8 @@ def choose(pool, rule):
     """The one bet a rule takes from a day's pool (same order as bot.build_safe_single: the
     highest chance to four places, ties to the better taxed return), or None."""
     chance, floor, keep = RULES[rule]
+    if rule == DEPTH_NAME and not _deep_day(pool):
+        return None
     cfg = bot.CONFIG.get("real_ticket") or {}
     best, best_key = None, None
     for c in pool:
