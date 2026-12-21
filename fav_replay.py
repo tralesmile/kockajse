@@ -406,6 +406,66 @@ def walkforward_table(picks, fav_rows):
     return lines
 
 
+SHRINK_K = 30
+
+
+def group_factors(prior, k=SHRINK_K):
+    """Per sport group: (wins + k) / (claimed + k) over earlier favourites, a Bayesian
+    shrinkage of how much the calibrated chance over- or under-states reality (1.0 = right)."""
+    sums = {}
+    for r, w in prior:
+        g = sport_group(r)
+        a = sums.setdefault(g, [0.0, 0.0])
+        a[0] += w
+        a[1] += bot.calibrated_prob(r)
+    return {g: (a[0] + k) / (a[1] + k) for g, a in sums.items()}
+
+
+def shrunk_pick(pool, factors):
+    """The real rule's pick with each chance multiplied by its sport group's walk-forward factor."""
+    cfg = bot.CONFIG.get("real_ticket") or {}
+    best, best_key = None, None
+    for c in pool:
+        p = bot.calibrated_prob(c)
+        if not p or not 1.05 <= c["odds"] <= 2.0:
+            continue
+        p = min(p * factors.get(sport_group(c), 1.0), 0.999)
+        if p < cfg.get("min_chance", 0.70):
+            continue
+        key = (round(p, 4), bot.taxed_return(p, c["odds"]))
+        if best_key is None or key > best_key:
+            best, best_key = c, key
+    return best
+
+
+def shrink_table(pools, results, logged, real_picks):
+    """Walk-forward per-sport recalibration (empirical Bayes) as the ranking chance: each day
+    uses only favourites from EARLIER days. Compared with the real rule on the same days."""
+    fav = favourites_by_day(pools, results, logged)
+    tax = bot.CONFIG["tax_rate"]
+    n = wins = diff = dw = rw = 0
+    ret = 0.0
+    for day, pool in pools:
+        c = shrunk_pick(pool, group_factors([(r, w) for d, r, w in fav if d < day]))
+        if c is None:
+            continue
+        won = settle(c, results, logged)
+        if won is None:
+            continue
+        n += 1
+        wins += won
+        ret += ((1 + (c["odds"] - 1) * (1 - tax)) if won else 0) - 1
+        real = real_picks.get(day)
+        if real and (real[0]["event_id"], real[0]["sel"]) != (c["event_id"], c["sel"]):
+            diff += 1
+            dw += won
+            rw += real[1]
+    if not n:
+        return ["| none | 0 | - | - | - | - |"]
+    return ["| walk-forward sport shrinkage (k=%d) | %d | %d | %.1f%% | %+.1f%% | %d | %d v %d |"
+            % (SHRINK_K, n, wins, 100 * wins / n, 100 * ret / n, diff, dw, rw)]
+
+
 def rule_table(played, days):
     tax = bot.CONFIG["tax_rate"]
     lines = ["| Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax "
@@ -519,6 +579,12 @@ def report(pools, results, logged, errors=()):
               "earlier days won clearly less than claimed (needs 30 of them). No day looks at "
               "its own or later results.", ""]
     lines += walkforward_table(played[REAL], favourites_by_day(pools, results, logged))
+    lines += ["", "## Walk-forward per-sport recalibration as the ranking chance", "",
+              "Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier "
+              "favourites in its sport group, then picks as the real rule does.", "",
+              "| Rule | Days settled | Won | Win rate | Return after tax | Days with another bet | "
+              "Wins there: rule v real |", "|---|---|---|---|---|---|---|"]
+    lines += shrink_table(pools, results, logged, played[REAL])
     fresh = {name: {d: v for d, v in picks.items() if d >= OUT_OF_SAMPLE}
              for name, picks in played.items()}
     lines += ["", f"### Only days from {OUT_OF_SAMPLE} (a fair test of every rule above)", ""]

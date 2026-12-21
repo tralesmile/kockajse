@@ -1850,3 +1850,15 @@ Ideas considered (8 with the backlog): day-depth gate (built), per-sport isotoni
 Built: one pool-level replay rule + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single / banker (replay 93.6%; live 9 of 11); abstention gates (90%+, unanimity, depth 3) 95-98% on 37-45 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: depth and unanimity gates against the 90% gate at about 20 skipped days; walk-forward at about 100 days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-21 (evening review): walk-forward per-sport recalibration tried in the favourite replay
+
+Measured:
+- Nothing new settled since the morning (ticket 74 open; real safe singles since 10 Dec 9 of 11, both losses on sub-85% days). AI v no-AI: still no AI days (search quota), prompts unchanged.
+- NEW rule "walk-forward sport shrinkage" (empirical Bayes: each day, chances multiplied by (wins+30)/(claimed+30) of earlier favourites in the sport group): 42/47 (89.4%, -5.5% after tax), differs from the real rule on 11 days, wins there 9 v 11. Worse, DROPPED: earlier samples per group are too small to learn a factor without adding noise.
+Researched: no new search; the add_repo tool was not available in this session, so the existing clone was synced with git instead.
+Ideas considered (6 with the backlog): shrinkage (built, dropped), Shin de-vig, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner stand-down under 90%, depth/unanimity gates (still leads). Scores in IDEAS.md.
+Built: one replay section + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: real safe single / banker (replay 93.5%; live 9 of 11); abstention gates (90%+, unanimity, depth 3) 95-98% on 37-45 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: depth and unanimity gates against the 90% gate at about 20 skipped days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.

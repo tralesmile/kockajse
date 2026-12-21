@@ -4,6 +4,10 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 21 Dec evening review (impact/confidence/effort)
+- BUILT in the replay, DROPPED on the result (maths, empirical Bayes; 2/2/2): walk-forward per-sport recalibration as the ranking chance (chance x (wins+30)/(claimed+30) of earlier favourites in the sport group). 47 days: 42 won (89.4%, -5.5% after tax), differs on 11 days, wins there 9 v 11. Too few earlier favourites per group to learn a factor; re-reading only after 100+ days. This closes the 'per-sport isotonic fit' backlog item in its simple form.
+- Backlog unchanged: Shin de-vig, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%.
+
 ## 21 Dec review (impact/confidence/effort)
 - BUILT in the replay (no live change): day-depth gate (winner's-curse view; 2/2/2): bet only when 3+ different matches reach 85% (else no bet). 47 days: depth 3 bets 43 days, 42 won (97.7%) v real 44/47; the 4 skipped days won 2 of 4. Depth 2 skips 2 days, both losses; depth 4 skips 7 (5 won), so the signal is only in the thinnest days. Lead, re-read at about 20 skipped days.
 - NEW (unconventional, finance/bandit): none built; backlog unchanged: per-sport isotonic fit, Shin de-vig, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%.
