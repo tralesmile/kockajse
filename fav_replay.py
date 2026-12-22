@@ -251,6 +251,7 @@ def _deep_day(pool, need=3, floor=0.85):
     return len({c["event_id"] for c in pool if (bot.calibrated_prob(c) or 0) >= floor}) >= need
 
 
+STACK_NAME = "stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet)"
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
 RULES = {
@@ -285,6 +286,7 @@ RULES = {
     "unanimous sources: every source gives 85%+ (else no bet)": (bot.calibrated_prob, 1.05, _all_sources_agree),
     "tight sources: all four chances within 3 points (else no bet)": (bot.calibrated_prob, 1.05, _tight_sources),
     DEPTH_NAME: (bot.calibrated_prob, 1.05, None),
+    STACK_NAME: (bot.calibrated_prob, 1.05, _all_sources_agree),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }
@@ -294,7 +296,7 @@ def choose(pool, rule):
     """The one bet a rule takes from a day's pool (same order as bot.build_safe_single: the
     highest chance to four places, ties to the better taxed return), or None."""
     chance, floor, keep = RULES[rule]
-    if rule == DEPTH_NAME and not _deep_day(pool):
+    if rule in (DEPTH_NAME, STACK_NAME) and not _deep_day(pool):
         return None
     cfg = bot.CONFIG.get("real_ticket") or {}
     best, best_key = None, None

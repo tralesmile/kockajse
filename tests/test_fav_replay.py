@@ -142,6 +142,8 @@ check("deep day: three safe matches pass", fr._deep_day(_pool))
 check("deep day: two safe matches fail", not fr._deep_day(_pool[:2]))
 check("deep day: the same match twice counts once", not fr._deep_day([_pool[0], dict(_pool[0]), _pool[1]]))
 check("choose returns no bet on a shallow day", fr.choose(_pool[:2], fr.DEPTH_NAME) is None)
+check("rule exists: stacked gates", fr.STACK_NAME in fr.RULES)
+check("stacked gates: no bet on a shallow day", fr.choose(_pool[:2], fr.STACK_NAME) is None)
 # 21 Dec evening: walk-forward shrinkage
 _lo = dict(agree, sport_key="soccer_x"); _hi = dict(agree, sport_key="basketball_nba")
 _f = fr.group_factors([(_lo, 0)] * 40 + [(_hi, 1)] * 40)
