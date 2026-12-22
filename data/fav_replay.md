@@ -35,7 +35,7 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | tight sources: all four chances within 3 points (else no bet) | 49 of 50 | 39 | 79.6% | 86.2% | -12.7% | 42 | 34 v 41 |
 | deep days only: 3+ different matches at 85%+ (else no bet) | 44 of 50 | 43 | 97.7% | 91.4% | +3.1% | 0 | - |
 | stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 43 of 50 | 42 | 97.7% | 91.6% | +2.9% | 0 | - |
-| real rule, floor 1.02 | 41 of 50 | 39 | 95.1% | 94.0% | -2.2% | 31 | 30 v 29 |
+| real rule, floor 1.02 | 42 of 50 | 40 | 95.2% | 94.0% | -2.2% | 32 | 31 v 30 |
 | real rule, floor 1.10 | 48 of 50 | 37 | 77.1% | 87.0% | -15.4% | 44 | 35 v 43 |
 
 ## Betting only on strong days
@@ -101,18 +101,18 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | tight sources: all four chances within 3 points (else no bet) | 5 of 6 | 5 | 100.0% | 87.6% | +8.3% | 5 | 5 v 5 |
 | deep days only: 3+ different matches at 85%+ (else no bet) | 5 of 6 | 5 | 100.0% | 92.6% | +4.9% | 0 | - |
 | stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 5 of 6 | 5 | 100.0% | 92.6% | +4.9% | 0 | - |
-| real rule, floor 1.02 | 2 of 6 | 2 | 100.0% | 95.5% | +2.1% | 2 | 2 v 2 |
+| real rule, floor 1.02 | 3 of 6 | 3 | 100.0% | 95.2% | +2.0% | 3 | 3 v 3 |
 | real rule, floor 1.10 | 5 of 6 | 5 | 100.0% | 89.0% | +8.8% | 5 | 5 v 5 |
 
 ## Every settled favourite by average price
 
 | Average price | Matches | Won | Calibrated chance | Return after tax |
 |---|---|---|---|---|
-| 1.00 to under 1.07 | 150 | 94.0% | 93.8% | -3.3% |
-| 1.07 to under 1.12 | 131 | 84.7% | 88.4% | -8.7% |
+| 1.00 to under 1.07 | 151 | 94.0% | 93.8% | -3.2% |
+| 1.07 to under 1.12 | 133 | 85.0% | 88.4% | -8.4% |
 | 1.12 to under 1.18 | 178 | 79.8% | 84.2% | -10.5% |
-| 1.18 to under 1.25 | 190 | 80.0% | 79.4% | -5.5% |
-| 1.25 to under 1.60 | 359 | 72.7% | 73.6% | -8.3% |
+| 1.18 to under 1.25 | 193 | 80.3% | 79.4% | -5.2% |
+| 1.25 to under 1.60 | 363 | 72.7% | 73.6% | -8.3% |
 
 ## Are the chances right? Every settled favourite
 
@@ -120,15 +120,13 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 1009 | 80.0% | -1.5 (-1.2) | -2.5 (-2.1) | +0.0 (+0.0) | +0.4 (+0.4) |
-| 70%-80% | 477 | 74.6% | -0.1 (-0.0) | -0.7 (-0.3) | +1.1 (+0.6) | +1.5 (+0.7) |
-| 80%-85% | 198 | 77.8% | -4.8 (-1.8) | -5.9 (-2.2) | -3.4 (-1.2) | -2.9 (-1.0) |
-| 85%-90% | 166 | 84.9% | -2.5 (-1.0) | -3.9 (-1.6) | -0.7 (-0.2) | -0.2 (-0.1) |
-| 90%-101% | 168 | 92.9% | -0.6 (-0.3) | -2.2 (-1.3) | +1.6 (+0.8) | +2.1 (+0.9) |
-| basketball_ncaab, 80%+ | 362 | 85.4% | -3.1 (-1.8) | -4.7 (-3.1) | -1.5 (-0.9) | -1.2 (-0.6) |
-| basketball_nba, 80%+ | 41 | 85.4% | +1.1 (+0.2) | -0.9 (-0.2) | +1.1 (+0.2) | +1.8 (+0.3) |
+| all favourites 70%+ | 1019 | 80.1% | -1.4 (-1.2) | -2.4 (-2.0) | +0.1 (+0.1) | +0.5 (+0.4) |
+| 70%-80% | 483 | 74.7% | +0.0 (+0.0) | -0.6 (-0.3) | +1.2 (+0.6) | +1.6 (+0.8) |
+| 80%-85% | 199 | 77.9% | -4.7 (-1.7) | -5.7 (-2.2) | -3.3 (-1.2) | -2.8 (-1.0) |
+| 85%-90% | 168 | 85.1% | -2.3 (-0.9) | -3.7 (-1.5) | -0.5 (-0.2) | -0.0 (-0.0) |
+| 90%-101% | 169 | 92.9% | -0.6 (-0.3) | -2.1 (-1.3) | +1.7 (+0.8) | +2.1 (+1.0) |
+| basketball_ncaab, 80%+ | 364 | 85.4% | -3.0 (-1.8) | -4.7 (-3.0) | -1.4 (-0.8) | -1.1 (-0.6) |
+| basketball_nba, 80%+ | 43 | 86.0% | +1.8 (+0.3) | -0.1 (-0.0) | +1.8 (+0.3) | +2.5 (+0.4) |
 | soccer, 80%+ | 106 | 83.0% | -3.3 (-1.0) | -3.3 (-1.0) | -0.3 (-0.1) | +0.6 (+0.2) |
 | handball, 80%+ | 8 | 87.5% | +0.7 (+0.1) | +0.7 (+0.1) | +7.0 (+0.5) | +5.1 (+0.4) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
-
-Failed ESPN requests in the last run: 20
