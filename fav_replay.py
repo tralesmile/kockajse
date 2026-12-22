@@ -251,6 +251,19 @@ def _deep_day(pool, need=3, floor=0.85):
     return len({c["event_id"] for c in pool if (bot.calibrated_prob(c) or 0) >= floor}) >= need
 
 
+def _bucketed(c, late):
+    """Timing view (price freshness): chances are cut into 2-point buckets and, inside the top
+    bucket, the match that kicks off earliest (late=False) or latest (late=True) wins. A match
+    that starts soon has had less time for its price to drift away from what the sharp books
+    showed this morning; a late one has had more time for news to be priced in."""
+    p = bot.calibrated_prob(c)
+    if not p:
+        return p
+    t = bot.parse_time(c["start"])
+    hours = t.hour + t.minute / 60
+    return int(p * 50) / 50 + 0.0005 * (hours if late else 24 - hours)
+
+
 STACK_NAME = "stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet)"
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
@@ -287,6 +300,8 @@ RULES = {
     "tight sources: all four chances within 3 points (else no bet)": (bot.calibrated_prob, 1.05, _tight_sources),
     DEPTH_NAME: (bot.calibrated_prob, 1.05, None),
     STACK_NAME: (bot.calibrated_prob, 1.05, _all_sources_agree),
+    "earliest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, False), 1.05, None),
+    "latest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, True), 1.05, None),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }

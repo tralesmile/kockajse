@@ -35,6 +35,8 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | tight sources: all four chances within 3 points (else no bet) | 49 of 50 | 39 | 79.6% | 86.2% | -12.7% | 42 | 34 v 41 |
 | deep days only: 3+ different matches at 85%+ (else no bet) | 44 of 50 | 43 | 97.7% | 91.4% | +3.1% | 0 | - |
 | stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 43 of 50 | 42 | 97.7% | 91.6% | +2.9% | 0 | - |
+| earliest kick-off within 2 points of the top chance | 49 of 50 | 46 | 93.9% | 90.8% | -1.0% | 6 | 6 v 6 |
+| latest kick-off within 2 points of the top chance | 46 of 50 | 43 | 93.5% | 90.5% | -1.2% | 9 | 9 v 9 |
 | real rule, floor 1.02 | 42 of 50 | 40 | 95.2% | 94.0% | -2.2% | 32 | 31 v 30 |
 | real rule, floor 1.10 | 48 of 50 | 37 | 77.1% | 87.0% | -15.4% | 44 | 35 v 43 |
 
@@ -101,6 +103,8 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | tight sources: all four chances within 3 points (else no bet) | 5 of 6 | 5 | 100.0% | 87.6% | +8.3% | 5 | 5 v 5 |
 | deep days only: 3+ different matches at 85%+ (else no bet) | 5 of 6 | 5 | 100.0% | 92.6% | +4.9% | 0 | - |
 | stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 5 of 6 | 5 | 100.0% | 92.6% | +4.9% | 0 | - |
+| earliest kick-off within 2 points of the top chance | 5 of 6 | 5 | 100.0% | 91.9% | +4.6% | 1 | 1 v 1 |
+| latest kick-off within 2 points of the top chance | 5 of 6 | 5 | 100.0% | 92.0% | +5.6% | 1 | 1 v 1 |
 | real rule, floor 1.02 | 3 of 6 | 3 | 100.0% | 95.2% | +2.0% | 3 | 3 v 3 |
 | real rule, floor 1.10 | 5 of 6 | 5 | 100.0% | 89.0% | +8.8% | 5 | 5 v 5 |
 
@@ -130,3 +134,5 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 | soccer, 80%+ | 106 | 83.0% | -3.3 (-1.0) | -3.3 (-1.0) | -0.3 (-0.1) | +0.6 (+0.2) |
 | handball, 80%+ | 8 | 87.5% | +0.7 (+0.1) | +0.7 (+0.1) | +7.0 (+0.5) | +5.1 (+0.4) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
+
+Failed ESPN requests in the last run: 15
