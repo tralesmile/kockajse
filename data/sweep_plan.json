@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "slots": [
     {
-      "id": "handball_germany_bundesliga@2026-12-22T19:00:00Z",
+      "id": "handball_germany_bundesliga@2026-12-23T19:00:00Z",
       "sport_key": "handball_germany_bundesliga",
-      "first": "2026-12-22T19:00:00Z",
-      "last": "2026-12-22T19:00:00Z",
+      "first": "2026-12-23T19:00:00Z",
+      "last": "2026-12-23T19:00:00Z",
       "events": 2
     },
     {
-      "id": "basketball_ncaab@2026-12-22T21:00:00Z",
+      "id": "basketball_ncaab@2026-12-24T01:00:00Z",
       "sport_key": "basketball_ncaab",
-      "first": "2026-12-22T21:00:00Z",
-      "last": "2026-12-22T21:00:00Z",
-      "events": 9
+      "first": "2026-12-24T01:00:00Z",
+      "last": "2026-12-24T01:00:00Z",
+      "events": 2
     }
   ]
 }
