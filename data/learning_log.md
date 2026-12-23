@@ -1887,3 +1887,17 @@ Ideas considered (8 with the backlog): timing rules (built, no signal), Shin de-
 Built: two replay rules + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single / banker (replay 93.8%; live 10 of 12); abstention gates (depth 3, unanimity, 90%+) 95-98% on 39-45 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: depth gate against the 90% gate at about 20 skipped days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-23 (review): coverage filter tried in the favourite replay
+
+Measured:
+- Ticket 75 won (Seattle 1.06); real safe singles since 10 Dec 11 of 13 (both losses on sub-85% days, none foreseeable from research). Ticket 76 not yet settled. AI v no-AI: still no AI days (search quota), prompts unchanged.
+- Replay, 49 settled days: real rule 46/49 (93.9%, -1.0% after tax).
+- NEW rule "well covered" (only matches priced by 12+ bookmakers, thin markets are easier to mis-price): 41/46 (89.1%, -2.7%), differs on 28 days, wins there 24 v 26. Worse, DROPPED: it removes the strong college basketball favourites that few books price.
+- Depth gate 44/45 (97.8%, +3.1%) and unanimity gate 46/48 (95.8%, +1.0%) still lead; both are lead-not-proof (few skipped days).
+Researched: no new search; add_repo was not available, existing clone synced with git; ESPN is blocked in this sandbox (18 failed requests, cached results used).
+Ideas considered (6 with the backlog): coverage filter (built, dropped), Shin de-vig, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner stand-down under 90%, depth/unanimity gates.
+Built: one replay rule + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: real safe single / banker (replay 93.9%; live 11 of 13); abstention gates (depth 3, unanimity, 90%+) 96-98% on 44-48 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: depth gate against the 90% gate at about 20 skipped days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.

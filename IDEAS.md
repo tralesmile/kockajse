@@ -4,6 +4,10 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 23 Dec review (impact/confidence/effort)
+- BUILT in the replay, DROPPED on the result (data quality; 1/2/1): only matches priced by 12+ bookmakers. 49 days: 41/46 (89.1%) v real 46/49, differs on 28 days, wins 24 v 26. Thin markets are not the weak spot; it removes strong college basketball favourites. Do not repeat.
+- Backlog unchanged: Shin de-vig (dropped earlier), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%, depth gate vs 90% gate (still leading).
+
 ## 22 Dec evening review (impact/confidence/effort)
 - BUILT in the replay, NO SIGNAL (timing; 1/2/1): among favourites within 2 points of the top chance, take the earliest (price has had less time to drift) or the latest kick-off (more news priced in). 50 days: earliest 46/49 (93.9%) differs on 6 days, wins 6 v 6; latest 43/46 (93.5%) differs on 9 days, wins 9 v 9. Nothing to choose; do not repeat without 20+ differing days.
 - Considered, not built: Shin de-vig (dropped earlier), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%, depth gate vs 90% gate (still leading), arbitrage (dropped 4 Nov), calibration-over-accuracy model selection (matches what the bot already does).

@@ -153,3 +153,7 @@ _f = fr.group_factors([(_lo, 0)] * 40 + [(_hi, 1)] * 40)
 check("shrinkage factor below 1 for a group that lost", _f["soccer"] < 1)
 check("shrinkage factor above 1 for a group that won", _f["basketball_nba"] > 1)
 check("shrinkage with no history is neutral", fr.group_factors([]) == {})
+# 23 Dec: coverage filter
+check("rule exists: well covered", "well covered: priced by 12+ bookmakers" in fr.RULES)
+check("well covered rule keeps a deep-market favourite", fr.choose([dict(agree, books=14)], "well covered: priced by 12+ bookmakers") is not None)
+check("well covered rule drops a thin-market favourite", fr.choose([dict(agree, books=5)], "well covered: priced by 12+ bookmakers") is None)

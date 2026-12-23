@@ -302,6 +302,7 @@ RULES = {
     STACK_NAME: (bot.calibrated_prob, 1.05, _all_sources_agree),
     "earliest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, False), 1.05, None),
     "latest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, True), 1.05, None),
+    "well covered: priced by 12+ bookmakers": (bot.calibrated_prob, 1.05, _well_covered),
     "real rule, floor 1.02": (bot.calibrated_prob, 1.02, None),
     "real rule, floor 1.10": (bot.calibrated_prob, 1.10, None),
 }
