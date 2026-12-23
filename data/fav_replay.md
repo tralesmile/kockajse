@@ -35,6 +35,7 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | tight sources: all four chances within 3 points (else no bet) | 50 of 51 | 40 | 80.0% | 86.3% | -12.3% | 43 | 35 v 42 |
 | deep days only: 3+ different matches at 85%+ (else no bet) | 45 of 51 | 44 | 97.8% | 91.4% | +3.1% | 0 | - |
 | stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 44 of 51 | 43 | 97.7% | 91.6% | +2.9% | 0 | - |
+| basketball only on deep days (3+ matches at 85%+ in any sport, else no bet) | 44 of 51 | 44 | 100.0% | 90.5% | +5.8% | 13 | 13 v 12 |
 | earliest kick-off within 2 points of the top chance | 50 of 51 | 47 | 94.0% | 90.8% | -0.8% | 6 | 6 v 6 |
 | latest kick-off within 2 points of the top chance | 47 of 51 | 44 | 93.6% | 90.5% | -1.1% | 10 | 10 v 10 |
 | well covered: priced by 12+ bookmakers | 47 of 51 | 42 | 89.4% | 87.6% | -2.3% | 29 | 25 v 27 |
@@ -104,6 +105,7 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | tight sources: all four chances within 3 points (else no bet) | 6 of 7 | 6 | 100.0% | 88.2% | +7.7% | 6 | 6 v 6 |
 | deep days only: 3+ different matches at 85%+ (else no bet) | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
 | stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
+| basketball only on deep days (3+ matches at 85%+ in any sport, else no bet) | 6 of 7 | 6 | 100.0% | 90.1% | +5.8% | 3 | 3 v 3 |
 | earliest kick-off within 2 points of the top chance | 6 of 7 | 6 | 100.0% | 91.8% | +4.7% | 1 | 1 v 1 |
 | latest kick-off within 2 points of the top chance | 6 of 7 | 6 | 100.0% | 91.9% | +5.4% | 2 | 2 v 2 |
 | well covered: priced by 12+ bookmakers | 6 of 7 | 6 | 100.0% | 90.4% | +7.5% | 3 | 3 v 3 |
@@ -136,3 +138,5 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 | soccer, 80%+ | 108 | 83.3% | -2.9 (-0.9) | -2.9 (-0.9) | +0.0 (+0.0) | +1.0 (+0.3) |
 | handball, 80%+ | 10 | 90.0% | +3.6 (+0.3) | +3.6 (+0.3) | +9.8 (+0.8) | +8.4 (+0.7) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
+
+Failed ESPN requests in the last run: 12

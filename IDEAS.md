@@ -1093,3 +1093,6 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 - BLOCKED: tennis favourite calibration before the Australian Open (2/2/2): the odds history is in third-party repositories the scheduled task cannot read. The owner could add them in a new chat, or supply tennis-data.co.uk files.
 - NEW: spread blend for NBA once a season with more ESPN lines exists (2/1/2); NFL spreads v moneyline for the January pool (2/2/2).
 
+
+## Added 23 Dec 2026 evening review
+- Basketball favourites only on deep days (3+ matches at 85%+): replay 44/44, +5.8% after tax, 13 days differ (13 v 12). Status: measuring in fav_replay (stack of two leading filters, overfit risk; impact 3, confidence 2, effort 1). Promote to a live shadow in mid-January if it still leads.

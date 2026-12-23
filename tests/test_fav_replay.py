@@ -157,3 +157,6 @@ check("shrinkage with no history is neutral", fr.group_factors([]) == {})
 check("rule exists: well covered", "well covered: priced by 12+ bookmakers" in fr.RULES)
 check("well covered rule keeps a deep-market favourite", fr.choose([dict(agree, books=14)], "well covered: priced by 12+ bookmakers") is not None)
 check("well covered rule drops a thin-market favourite", fr.choose([dict(agree, books=5)], "well covered: priced by 12+ bookmakers") is None)
+
+check("rule exists: basketball on deep days", fr.BBALL_DEPTH_NAME in fr.RULES)
+check("basketball deep days: no bet on a shallow day", fr.choose(_pool[:2], fr.BBALL_DEPTH_NAME) is None)

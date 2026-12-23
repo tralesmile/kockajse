@@ -1901,3 +1901,16 @@ Ideas considered (6 with the backlog): coverage filter (built, dropped), Shin de
 Built: one replay rule + tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single / banker (replay 93.9%; live 11 of 13); abstention gates (depth 3, unanimity, 90%+) 96-98% on 44-48 bets (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: depth gate against the 90% gate at about 20 skipped days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-23 (evening review): basketball-on-deep-days rule added to the favourite replay
+
+Measured:
+- Ticket 75 won (Seattle 1.06); ticket 76 not yet settled. Real safe singles since 10 Dec 11 of 13. AI v no-AI: still no AI days (search quota), prompts unchanged.
+- Replay, 49 settled days: real rule 46/49 (93.9%, -1.0% after tax).
+- NEW rule "basketball only on deep days" (the two leading filters combined: basketball favourites only, and only when 3+ matches in any sport reach 85%): 44/44 (100%, +5.8% after tax), but it bets on 44 of 51 days and differs from the real rule on 13 days (wins there 13 v 12). It is a stack of two filters chosen after seeing the same days, so it is a lead for the shadow list, not proof; a 100% rate on 44 bets is still compatible with a true rate near 93%.
+Researched: no new search; ESPN is blocked in this sandbox (cached results used); add_repo was not available, the repository was cloned with gh.
+Ideas considered (7 with the backlog): basketball-on-deep-days (built, lead), Shin de-vig (dropped), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner stand-down under 90%, depth/unanimity gates, coverage filter (dropped 23 Dec).
+Built: one replay rule + 2 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: real safe single / banker (replay 93.9%; live 11 of 13); abstention gates (depth 3, unanimity, 90%+) 96-98% and basketball-on-deep-days 44/44 (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax at closing prices; go/no-go NO-GO.
+To measure next: depth gate and basketball-on-deep-days against the real rule at about 20 skipped days; if both still lead by mid-January, add the depth gate as a live shadow. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
