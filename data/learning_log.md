@@ -1914,3 +1914,17 @@ Ideas considered (7 with the backlog): basketball-on-deep-days (built, lead), Sh
 Built: one replay rule + 2 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single / banker (replay 93.9%; live 11 of 13); abstention gates (depth 3, unanimity, 90%+) 96-98% and basketball-on-deep-days 44/44 (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax at closing prices; go/no-go NO-GO.
 To measure next: depth gate and basketball-on-deep-days against the real rule at about 20 skipped days; if both still lead by mid-January, add the depth gate as a live shadow. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-24 (review): depth-gate threshold checked in the favourite replay
+
+Measured:
+- Ticket 76 won (Flensburg 1.05); real safe singles since 10 Dec 12 of 14 (both losses on sub-85% days, none foreseeable). AI v no-AI: still no AI days (search quota), prompts unchanged. Odds credits 733 (fine).
+- Replay, 50 settled days: real rule 47/50 (94.0%, -0.9% after tax).
+- NEW threshold check on the depth gate (is the 3+ cut-off a lucky choice?): 2+ matches at 85%: 47/48 (97.9%, +3.2%); 3+: 45/46 (97.8%, +3.1%); 5+: 38/39 (97.4%, +2.6%). The lead is stable across thresholds, so it is not an artefact of picking "3"; it bets on 39-48 of 52 days. Still a lead, not proof (the gate was found on the same days; one miss in 46 is compatible with a true rate near 93%).
+- Stacked gates fell to 47/49 (95.9%) after new days; basketball-on-deep-days 45/45 (100%, +5.7%).
+Researched: no new search; ESPN is blocked in this sandbox (cached results used); add_repo not available, cloned with gh.
+Ideas considered (6 with the backlog): depth threshold check (built, stable), Shin de-vig (dropped), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner stand-down under 90%, basketball-on-deep-days.
+Built: two replay rules + 3 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: real safe single / banker (replay 94.0%; live 12 of 14); depth gate 97-98% (any threshold 2-5) and basketball-on-deep-days 45/45 (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax at closing prices; go/no-go NO-GO.
+To measure next: depth gate against the real rule once about 20 days are skipped; add it as a live shadow in mid-January if it still leads. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.

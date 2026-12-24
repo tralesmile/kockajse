@@ -244,6 +244,10 @@ def _tight_sources(c, width=0.03):
 DEPTH_NAME = "deep days only: 3+ different matches at 85%+ (else no bet)"
 
 
+DEPTH2_NAME = "deep days, 2+ matches at 85%+ (threshold check, else no bet)"
+DEPTH5_NAME = "deep days, 5+ matches at 85%+ (threshold check, else no bet)"
+
+
 def _deep_day(pool, need=3, floor=0.85):
     """Pool-level gate (winner's-curse view): a day whose best favourite stands alone is more
     likely to owe its top rank to a mis-priced chance than a day with several equally safe
@@ -265,7 +269,9 @@ def _bucketed(c, late):
 
 
 BBALL_DEPTH_NAME = "basketball only on deep days (3+ matches at 85%+ in any sport, else no bet)"
+DEPTH_NEED = {DEPTH_NAME: 3, BBALL_DEPTH_NAME: 3, DEPTH2_NAME: 2, DEPTH5_NAME: 5}
 STACK_NAME = "stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet)"
+DEPTH_NEED[STACK_NAME] = 3
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
 RULES = {
@@ -302,6 +308,8 @@ RULES = {
     DEPTH_NAME: (bot.calibrated_prob, 1.05, None),
     STACK_NAME: (bot.calibrated_prob, 1.05, _all_sources_agree),
     BBALL_DEPTH_NAME: (bot.calibrated_prob, 1.05, lambda c: c["sport_key"].startswith("basketball")),
+    DEPTH2_NAME: (bot.calibrated_prob, 1.05, None),
+    DEPTH5_NAME: (bot.calibrated_prob, 1.05, None),
     "earliest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, False), 1.05, None),
     "latest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, True), 1.05, None),
     "well covered: priced by 12+ bookmakers": (bot.calibrated_prob, 1.05, _well_covered),
@@ -314,7 +322,7 @@ def choose(pool, rule):
     """The one bet a rule takes from a day's pool (same order as bot.build_safe_single: the
     highest chance to four places, ties to the better taxed return), or None."""
     chance, floor, keep = RULES[rule]
-    if rule in (DEPTH_NAME, STACK_NAME, BBALL_DEPTH_NAME) and not _deep_day(pool):
+    if rule in DEPTH_NEED and not _deep_day(pool, DEPTH_NEED[rule]):
         return None
     cfg = bot.CONFIG.get("real_ticket") or {}
     best, best_key = None, None

@@ -1096,3 +1096,6 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ## Added 23 Dec 2026 evening review
 - Basketball favourites only on deep days (3+ matches at 85%+): replay 44/44, +5.8% after tax, 13 days differ (13 v 12). Status: measuring in fav_replay (stack of two leading filters, overfit risk; impact 3, confidence 2, effort 1). Promote to a live shadow in mid-January if it still leads.
+
+### 2026-12-24: depth-gate threshold check (built, replay only)
+Impact 2, confidence 4, effort 1. Depth 2+/3+/5+ at 85% give 97.9%/97.8%/97.4% over 39-48 bets: the gate's lead does not hinge on the cut-off. Status: measuring; live shadow candidate mid-January.

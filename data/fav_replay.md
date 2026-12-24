@@ -8,39 +8,41 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 
 | Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax | Days with another bet than the real rule | Wins there: rule v real |
 |---|---|---|---|---|---|---|---|
-| real rule (calibrated chance) | 49 of 51 | 46 | 93.9% | 91.0% | -1.0% | 0 | - |
-| without the point spread | 49 of 51 | 44 | 89.8% | 91.2% | -5.3% | 3 | 1 v 3 |
-| power chance everywhere | 50 of 51 | 46 | 92.0% | 92.6% | -2.4% | 10 | 9 v 10 |
-| sharp price, no power step | 48 of 51 | 44 | 91.7% | 89.2% | -3.3% | 11 | 10 v 11 |
-| average of all bookmakers | 48 of 51 | 44 | 91.7% | 88.5% | -3.4% | 12 | 11 v 12 |
-| lowest chance any source gives | 48 of 51 | 44 | 91.7% | 88.5% | -3.4% | 12 | 11 v 12 |
-| at most 2 points above the average bookmaker | 49 of 51 | 46 | 93.9% | 90.2% | -1.1% | 8 | 8 v 8 |
-| handball without the power step | 48 of 51 | 45 | 93.8% | 91.0% | -1.1% | 0 | - |
-| shortest average price | 49 of 51 | 45 | 91.8% | 93.9% | -3.3% | 11 | 10 v 11 |
-| lead bookmakers' tilt | 50 of 51 | 46 | 92.0% | 92.5% | -2.4% | 12 | 11 v 12 |
-| college basketball left out | 44 of 51 | 38 | 86.4% | 88.3% | -5.9% | 27 | 22 v 25 |
-| handball left out | 48 of 51 | 45 | 93.8% | 91.0% | -1.1% | 0 | - |
-| home favourites only | 49 of 51 | 46 | 93.9% | 90.9% | -1.1% | 5 | 5 v 5 |
-| price 1.07 or shorter first | 49 of 51 | 46 | 93.9% | 91.0% | -1.1% | 2 | 2 v 2 |
-| only matches the sharp bookmaker prices | 47 of 51 | 44 | 93.6% | 90.6% | -0.5% | 10 | 9 v 9 |
-| football and tennis chance cut by 3 points | 50 of 51 | 47 | 94.0% | 90.5% | -1.0% | 8 | 8 v 8 |
-| tennis left out | 49 of 51 | 46 | 93.9% | 91.0% | -1.0% | 1 | 1 v 1 |
-| football left out | 50 of 51 | 48 | 96.0% | 90.3% | +1.4% | 12 | 12 v 11 |
-| basketball only (college and NBA) | 49 of 51 | 47 | 95.9% | 90.1% | +1.5% | 13 | 13 v 12 |
-| no college basketball in November | 46 of 51 | 40 | 87.0% | 89.8% | -7.2% | 13 | 10 v 13 |
-| chance minus half the source disagreement | 48 of 51 | 45 | 93.8% | 88.9% | -1.2% | 4 | 4 v 4 |
-| lower confidence bound (chance minus one standard error over the bookmakers) | 50 of 51 | 47 | 94.0% | 82.5% | -0.2% | 14 | 13 v 13 |
-| median of the sources' chances | 49 of 51 | 46 | 93.9% | 90.3% | -1.1% | 4 | 4 v 4 |
-| unanimous sources: every source gives 85%+ (else no bet) | 48 of 51 | 46 | 95.8% | 91.3% | +1.0% | 0 | - |
-| tight sources: all four chances within 3 points (else no bet) | 50 of 51 | 40 | 80.0% | 86.3% | -12.3% | 43 | 35 v 42 |
-| deep days only: 3+ different matches at 85%+ (else no bet) | 45 of 51 | 44 | 97.8% | 91.4% | +3.1% | 0 | - |
-| stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 44 of 51 | 43 | 97.7% | 91.6% | +2.9% | 0 | - |
-| basketball only on deep days (3+ matches at 85%+ in any sport, else no bet) | 44 of 51 | 44 | 100.0% | 90.5% | +5.8% | 13 | 13 v 12 |
-| earliest kick-off within 2 points of the top chance | 50 of 51 | 47 | 94.0% | 90.8% | -0.8% | 6 | 6 v 6 |
-| latest kick-off within 2 points of the top chance | 47 of 51 | 44 | 93.6% | 90.5% | -1.1% | 10 | 10 v 10 |
-| well covered: priced by 12+ bookmakers | 47 of 51 | 42 | 89.4% | 87.6% | -2.3% | 29 | 25 v 27 |
-| real rule, floor 1.02 | 43 of 51 | 41 | 95.3% | 94.1% | -2.1% | 33 | 32 v 31 |
-| real rule, floor 1.10 | 49 of 51 | 38 | 77.6% | 87.1% | -14.9% | 45 | 36 v 44 |
+| real rule (calibrated chance) | 50 of 52 | 47 | 94.0% | 91.1% | -0.9% | 0 | - |
+| without the point spread | 50 of 52 | 45 | 90.0% | 91.2% | -5.1% | 3 | 1 v 3 |
+| power chance everywhere | 51 of 52 | 47 | 92.2% | 92.6% | -2.2% | 11 | 10 v 11 |
+| sharp price, no power step | 49 of 52 | 45 | 91.8% | 89.2% | -3.2% | 12 | 11 v 12 |
+| average of all bookmakers | 49 of 52 | 45 | 91.8% | 88.6% | -3.3% | 13 | 12 v 13 |
+| lowest chance any source gives | 49 of 52 | 45 | 91.8% | 88.6% | -3.3% | 13 | 12 v 13 |
+| at most 2 points above the average bookmaker | 50 of 52 | 47 | 94.0% | 90.2% | -1.0% | 9 | 9 v 9 |
+| handball without the power step | 49 of 52 | 46 | 93.9% | 91.0% | -1.0% | 1 | 1 v 1 |
+| shortest average price | 50 of 52 | 46 | 92.0% | 94.0% | -3.2% | 11 | 10 v 11 |
+| lead bookmakers' tilt | 51 of 52 | 47 | 92.2% | 92.5% | -2.3% | 13 | 12 v 13 |
+| college basketball left out | 45 of 52 | 39 | 86.7% | 88.4% | -5.7% | 27 | 22 v 25 |
+| handball left out | 49 of 52 | 46 | 93.9% | 91.0% | -1.0% | 1 | 1 v 1 |
+| home favourites only | 50 of 52 | 47 | 94.0% | 90.9% | -1.0% | 5 | 5 v 5 |
+| price 1.07 or shorter first | 50 of 52 | 47 | 94.0% | 91.0% | -1.0% | 2 | 2 v 2 |
+| only matches the sharp bookmaker prices | 48 of 52 | 45 | 93.8% | 90.6% | -0.4% | 10 | 9 v 9 |
+| football and tennis chance cut by 3 points | 51 of 52 | 48 | 94.1% | 90.5% | -0.9% | 8 | 8 v 8 |
+| tennis left out | 50 of 52 | 47 | 94.0% | 91.0% | -0.9% | 1 | 1 v 1 |
+| football left out | 51 of 52 | 49 | 96.1% | 90.3% | +1.5% | 12 | 12 v 11 |
+| basketball only (college and NBA) | 50 of 52 | 48 | 96.0% | 90.1% | +1.5% | 14 | 14 v 13 |
+| no college basketball in November | 47 of 52 | 41 | 87.2% | 89.9% | -7.0% | 13 | 10 v 13 |
+| chance minus half the source disagreement | 49 of 52 | 46 | 93.9% | 89.0% | -1.1% | 5 | 5 v 5 |
+| lower confidence bound (chance minus one standard error over the bookmakers) | 51 of 52 | 48 | 94.1% | 82.5% | -0.1% | 15 | 14 v 14 |
+| median of the sources' chances | 50 of 52 | 47 | 94.0% | 90.3% | -1.0% | 5 | 5 v 5 |
+| unanimous sources: every source gives 85%+ (else no bet) | 49 of 52 | 47 | 95.9% | 91.3% | +1.1% | 1 | 1 v 1 |
+| tight sources: all four chances within 3 points (else no bet) | 51 of 52 | 41 | 80.4% | 86.4% | -12.0% | 44 | 36 v 43 |
+| deep days only: 3+ different matches at 85%+ (else no bet) | 46 of 52 | 45 | 97.8% | 91.4% | +3.1% | 0 | - |
+| stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 49 of 52 | 47 | 95.9% | 91.3% | +1.1% | 1 | 1 v 1 |
+| basketball only on deep days (3+ matches at 85%+ in any sport, else no bet) | 45 of 52 | 45 | 100.0% | 90.5% | +5.7% | 14 | 14 v 13 |
+| deep days, 2+ matches at 85%+ (threshold check, else no bet) | 48 of 52 | 47 | 97.9% | 91.4% | +3.2% | 0 | - |
+| deep days, 5+ matches at 85%+ (threshold check, else no bet) | 39 of 52 | 38 | 97.4% | 91.7% | +2.6% | 0 | - |
+| earliest kick-off within 2 points of the top chance | 51 of 52 | 48 | 94.1% | 90.8% | -0.7% | 6 | 6 v 6 |
+| latest kick-off within 2 points of the top chance | 48 of 52 | 45 | 93.8% | 90.5% | -1.0% | 11 | 11 v 11 |
+| well covered: priced by 12+ bookmakers | 48 of 52 | 43 | 89.6% | 87.7% | -2.2% | 30 | 26 v 28 |
+| real rule, floor 1.02 | 43 of 52 | 41 | 95.3% | 94.1% | -2.1% | 33 | 32 v 31 |
+| real rule, floor 1.10 | 50 of 52 | 39 | 78.0% | 86.9% | -14.3% | 46 | 37 v 45 |
 
 ## Betting only on strong days
 
@@ -48,11 +50,11 @@ The real rule's pick, skipped when its chance is under the gate. Days skipped ar
 
 | Bet only when the chance is at least | Days with a bet | Share of days | Won | Win rate | Mean claimed chance | Return after tax per bet |
 |---|---|---|---|---|---|---|
-| any (today's rule) | 49 | 100% | 46 | 93.9% | 91.0% | -1.0% |
-| 85% | 48 | 98% | 46 | 95.8% | 91.3% | +1.1% |
-| 88% | 45 | 92% | 44 | 97.8% | 91.6% | +2.9% |
-| 90% | 40 | 82% | 39 | 97.5% | 91.8% | +2.5% |
-| 92% | 14 | 29% | 14 | 100.0% | 93.1% | +4.6% |
+| any (today's rule) | 50 | 100% | 47 | 94.0% | 91.1% | -0.9% |
+| 85% | 49 | 98% | 47 | 95.9% | 91.3% | +1.1% |
+| 88% | 46 | 92% | 45 | 97.8% | 91.6% | +3.0% |
+| 90% | 41 | 82% | 40 | 97.6% | 91.8% | +2.6% |
+| 92% | 14 | 28% | 14 | 100.0% | 93.1% | +4.6% |
 | 93% | 6 | 12% | 6 | 100.0% | 94.2% | +4.4% |
 
 ## Learned abstention (walk-forward)
@@ -61,10 +63,10 @@ The real rule's pick, skipped when favourites of 70%+ in the same sport group on
 
 | Skip a day when its sport's earlier favourites fell short by z | Days with a bet | Won | Win rate | Mean claimed chance | Return after tax per bet |
 |---|---|---|---|---|---|
-| never (today's rule) | 49 | 46 | 93.9% | 91.0% | -1.0% |
-| -2 | 32 | 30 | 93.8% | 91.3% | -1.2% |
-| -1.5 | 26 | 25 | 96.2% | 91.9% | +1.4% |
-| -1 | 24 | 23 | 95.8% | 91.8% | +1.1% |
+| never (today's rule) | 50 | 47 | 94.0% | 91.1% | -0.9% |
+| -2 | 33 | 31 | 93.9% | 91.3% | -1.0% |
+| -1.5 | 27 | 26 | 96.3% | 91.9% | +1.5% |
+| -1 | 25 | 24 | 96.0% | 91.8% | +1.2% |
 
 ## Walk-forward per-sport recalibration as the ranking chance
 
@@ -72,55 +74,57 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 
 | Rule | Days settled | Won | Win rate | Return after tax | Days with another bet | Wins there: rule v real |
 |---|---|---|---|---|---|---|
-| walk-forward sport shrinkage (k=30) | 49 | 44 | 89.8% | -5.0% | 11 | 9 v 11 |
+| walk-forward sport shrinkage (k=30) | 50 | 45 | 90.0% | -4.8% | 11 | 9 v 11 |
 
 ### Only days from 2026-12-17 (a fair test of every rule above)
 
 | Rule | Days settled | Won | Win rate | Mean claimed chance | Return after tax | Days with another bet than the real rule | Wins there: rule v real |
 |---|---|---|---|---|---|---|---|
-| real rule (calibrated chance) | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| without the point spread | 6 of 7 | 6 | 100.0% | 92.6% | +5.0% | 0 | - |
-| power chance everywhere | 6 of 7 | 6 | 100.0% | 94.3% | +7.8% | 3 | 3 v 3 |
-| sharp price, no power step | 6 of 7 | 6 | 100.0% | 90.2% | +4.7% | 2 | 2 v 2 |
-| average of all bookmakers | 6 of 7 | 6 | 100.0% | 89.4% | +4.5% | 3 | 3 v 3 |
-| lowest chance any source gives | 6 of 7 | 6 | 100.0% | 89.4% | +4.5% | 3 | 3 v 3 |
-| at most 2 points above the average bookmaker | 6 of 7 | 6 | 100.0% | 91.0% | +4.7% | 2 | 2 v 2 |
-| handball without the power step | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| shortest average price | 6 of 7 | 6 | 100.0% | 95.0% | +4.5% | 2 | 2 v 2 |
-| lead bookmakers' tilt | 6 of 7 | 6 | 100.0% | 94.3% | +7.7% | 4 | 4 v 4 |
-| college basketball left out | 6 of 7 | 6 | 100.0% | 90.4% | +7.8% | 3 | 3 v 3 |
-| handball left out | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| home favourites only | 6 of 7 | 6 | 100.0% | 91.8% | +4.7% | 2 | 2 v 2 |
-| price 1.07 or shorter first | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| only matches the sharp bookmaker prices | 6 of 7 | 6 | 100.0% | 92.1% | +5.1% | 1 | 1 v 1 |
-| football and tennis chance cut by 3 points | 6 of 7 | 6 | 100.0% | 91.4% | +4.7% | 1 | 1 v 1 |
-| tennis left out | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| football left out | 6 of 7 | 6 | 100.0% | 90.1% | +5.8% | 3 | 3 v 3 |
-| basketball only (college and NBA) | 6 of 7 | 6 | 100.0% | 90.1% | +5.8% | 3 | 3 v 3 |
-| no college basketball in November | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| chance minus half the source disagreement | 6 of 7 | 6 | 100.0% | 90.0% | +4.5% | 2 | 2 v 2 |
-| lower confidence bound (chance minus one standard error over the bookmakers) | 6 of 7 | 6 | 100.0% | 84.4% | +5.4% | 2 | 2 v 2 |
-| median of the sources' chances | 6 of 7 | 6 | 100.0% | 91.2% | +4.7% | 1 | 1 v 1 |
-| unanimous sources: every source gives 85%+ (else no bet) | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| tight sources: all four chances within 3 points (else no bet) | 6 of 7 | 6 | 100.0% | 88.2% | +7.7% | 6 | 6 v 6 |
-| deep days only: 3+ different matches at 85%+ (else no bet) | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 6 of 7 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
-| basketball only on deep days (3+ matches at 85%+ in any sport, else no bet) | 6 of 7 | 6 | 100.0% | 90.1% | +5.8% | 3 | 3 v 3 |
-| earliest kick-off within 2 points of the top chance | 6 of 7 | 6 | 100.0% | 91.8% | +4.7% | 1 | 1 v 1 |
-| latest kick-off within 2 points of the top chance | 6 of 7 | 6 | 100.0% | 91.9% | +5.4% | 2 | 2 v 2 |
-| well covered: priced by 12+ bookmakers | 6 of 7 | 6 | 100.0% | 90.4% | +7.5% | 3 | 3 v 3 |
-| real rule, floor 1.02 | 4 of 7 | 4 | 100.0% | 95.4% | +1.9% | 4 | 4 v 4 |
-| real rule, floor 1.10 | 6 of 7 | 6 | 100.0% | 88.8% | +8.8% | 6 | 6 v 6 |
+| real rule (calibrated chance) | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
+| without the point spread | 7 of 8 | 7 | 100.0% | 92.5% | +4.9% | 0 | - |
+| power chance everywhere | 7 of 8 | 7 | 100.0% | 94.1% | +7.3% | 4 | 4 v 4 |
+| sharp price, no power step | 7 of 8 | 7 | 100.0% | 90.2% | +4.6% | 3 | 3 v 3 |
+| average of all bookmakers | 7 of 8 | 7 | 100.0% | 89.5% | +4.5% | 4 | 4 v 4 |
+| lowest chance any source gives | 7 of 8 | 7 | 100.0% | 89.5% | +4.5% | 4 | 4 v 4 |
+| at most 2 points above the average bookmaker | 7 of 8 | 7 | 100.0% | 91.1% | +4.6% | 3 | 3 v 3 |
+| handball without the power step | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 1 | 1 v 1 |
+| shortest average price | 7 of 8 | 7 | 100.0% | 95.0% | +4.5% | 2 | 2 v 2 |
+| lead bookmakers' tilt | 7 of 8 | 7 | 100.0% | 94.0% | +7.2% | 5 | 5 v 5 |
+| college basketball left out | 7 of 8 | 7 | 100.0% | 90.6% | +7.3% | 3 | 3 v 3 |
+| handball left out | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 1 | 1 v 1 |
+| home favourites only | 7 of 8 | 7 | 100.0% | 91.8% | +4.6% | 2 | 2 v 2 |
+| price 1.07 or shorter first | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
+| only matches the sharp bookmaker prices | 7 of 8 | 7 | 100.0% | 92.1% | +5.0% | 1 | 1 v 1 |
+| football and tennis chance cut by 3 points | 7 of 8 | 7 | 100.0% | 91.4% | +4.6% | 1 | 1 v 1 |
+| tennis left out | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
+| football left out | 7 of 8 | 7 | 100.0% | 90.4% | +5.6% | 3 | 3 v 3 |
+| basketball only (college and NBA) | 7 of 8 | 7 | 100.0% | 90.3% | +5.6% | 4 | 4 v 4 |
+| no college basketball in November | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
+| chance minus half the source disagreement | 7 of 8 | 7 | 100.0% | 90.1% | +4.5% | 3 | 3 v 3 |
+| lower confidence bound (chance minus one standard error over the bookmakers) | 7 of 8 | 7 | 100.0% | 84.3% | +5.2% | 3 | 3 v 3 |
+| median of the sources' chances | 7 of 8 | 7 | 100.0% | 91.2% | +4.6% | 2 | 2 v 2 |
+| unanimous sources: every source gives 85%+ (else no bet) | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 1 | 1 v 1 |
+| tight sources: all four chances within 3 points (else no bet) | 7 of 8 | 7 | 100.0% | 88.7% | +7.2% | 7 | 7 v 7 |
+| deep days only: 3+ different matches at 85%+ (else no bet) | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
+| stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 1 | 1 v 1 |
+| basketball only on deep days (3+ matches at 85%+ in any sport, else no bet) | 7 of 8 | 7 | 100.0% | 90.3% | +5.6% | 4 | 4 v 4 |
+| deep days, 2+ matches at 85%+ (threshold check, else no bet) | 7 of 8 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
+| deep days, 5+ matches at 85%+ (threshold check, else no bet) | 6 of 8 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
+| earliest kick-off within 2 points of the top chance | 7 of 8 | 7 | 100.0% | 91.6% | +4.6% | 1 | 1 v 1 |
+| latest kick-off within 2 points of the top chance | 7 of 8 | 7 | 100.0% | 91.8% | +5.2% | 3 | 3 v 3 |
+| well covered: priced by 12+ bookmakers | 7 of 8 | 7 | 100.0% | 90.6% | +7.0% | 4 | 4 v 4 |
+| real rule, floor 1.02 | 4 of 8 | 4 | 100.0% | 95.4% | +1.9% | 4 | 4 v 4 |
+| real rule, floor 1.10 | 7 of 8 | 7 | 100.0% | 87.7% | +9.6% | 7 | 7 v 7 |
 
 ## Every settled favourite by average price
 
 | Average price | Matches | Won | Calibrated chance | Return after tax |
 |---|---|---|---|---|
-| 1.00 to under 1.07 | 159 | 94.3% | 93.7% | -2.9% |
+| 1.00 to under 1.07 | 161 | 94.4% | 93.7% | -2.8% |
 | 1.07 to under 1.12 | 137 | 84.7% | 88.4% | -8.7% |
-| 1.12 to under 1.18 | 185 | 80.5% | 84.2% | -9.7% |
-| 1.18 to under 1.25 | 199 | 80.4% | 79.4% | -5.1% |
-| 1.25 to under 1.60 | 371 | 72.8% | 73.6% | -8.2% |
+| 1.12 to under 1.18 | 186 | 80.6% | 84.2% | -9.5% |
+| 1.18 to under 1.25 | 200 | 80.5% | 79.4% | -5.0% |
+| 1.25 to under 1.60 | 374 | 72.7% | 73.6% | -8.3% |
 
 ## Are the chances right? Every settled favourite
 
@@ -128,15 +132,15 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 1052 | 80.3% | -1.2 (-1.0) | -2.2 (-1.9) | +0.3 (+0.3) | +0.7 (+0.6) |
-| 70%-80% | 493 | 74.6% | -0.1 (-0.0) | -0.7 (-0.3) | +1.1 (+0.6) | +1.5 (+0.7) |
-| 80%-85% | 209 | 78.9% | -3.6 (-1.4) | -4.7 (-1.8) | -2.2 (-0.8) | -1.7 (-0.6) |
+| all favourites 70%+ | 1059 | 80.4% | -1.2 (-1.0) | -2.1 (-1.9) | +0.4 (+0.3) | +0.8 (+0.6) |
+| 70%-80% | 497 | 74.6% | -0.1 (-0.0) | -0.7 (-0.3) | +1.1 (+0.6) | +1.5 (+0.7) |
+| 80%-85% | 210 | 79.0% | -3.5 (-1.3) | -4.6 (-1.8) | -2.1 (-0.8) | -1.6 (-0.6) |
 | 85%-90% | 172 | 85.5% | -1.9 (-0.8) | -3.4 (-1.4) | -0.1 (-0.1) | +0.3 (+0.1) |
-| 90%-101% | 178 | 92.7% | -0.8 (-0.4) | -2.3 (-1.4) | +1.5 (+0.7) | +1.9 (+0.9) |
-| basketball_ncaab, 80%+ | 383 | 85.9% | -2.5 (-1.6) | -4.2 (-2.8) | -1.0 (-0.6) | -0.6 (-0.4) |
-| basketball_nba, 80%+ | 43 | 86.0% | +1.8 (+0.3) | -0.1 (-0.0) | +1.8 (+0.3) | +2.5 (+0.4) |
+| 90%-101% | 180 | 92.8% | -0.7 (-0.4) | -2.2 (-1.4) | +1.6 (+0.8) | +2.0 (+0.9) |
+| basketball_ncaab, 80%+ | 384 | 85.9% | -2.5 (-1.6) | -4.2 (-2.8) | -0.9 (-0.5) | -0.6 (-0.4) |
+| basketball_nba, 80%+ | 44 | 86.4% | +2.2 (+0.4) | +0.3 (+0.1) | +2.2 (+0.4) | +2.9 (+0.5) |
 | soccer, 80%+ | 108 | 83.3% | -2.9 (-0.9) | -2.9 (-0.9) | +0.0 (+0.0) | +1.0 (+0.3) |
-| handball, 80%+ | 10 | 90.0% | +3.6 (+0.3) | +3.6 (+0.3) | +9.8 (+0.8) | +8.4 (+0.7) |
+| handball, 80%+ | 11 | 90.9% | +4.0 (+0.4) | +4.0 (+0.4) | +10.3 (+0.9) | +8.9 (+0.8) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
 
-Failed ESPN requests in the last run: 12
+Failed ESPN requests in the last run: 16

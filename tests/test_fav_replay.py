@@ -160,3 +160,7 @@ check("well covered rule drops a thin-market favourite", fr.choose([dict(agree, 
 
 check("rule exists: basketball on deep days", fr.BBALL_DEPTH_NAME in fr.RULES)
 check("basketball deep days: no bet on a shallow day", fr.choose(_pool[:2], fr.BBALL_DEPTH_NAME) is None)
+
+check("depth threshold rules exist", fr.DEPTH2_NAME in fr.RULES and fr.DEPTH5_NAME in fr.RULES)
+check("depth 2+: two safe matches pass", fr.choose(_pool[:2], fr.DEPTH2_NAME) is not None)
+check("depth 5+: three safe matches fail", fr.choose(_pool[:3], fr.DEPTH5_NAME) is None)
