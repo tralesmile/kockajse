@@ -34,14 +34,14 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | unanimous sources: every source gives 85%+ (else no bet) | 49 of 52 | 47 | 95.9% | 91.3% | +1.1% | 1 | 1 v 1 |
 | tight sources: all four chances within 3 points (else no bet) | 51 of 52 | 41 | 80.4% | 86.4% | -12.0% | 44 | 36 v 43 |
 | deep days only: 3+ different matches at 85%+ (else no bet) | 46 of 52 | 45 | 97.8% | 91.4% | +3.1% | 0 | - |
-| stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 49 of 52 | 47 | 95.9% | 91.3% | +1.1% | 1 | 1 v 1 |
+| stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet) | 45 of 52 | 44 | 97.8% | 91.6% | +3.0% | 1 | 1 v 1 |
 | basketball only on deep days (3+ matches at 85%+ in any sport, else no bet) | 45 of 52 | 45 | 100.0% | 90.5% | +5.7% | 14 | 14 v 13 |
 | deep days, 2+ matches at 85%+ (threshold check, else no bet) | 48 of 52 | 47 | 97.9% | 91.4% | +3.2% | 0 | - |
 | deep days, 5+ matches at 85%+ (threshold check, else no bet) | 39 of 52 | 38 | 97.4% | 91.7% | +2.6% | 0 | - |
 | earliest kick-off within 2 points of the top chance | 51 of 52 | 48 | 94.1% | 90.8% | -0.7% | 6 | 6 v 6 |
 | latest kick-off within 2 points of the top chance | 48 of 52 | 45 | 93.8% | 90.5% | -1.0% | 11 | 11 v 11 |
 | well covered: priced by 12+ bookmakers | 48 of 52 | 43 | 89.6% | 87.7% | -2.2% | 30 | 26 v 28 |
-| real rule, floor 1.02 | 43 of 52 | 41 | 95.3% | 94.1% | -2.1% | 33 | 32 v 31 |
+| real rule, floor 1.02 | 44 of 52 | 42 | 95.5% | 94.0% | -2.0% | 34 | 33 v 32 |
 | real rule, floor 1.10 | 50 of 52 | 39 | 78.0% | 86.9% | -14.3% | 46 | 37 v 45 |
 
 ## Betting only on strong days
@@ -113,18 +113,18 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | earliest kick-off within 2 points of the top chance | 7 of 8 | 7 | 100.0% | 91.6% | +4.6% | 1 | 1 v 1 |
 | latest kick-off within 2 points of the top chance | 7 of 8 | 7 | 100.0% | 91.8% | +5.2% | 3 | 3 v 3 |
 | well covered: priced by 12+ bookmakers | 7 of 8 | 7 | 100.0% | 90.6% | +7.0% | 4 | 4 v 4 |
-| real rule, floor 1.02 | 4 of 8 | 4 | 100.0% | 95.4% | +1.9% | 4 | 4 v 4 |
+| real rule, floor 1.02 | 5 of 8 | 5 | 100.0% | 94.8% | +2.0% | 5 | 5 v 5 |
 | real rule, floor 1.10 | 7 of 8 | 7 | 100.0% | 87.7% | +9.6% | 7 | 7 v 7 |
 
 ## Every settled favourite by average price
 
 | Average price | Matches | Won | Calibrated chance | Return after tax |
 |---|---|---|---|---|
-| 1.00 to under 1.07 | 161 | 94.4% | 93.7% | -2.8% |
+| 1.00 to under 1.07 | 163 | 94.5% | 93.7% | -2.8% |
 | 1.07 to under 1.12 | 137 | 84.7% | 88.4% | -8.7% |
 | 1.12 to under 1.18 | 186 | 80.6% | 84.2% | -9.5% |
-| 1.18 to under 1.25 | 200 | 80.5% | 79.4% | -5.0% |
-| 1.25 to under 1.60 | 374 | 72.7% | 73.6% | -8.3% |
+| 1.18 to under 1.25 | 201 | 80.6% | 79.4% | -4.9% |
+| 1.25 to under 1.60 | 377 | 72.7% | 73.6% | -8.4% |
 
 ## Are the chances right? Every settled favourite
 
@@ -132,15 +132,13 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 1059 | 80.4% | -1.2 (-1.0) | -2.1 (-1.9) | +0.4 (+0.3) | +0.8 (+0.6) |
-| 70%-80% | 497 | 74.6% | -0.1 (-0.0) | -0.7 (-0.3) | +1.1 (+0.6) | +1.5 (+0.7) |
+| all favourites 70%+ | 1065 | 80.4% | -1.1 (-1.0) | -2.1 (-1.9) | +0.4 (+0.3) | +0.8 (+0.6) |
+| 70%-80% | 501 | 74.7% | -0.1 (-0.0) | -0.7 (-0.4) | +1.1 (+0.6) | +1.4 (+0.7) |
 | 80%-85% | 210 | 79.0% | -3.5 (-1.3) | -4.6 (-1.8) | -2.1 (-0.8) | -1.6 (-0.6) |
 | 85%-90% | 172 | 85.5% | -1.9 (-0.8) | -3.4 (-1.4) | -0.1 (-0.1) | +0.3 (+0.1) |
-| 90%-101% | 180 | 92.8% | -0.7 (-0.4) | -2.2 (-1.4) | +1.6 (+0.8) | +2.0 (+0.9) |
-| basketball_ncaab, 80%+ | 384 | 85.9% | -2.5 (-1.6) | -4.2 (-2.8) | -0.9 (-0.5) | -0.6 (-0.4) |
+| 90%-101% | 182 | 92.9% | -0.6 (-0.3) | -2.1 (-1.3) | +1.7 (+0.8) | +2.1 (+1.0) |
+| basketball_ncaab, 80%+ | 386 | 86.0% | -2.5 (-1.5) | -4.1 (-2.8) | -0.9 (-0.5) | -0.6 (-0.3) |
 | basketball_nba, 80%+ | 44 | 86.4% | +2.2 (+0.4) | +0.3 (+0.1) | +2.2 (+0.4) | +2.9 (+0.5) |
 | soccer, 80%+ | 108 | 83.3% | -2.9 (-0.9) | -2.9 (-0.9) | +0.0 (+0.0) | +1.0 (+0.3) |
 | handball, 80%+ | 11 | 90.9% | +4.0 (+0.4) | +4.0 (+0.4) | +10.3 (+0.9) | +8.9 (+0.8) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
-
-Failed ESPN requests in the last run: 16
