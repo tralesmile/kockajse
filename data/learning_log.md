@@ -1928,3 +1928,15 @@ Ideas considered (6 with the backlog): depth threshold check (built, stable), Sh
 Built: two replay rules + 3 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single / banker (replay 94.0%; live 12 of 14); depth gate 97-98% (any threshold 2-5) and basketball-on-deep-days 45/45 (lead, not proof). Return after tax at close: late tax-proof singles -1.8%, late wide favourites -2.2%; NOTHING beats the tax at closing prices; go/no-go NO-GO.
 To measure next: depth gate against the real rule once about 20 days are skipped; add it as a live shadow in mid-January if it still leads. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-24 (evening review): depth gate promoted to a live shadow
+
+Measured:
+- Ticket 76 won; real safe singles since 10 Dec 12 of 14. Replay (cached, 50 days): real rule 47/50 (94.0%, -0.9% after tax); depth gate 45/46 (97.8%, +3.1%), stable at 2+/3+/5+. Scoreboard: nothing beats the 15% tax at closing; late wide favourites -2.1%, tax-proof late singles -1.7%.
+- AI v no-AI: still no AI days (search quota), prompts unchanged.
+Researched: no new search; ESPN blocked in this sandbox, cached results used; add_repo not available, repository cloned with gh.
+Ideas considered (8 with the backlog): live depth-gate shadow (built), basketball-on-deep-days shadow, NHL/NFL/MMA after 1 Jan, Kelly-style abstention, extremised source average (forecasting tournaments), exchange-v-sharp gate (prediction markets), Brier-weighted blend, two-day rule. Scores in IDEAS.md.
+Built: shadow "safe_deep" (bot.deep_day + shadow_tickets, closing tier, audit pair safe_deep v safe_cal) and tests/test_safe_deep.py. All tests pass. The real ticket, stake, tax and paper mode are unchanged; no preview.
+LEADERS: win rate: real safe single / banker (replay 94.0%; live 12 of 14); depth gate 97-98% (replay, lead not proof, now measured live as safe_deep). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_deep v safe_cal on live days (about 20 skipped days needed); then decide whether the real ticket abstains on thin days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.

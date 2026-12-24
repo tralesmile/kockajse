@@ -464,7 +464,7 @@ TICKET_STRATEGIES = ("actual", "actual_best", "ai_own", "market", "tax_best", "t
                      "old_shortlist", "banker_double", "late_ticket", "late_ticket_best", "veto_ticket", "veto_ticket_best",
                      "prev_rule", "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt", "close_tilt",
                      "momentum_tilt", "safe_cal", "safe_power", "safe_120", "safe_110",
-                     "safe_momentum", "safe_no_tennis", "safe_prop", "safe_nospread")
+                     "safe_momentum", "safe_no_tennis", "safe_deep", "safe_prop", "safe_nospread")
 
 
 def ticket_joint_calibration(shadow_rows, edges=(0.0, 0.30, 0.45, 0.60, 0.75, 1.01), min_n=5):
@@ -548,7 +548,7 @@ def closing_calibration(shadow_rows, closing_rows, edges=(0.0, 0.45, 0.70, 1.01)
 
 
 # Experiments and the ticket they are meant to beat, compared on the same days.
-EXPERIMENT_PAIRS = (("safe_cal", "safe_nospread"), ("safe_cal", "safe_prop"), ("safe_cal", "safe_power"), ("safe_momentum", "safe_cal"), ("safe_cal", "safe_120"), ("safe_cal", "safe_110"), ("safe_cal", "safe_no_tennis"), ("safe_maximin", "safe_cal"), ("momentum_tilt", "max_chance"), ("close_tilt", "max_chance"), ("league_tilt", "max_chance"),
+EXPERIMENT_PAIRS = (("safe_cal", "safe_nospread"), ("safe_cal", "safe_prop"), ("safe_cal", "safe_power"), ("safe_momentum", "safe_cal"), ("safe_cal", "safe_120"), ("safe_cal", "safe_110"), ("safe_cal", "safe_no_tennis"), ("safe_deep", "safe_cal"), ("safe_maximin", "safe_cal"), ("momentum_tilt", "max_chance"), ("close_tilt", "max_chance"), ("league_tilt", "max_chance"),
                     ("max_chance", "actual"), ("tight_ticket", "actual"),
                     ("old_shortlist", "actual"))
 

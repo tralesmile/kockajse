@@ -1099,3 +1099,13 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
 ### 2026-12-24: depth-gate threshold check (built, replay only)
 Impact 2, confidence 4, effort 1. Depth 2+/3+/5+ at 85% give 97.9%/97.8%/97.4% over 39-48 bets: the gate's lead does not hinge on the cut-off. Status: measuring; live shadow candidate mid-January.
+
+## Brainstorm 24 Dec 2026 evening review (impact/confidence/effort)
+- LIVE (built): safe_deep shadow, the safe single only on deep days (3+ matches at calibrated 85%+). Replay 45/46 (97.8%, +3.1%) v 47/50 real. 3/4/1. Out-of-sample results start now instead of mid-January.
+- NEW: basketball-only-on-deep-days as a second live shadow once safe_deep has 10+ days (3/2/1; overfit risk).
+- NEW: NHL/NFL/MMA heavy favourites after 1 Jan (2/2/2).
+- NEW (unconventional, finance): Kelly-style abstention, skip when claimed chance minus 1 se is under the break-even chance (2/2/2). Close to the dropped lower-confidence-bound rule, test only with new days.
+- NEW (unconventional, forecasting tournaments): extremising the average of the four sources' chances, as aggregators do (2/2/2).
+- NEW (prediction markets): compare the exchange (Betfair/Matchbook) price with the sharp book as a gate (2/2/3).
+- NEW: Brier-weighted source blend (2/2/2); Shin de-vig stays dropped.
+- NEW: two-day rule, abstain after a lost banker day (1/1/1, probably noise).

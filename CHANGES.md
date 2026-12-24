@@ -2,6 +2,12 @@
 
 Newest first. Each new entry is emailed automatically.
 
+## 2026-12-24 (evening): a new side test skips days with only one safe bet
+
+- A new "deep day" side test now runs beside your ticket. It picks the same safest bet, but only on days when at least 3 matches look 85% or better, and it skips the other days.
+- Why: on 46 past days this rule won 45 times (98%) against 47 of 50 (94%) for your current rule. That is a lead, not proof, because the rule was found on the same days.
+- Your ticket, stake, tax and paper mode are unchanged, and nothing here beats the 15% tax. Results show up in the scoreboard as they settle; I will recommend a change only after about 20 skipped days.
+
 ## 2026-12-17 (evening): the "weaker day" warning now starts at 90%
 
 - Your email now warns you when the day's safest bet has under a 90% chance (before: under 85%). Your pick, stake and tax are unchanged.
