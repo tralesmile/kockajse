@@ -16,18 +16,18 @@ Each archived day replayed with the ticket rule on match-winner bets (no AI), fo
 
 | Total odds | Price | Days | Mean legs | Mean odds | Win chance | Return after tax |
 |---|---|---|---|---|---|---|
-| 1.30-1.82 | average | 51 | 1.1 | 1.38 | 72% | -4.6% |
-| 1.60-2.24 | average | 51 | 1.2 | 1.71 | 58% | -6.7% |
-| 2.00-2.80 | average | 51 | 1.9 | 2.12 | 46% | -9.7% |
-| 2.50-3.50 | average | 51 | 2.1 | 2.60 | 38% | -11.6% |
-| 1.30-1.82 | best | 51 | 1.1 | 1.44 | 73% | -0.7% |
-| 1.60-2.24 | best | 51 | 1.6 | 1.78 | 59% | -1.6% |
-| 2.00-2.80 | best | 51 | 2.3 | 2.25 | 48% | -2.5% |
-| 2.50-3.50 | best | 51 | 2.6 | 2.77 | 39% | -3.0% |
+| 1.30-1.82 | average | 52 | 1.1 | 1.38 | 72% | -4.6% |
+| 1.60-2.24 | average | 52 | 1.2 | 1.71 | 58% | -6.8% |
+| 2.00-2.80 | average | 52 | 1.9 | 2.12 | 46% | -9.8% |
+| 2.50-3.50 | average | 52 | 2.1 | 2.61 | 37% | -11.6% |
+| 1.30-1.82 | best | 52 | 1.1 | 1.44 | 73% | -0.8% |
+| 1.60-2.24 | best | 52 | 1.6 | 1.79 | 59% | -1.8% |
+| 2.00-2.80 | best | 52 | 2.3 | 2.25 | 47% | -2.6% |
+| 2.50-3.50 | best | 52 | 2.6 | 2.77 | 39% | -3.1% |
 
 ## Do closing chances predict results? (the win-rate yardstick)
 
-Bets with a price within an hour of kick-off, late strategies left out: 553 different legs won 371 times against 353.4 expected; 471 different fully settled tickets won 278 against 251.2 (tickets share legs, so they are not independent).
+Bets with a price within an hour of kick-off, late strategies left out: 553 different legs won 371 times against 353.4 expected; 474 different fully settled tickets won 280 against 253.0 (tickets share legs, so they are not independent).
 
 | Leg chance at close | Legs | Won | Expected |
 |---|---|---|---|
@@ -41,14 +41,14 @@ The ticket rule (match winners, no AI) with total odds from your minimum up to t
 
 | Period | Price | Ceiling | Days | Days differing | Win chance | Corrected win chance | se | Corrected return after tax |
 |---|---|---|---|---|---|---|---|---|
-| all days | average | 2.80 | 51 | 4 | +0.41 | +0.41 | 0.21 | -0.00 |
-| from 2026-12-01 | average | 2.80 | 23 | 2 | +0.54 | +0.54 | 0.40 | +0.02 |
-| all days | average | 2.65 | 51 | 9 | +0.52 | +0.49 | 0.21 | -0.08 |
-| from 2026-12-01 | average | 2.65 | 23 | 5 | +0.66 | +0.64 | 0.39 | -0.07 |
-| all days | best | 2.80 | 51 | 17 | +1.80 | +1.82 | 0.42 | +0.01 |
-| from 2026-12-01 | best | 2.80 | 23 | 5 | +0.76 | +0.79 | 0.34 | +0.02 |
-| all days | best | 2.65 | 51 | 26 | +2.38 | +2.37 | 0.48 | -0.30 |
-| from 2026-12-01 | best | 2.65 | 23 | 10 | +1.36 | +1.29 | 0.47 | -0.48 |
+| all days | average | 2.80 | 52 | 5 | +0.41 | +0.42 | 0.21 | +0.02 |
+| from 2026-12-01 | average | 2.80 | 24 | 3 | +0.53 | +0.55 | 0.38 | +0.06 |
+| all days | average | 2.65 | 52 | 10 | +0.55 | +0.56 | 0.22 | -0.07 |
+| from 2026-12-01 | average | 2.65 | 24 | 6 | +0.73 | +0.77 | 0.40 | -0.04 |
+| all days | best | 2.80 | 52 | 18 | +1.79 | +1.82 | 0.42 | +0.01 |
+| from 2026-12-01 | best | 2.80 | 24 | 6 | +0.78 | +0.85 | 0.33 | +0.02 |
+| all days | best | 2.65 | 52 | 27 | +2.41 | +2.42 | 0.47 | -0.28 |
+| from 2026-12-01 | best | 2.65 | 24 | 11 | +1.47 | +1.46 | 0.48 | -0.43 |
 
 ## Which bet types pay after tax?
 
@@ -236,7 +236,7 @@ A favourite's average price times the sharp chance should be below 1 (the bookma
 
 | Sport | Matches | Average price x sharp chance | Check |
 |---|---|---|---|
-| Basketball | 994 | 0.956 | ok |
+| Basketball | 1000 | 0.956 | ok |
 | Football | 609 | 0.961 | ok |
 | Handball | 41 | 0.959 | ok |
 | Tennis | 48 | 0.966 | ok |
@@ -247,18 +247,19 @@ Win chance at close is the quick judge (plus is better); wins are slow and noisy
 
 | Experiment | Control | Days | Differ | Scored at close | Win chance gain (points) | se | Settled | Wins | Control wins |
 |---|---|---|---|---|---|---|---|---|---|
-| safe_cal | safe_nospread | 7 | 0 | 0 | - | - | 0 | 0 | 0 |
-| safe_cal | safe_prop | 7 | 1 | 1 | +4.2 | - | 1 | 1 | 1 |
+| safe_cal | safe_nospread | 8 | 0 | 0 | - | - | 0 | 0 | 0 |
+| safe_cal | safe_prop | 8 | 1 | 1 | +4.2 | - | 1 | 1 | 1 |
 | safe_cal | safe_power | 7 | 2 | 2 | -4.9 | 4.0 | 2 | 1 | 2 |
 | safe_momentum | safe_cal | 11 | 0 | 0 | - | - | 0 | 0 | 0 |
 | safe_cal | safe_120 | 4 | 4 | 4 | +9.8 | 1.5 | 4 | 3 | 4 |
-| safe_cal | safe_110 | 9 | 9 | 9 | +4.9 | 1.2 | 9 | 9 | 9 |
-| safe_cal | safe_no_tennis | 9 | 0 | 0 | - | - | 0 | 0 | 0 |
-| safe_maximin | safe_cal | 8 | 5 | 5 | -1.7 | 0.7 | 5 | 5 | 5 |
+| safe_cal | safe_110 | 10 | 9 | 9 | +4.9 | 1.2 | 9 | 9 | 9 |
+| safe_cal | safe_no_tennis | 10 | 0 | 0 | - | - | 0 | 0 | 0 |
+| safe_deep | safe_cal | 0 | 0 | 0 | - | - | 0 | 0 | 0 |
+| safe_maximin | safe_cal | 9 | 5 | 5 | -1.7 | 0.7 | 5 | 5 | 5 |
 | momentum_tilt | max_chance | 13 | 5 | 5 | -0.6 | 1.7 | 5 | 1 | 2 |
-| close_tilt | max_chance | 16 | 7 | 7 | -1.3 | 1.3 | 7 | 3 | 3 |
-| league_tilt | max_chance | 16 | 3 | 3 | -2.3 | 1.9 | 3 | 2 | 1 |
-| max_chance | actual | 22 | 15 | 13 | -55.0 | 2.7 | 14 | 7 | 11 |
+| close_tilt | max_chance | 17 | 7 | 7 | -1.3 | 1.3 | 7 | 3 | 3 |
+| league_tilt | max_chance | 17 | 3 | 3 | -2.3 | 1.9 | 3 | 2 | 1 |
+| max_chance | actual | 23 | 16 | 13 | -55.0 | 2.7 | 14 | 7 | 11 |
 | tight_ticket | actual | 1 | 0 | 0 | - | - | 0 | 0 | 0 |
 | old_shortlist | actual | 3 | 3 | 0 | - | - | 3 | 2 | 2 |
 
@@ -269,4 +270,4 @@ Daily means from the price archive. A "good match" has a favourite whose chance 
 | Period | Days | Leagues | Matches | Good matches | Ticket win chance |
 |---|---|---|---|---|---|
 | 28 days before 2026-12-09 | 28 | 10.2 | 77 | 9.7 | 38.6% |
-| from 2026-12-09 | 16 | 10.1 | 72 | 9.1 | 38.4% |
+| from 2026-12-09 | 17 | 9.6 | 68 | 8.6 | 38.2% |
