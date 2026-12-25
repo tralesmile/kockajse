@@ -4,6 +4,11 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 25 Dec evening review (impact/confidence/effort)
+- LIVE TEST (selection): safe_deep skipped 25 Dec; the real single (Sydney Kings 71%) lost 97-98. First skipped day avoided a loss; 1 day only.
+- BUILT in the replay, DROPPED (diversification; 1/2/1): deep days across 2+ sports. 33/34 (97.1%) but bets 34 of 53 days v 46 for the plain gate at the same rate. Do not repeat.
+- Backlog unchanged: late re-check, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, Kelly-style abstention.
+
 ## 25 Dec review (impact/confidence/effort)
 - BUILT in the replay, STABLE (selection; 1/3/1): depth gate at a 90% floor, 2+ matches at 90%+. 53 days: 39/40 (97.5%, +2.7%), bets on 40 days. Agrees with the 85% thresholds, so the abstention lead is not one lucky cut-off. Still same-days evidence; live safe_deep decides.
 - NEW (timing; 3/2/3): late re-check of the daily single from morning-to-close price moves (closing.csv favourites 70%+, n=43: shortened 18/18, drifted 10/14). Wait for ~100 rows before building a shadow.

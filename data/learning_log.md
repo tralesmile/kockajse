@@ -1954,3 +1954,16 @@ Ideas considered (7 with the backlog): depth gate at a 90% floor (built, stable)
 Built: one replay rule + 2 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single / banker (replay 94.0%; live 12 of 14); abstention gates (depth 2+/3+/5+ at 85%, 2+ at 90%) 97-98% on 39-48 bets (lead, not proof; live as safe_deep). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_deep v safe_cal on live days (25 Dec is the first skipped day); NHL/NFL/MMA heavy favourites after 1 Jan; a late re-check shadow when closing rows allow.
+
+
+## 2026-12-25 (evening review): the depth gate skipped Christmas Day, and the real single lost
+
+Measured:
+- 25 Dec: the real single (Sydney Kings, 71%, 1.31) LOST 97-98 (results_all.csv). The live safe_deep shadow had no bet that day, so on its first skipped day the gate avoided a loss. One day: an anecdote, not proof, but it points the way the replay says (thin days are the weak spot). Real safe singles since 10 Dec: at best 12 of 15 (ticket 77 of 24 Dec not yet in the ledger). AI v no-AI: still no AI days (Gemini 429), prompts unchanged.
+- Replay, 53 days (ESPN blocked in this sandbox, so 25 Dec is not in the replay yet): real rule 47/51 (92.2%, -2.8%); depth gate 45/46 (97.8%, +3.1%).
+- NEW rule "deep days across sports" (2+ matches at 85%+ in at least 2 different sports; diversification view, one league-wide mis-pricing cannot fake the whole day): 33/34 (97.1%, +2.4%), but it bets on only 34 of 53 days against 46 for the plain depth gate with the same win rate. DROPPED: more skipped days, no extra wins.
+Researched: no new search this evening; ESPN blocked (cached results used); add_repo not available, repository was already cloned and works with gh.
+Ideas considered (6 with the backlog): cross-sport depth (built, dropped), late re-check from closing moves (wait for rows), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, Kelly-style abstention, two-day rule.
+Built: one replay rule + 3 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: real safe single / banker (replay 92.2%); abstention gates (depth 2+/3+/5+ at 85%, 2+ at 90%) 97-98% (lead, not proof; live as safe_deep, first skipped day 25 Dec avoided a loss). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_deep v safe_cal over about 20 skipped days; NHL/NFL/MMA heavy favourites after 1 Jan; late re-check shadow when closing rows allow.

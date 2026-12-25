@@ -166,3 +166,8 @@ check("depth 2+: two safe matches pass", fr.choose(_pool[:2], fr.DEPTH2_NAME) is
 check("depth floor 90% rule exists", fr.DEPTH90_NAME in fr.RULES and fr.DEPTH_FLOOR[fr.DEPTH90_NAME] == 0.90)
 check("depth 90%: a pool of 85% favourites fails", fr.choose(_pool[:2], fr.DEPTH90_NAME) is None or all((bot.calibrated_prob(c) or 0) >= 0.90 for c in _pool[:2]))
 check("depth 5+: three safe matches fail", fr.choose(_pool[:3], fr.DEPTH5_NAME) is None)
+check("mixed-sport rule exists", fr.MIXED_NAME in fr.RULES)
+_one_sport = [dict(c, sport_key="basketball_ncaab") for c in _pool[:3]]
+check("mixed-sport: one sport only gives no bet", fr._mixed_day(_one_sport) is False and fr.choose(_one_sport, fr.MIXED_NAME) is None)
+_two = [dict(_one_sport[0]), dict(_one_sport[1], sport_key="soccer_epl")]
+check("mixed-sport: needs two different matches", fr._mixed_day(_two[:1]) is False)
