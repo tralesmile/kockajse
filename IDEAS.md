@@ -4,6 +4,12 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 25 Dec review (impact/confidence/effort)
+- BUILT in the replay, STABLE (selection; 1/3/1): depth gate at a 90% floor, 2+ matches at 90%+. 53 days: 39/40 (97.5%, +2.7%), bets on 40 days. Agrees with the 85% thresholds, so the abstention lead is not one lucky cut-off. Still same-days evidence; live safe_deep decides.
+- NEW (timing; 3/2/3): late re-check of the daily single from morning-to-close price moves (closing.csv favourites 70%+, n=43: shortened 18/18, drifted 10/14). Wait for ~100 rows before building a shadow.
+- DROPPED (maths; 1/5/1): extremised source average; a monotone change cannot alter a one-bet-a-day ranking.
+- Backlog unchanged: Brier-weighted blend, NHL/NFL/MMA after 1 Jan, Kelly-style abstention.
+
 ## 23 Dec review (impact/confidence/effort)
 - BUILT in the replay, DROPPED on the result (data quality; 1/2/1): only matches priced by 12+ bookmakers. 49 days: 41/46 (89.1%) v real 46/49, differs on 28 days, wins 24 v 26. Thin markets are not the weak spot; it removes strong college basketball favourites. Do not repeat.
 - Backlog unchanged: Shin de-vig (dropped earlier), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, owner's stand-down under 90%, depth gate vs 90% gate (still leading).

@@ -163,4 +163,6 @@ check("basketball deep days: no bet on a shallow day", fr.choose(_pool[:2], fr.B
 
 check("depth threshold rules exist", fr.DEPTH2_NAME in fr.RULES and fr.DEPTH5_NAME in fr.RULES)
 check("depth 2+: two safe matches pass", fr.choose(_pool[:2], fr.DEPTH2_NAME) is not None)
+check("depth floor 90% rule exists", fr.DEPTH90_NAME in fr.RULES and fr.DEPTH_FLOOR[fr.DEPTH90_NAME] == 0.90)
+check("depth 90%: a pool of 85% favourites fails", fr.choose(_pool[:2], fr.DEPTH90_NAME) is None or all((bot.calibrated_prob(c) or 0) >= 0.90 for c in _pool[:2]))
 check("depth 5+: three safe matches fail", fr.choose(_pool[:3], fr.DEPTH5_NAME) is None)

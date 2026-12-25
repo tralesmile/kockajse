@@ -270,6 +270,9 @@ def _bucketed(c, late):
 
 BBALL_DEPTH_NAME = "basketball only on deep days (3+ matches at 85%+ in any sport, else no bet)"
 DEPTH_NEED = {DEPTH_NAME: 3, BBALL_DEPTH_NAME: 3, DEPTH2_NAME: 2, DEPTH5_NAME: 5}
+DEPTH90_NAME = "deep days at a higher bar: 2+ matches at 90%+ (floor check, else no bet)"
+DEPTH_NEED[DEPTH90_NAME] = 2
+DEPTH_FLOOR = {DEPTH90_NAME: 0.90}
 STACK_NAME = "stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet)"
 DEPTH_NEED[STACK_NAME] = 3
 REAL = "real rule (calibrated chance)"
@@ -310,6 +313,7 @@ RULES = {
     BBALL_DEPTH_NAME: (bot.calibrated_prob, 1.05, lambda c: c["sport_key"].startswith("basketball")),
     DEPTH2_NAME: (bot.calibrated_prob, 1.05, None),
     DEPTH5_NAME: (bot.calibrated_prob, 1.05, None),
+    DEPTH90_NAME: (bot.calibrated_prob, 1.05, None),
     "earliest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, False), 1.05, None),
     "latest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, True), 1.05, None),
     "well covered: priced by 12+ bookmakers": (bot.calibrated_prob, 1.05, _well_covered),
@@ -322,7 +326,7 @@ def choose(pool, rule):
     """The one bet a rule takes from a day's pool (same order as bot.build_safe_single: the
     highest chance to four places, ties to the better taxed return), or None."""
     chance, floor, keep = RULES[rule]
-    if rule in DEPTH_NEED and not _deep_day(pool, DEPTH_NEED[rule]):
+    if rule in DEPTH_NEED and not _deep_day(pool, DEPTH_NEED[rule], DEPTH_FLOOR.get(rule, 0.85)):
         return None
     cfg = bot.CONFIG.get("real_ticket") or {}
     best, best_key = None, None

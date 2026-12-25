@@ -1940,3 +1940,17 @@ Ideas considered (8 with the backlog): live depth-gate shadow (built), basketbal
 Built: shadow "safe_deep" (bot.deep_day + shadow_tickets, closing tier, audit pair safe_deep v safe_cal) and tests/test_safe_deep.py. All tests pass. The real ticket, stake, tax and paper mode are unchanged; no preview.
 LEADERS: win rate: real safe single / banker (replay 94.0%; live 12 of 14); depth gate 97-98% (replay, lead not proof, now measured live as safe_deep). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_deep v safe_cal on live days (about 20 skipped days needed); then decide whether the real ticket abstains on thin days. Next different strategy: NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-25 (review): depth gate checked at a 90% floor; thin Christmas day is the live test
+
+Measured:
+- Real safe singles since 10 Dec 12 of 14 settled (ticket 77 of 24 Dec not yet in the ledger). Replay, 50 settled days: real rule 47/50 (94.0%, -0.9% after tax). AI v no-AI: still no AI days (Gemini 429, search quota), prompts unchanged.
+- NEW floor check on the depth gate (is the 85% floor a lucky choice?): 2+ matches at 90%+: 39/40 (97.5%, +2.7%), bets on 40 of 53 days. Same story as thresholds 2/3/5 at 85% (97.4-97.9%): the abstention lead holds across both count and floor, so it is not an artefact of one cut-off. Still found on the same days, so a lead, not proof.
+- Today (25 Dec) is a thin day: the best single is Sydney Kings at 71% (1.31); the live safe_deep shadow correctly has no bet, the real ticket does. This is the first live test of the gate on a skipped day; settle and read tomorrow.
+- Closing-move look (closing.csv h2h favourites >= 70%, only 43 settled): price shortened by 1+ point from morning to close 18/18 won, drifted 1+ point 10/14. It is the usual "closing line is smarter than the morning line" and too small to build on, but it supports a late re-check of the daily single as a future shadow once ~100 rows settle.
+Researched: web search (titles only): selective prediction / abstention literature (SelectiveNet, NeurIPS 2019: trade coverage for risk with a target coverage), Data Golf on the favourite-longshot "bias", prediction-market calibration write-ups. They back what the depth gate does (abstain where the model is least sure) and offer no new data source. ESPN blocked in this sandbox (cached results); add_repo not available, repository cloned with gh.
+Ideas considered (7 with the backlog): depth gate at a 90% floor (built, stable), late re-check of the safe single from closing moves (lead, wait for data), Brier-weighted blend, NHL/NFL/MMA heavy favourites after 1 Jan, Kelly-style abstention, extremised source average (dropped: a monotone change cannot alter a daily ranking), two-day rule.
+Built: one replay rule + 2 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: real safe single / banker (replay 94.0%; live 12 of 14); abstention gates (depth 2+/3+/5+ at 85%, 2+ at 90%) 97-98% on 39-48 bets (lead, not proof; live as safe_deep). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_deep v safe_cal on live days (25 Dec is the first skipped day); NHL/NFL/MMA heavy favourites after 1 Jan; a late re-check shadow when closing rows allow.
