@@ -1979,3 +1979,15 @@ Ideas considered (6 with the backlog): split table (built), late re-check shadow
 Built: fav_replay.split_table + 2 tests. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single (replay 92%; live 12 of 15); abstention gates 97-98% (lead, not proof; live as safe_deep, 25 Dec skipped day avoided a loss). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_deep v safe_cal over about 20 skipped days; NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-26 (evening review): closing-move look again; too few joined rows, no change
+
+Measured:
+- Ledger ends at ticket 77 (25 Dec, lost); real safe singles since 10 Dec 12 of 15 settled. 26 Dec: real single and live safe_deep shadow both Celtic (1.18), result not yet settled. AI v no-AI: still no AI days (Gemini 429), prompts unchanged.
+- Closing-move check on closing.csv (797 h2h rows) joined to results_all.csv: only 74 rows have a result (ESPN blocked in this sandbox, so results are stale). Closing chance 70%+: 36 of 39 won (92%) v 86% at the morning chance on 43 bets: the same "closing line is smarter" sign as yesterday, far too small to build a late re-check shadow on.
+Researched: no new search this evening (morning review covered selective prediction and open-source betting projects); sandbox cannot reach ESPN.
+Ideas considered (5 with the backlog): late re-check shadow (still waiting for ~100 settled rows), NHL/NFL/MMA heavy favourites after 1 Jan, Brier-weighted blend, Kelly-style abstention, two-day rule. None built today: no new evidence that justifies a change, and bot behaviour should stay stable while safe_deep collects skipped days.
+Built: nothing. No tests run (no code change), no CHANGES.md entry, no preview.
+LEADERS: win rate: real safe single (replay 92%; live 12 of 15); abstention gates 97-98% (lead, not proof; live as safe_deep). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_deep v safe_cal over about 20 skipped days; late re-check shadow when 100 closing rows settle; NHL/NFL/MMA heavy favourites after 1 Jan.

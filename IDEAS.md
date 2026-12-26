@@ -1124,3 +1124,7 @@ Impact 2, confidence 4, effort 1. Depth 2+/3+/5+ at 85% give 97.9%/97.8%/97.4% o
 ## Brainstorm 26 Dec 2026 review (impact/confidence/effort)
 - BUILT (replay): split table for the depth gate: halves and skipped days (measurement, 2/4/1). Result: second half 21/21 v 23/26 real; real rule 2 of 5 on skipped days. Status: measuring via live safe_deep.
 - Unchanged backlog: late re-check shadow (wait for closing rows), NHL/NFL/MMA after 1 Jan (2/2/2), Brier-weighted blend, Kelly-style abstention, two-day rule.
+
+## Brainstorm 26 Dec 2026 evening review (impact/confidence/effort)
+- Late re-check of the safe single from closing moves (3/2/3): rechecked, 70%+ at close 36/39 v 86% at morning on 43; only 74 joined rows. Status: new, waiting for ~100 settled rows.
+- Unchanged backlog: NHL/NFL/MMA heavy favourites after 1 Jan (2/2/2), Brier-weighted blend, Kelly-style abstention, two-day rule.
