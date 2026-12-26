@@ -171,3 +171,10 @@ _one_sport = [dict(c, sport_key="basketball_ncaab") for c in _pool[:3]]
 check("mixed-sport: one sport only gives no bet", fr._mixed_day(_one_sport) is False and fr.choose(_one_sport, fr.MIXED_NAME) is None)
 _two = [dict(_one_sport[0]), dict(_one_sport[1], sport_key="soccer_epl")]
 check("mixed-sport: needs two different matches", fr._mixed_day(_two[:1]) is False)
+
+_c = {"odds": 1.1, "event_id": "x", "sel": "s"}
+_played = {fr.REAL: {"d1": (_c, 1), "d2": (_c, 0), "d3": (_c, 1), "d4": (_c, 1)},
+           fr.DEPTH_NAME: {"d1": (_c, 1), "d3": (_c, 1), "d4": (_c, 1)}}
+_t = "\n".join(fr.split_table(_played))
+check("split table: skipped day shows the real loss and no gate bet", "| days the gate skips | 1 | 0 of 1 | no bet |" in _t)
+check("split table: gate bets 3 of 3", "| days the gate bets | 3 | 3 of 3 | 3 of 3 |" in _t)

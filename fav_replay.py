@@ -370,6 +370,26 @@ def replay(pools, results, logged):
     return out
 
 
+def split_table(played, gate_name=None):
+    """Is the depth gate's lead out of sample? The real rule and the gate on the first and
+    second half of the settled days, and on the days the gate skips or bets."""
+    gate_name = gate_name or DEPTH_NAME
+    real, gate = played[REAL], played.get(gate_name, {})
+    days = sorted(real)
+    half = len(days) // 2
+    parts = (("first half", days[:half]), ("second half", days[half:]),
+             ("days the gate skips", [d for d in days if d not in gate]),
+             ("days the gate bets", [d for d in days if d in gate]))
+    lines = ["| Days | Count | Real rule won | Gate won |", "|---|---|---|---|"]
+    for label, ds in parts:
+        rw = sum(real[d][1] for d in ds)
+        gd = [d for d in ds if d in gate]
+        gw = sum(gate[d][1] for d in gd)
+        gtxt = f"{gw} of {len(gd)}" if gd else "no bet"
+        lines.append(f"| {label} | {len(ds)} | {rw} of {len(ds)} | {gtxt} |")
+    return lines
+
+
 GATES = (0.0, 0.85, 0.88, 0.90, 0.92, 0.93)
 
 
@@ -620,6 +640,11 @@ def report(pools, results, logged, errors=()):
               "are days without a bet. With only a few losses the won share is largely luck: the "
               "mean claimed chance is the better guide to what a gate buys.", ""]
     lines += gate_table(played[REAL], len(played[REAL]) or 1)
+    lines += ["", "## Is the depth gate's lead out of sample?", "",
+              "The real rule and the depth gate (3+ matches at 85%+) on the first and second half "
+              "of the settled days, and on the days the gate skips or bets. If the real rule "
+              "loses mainly on skipped days, abstaining there is what lifts the rate.", ""]
+    lines += split_table(played)
     lines += ["", "## Learned abstention (walk-forward)", "",
               "The real rule's pick, skipped when favourites of 70%+ in the same sport group on "
               "earlier days won clearly less than claimed (needs 30 of them). No day looks at "

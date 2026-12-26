@@ -1967,3 +1967,15 @@ Ideas considered (6 with the backlog): cross-sport depth (built, dropped), late 
 Built: one replay rule + 3 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single / banker (replay 92.2%); abstention gates (depth 2+/3+/5+ at 85%, 2+ at 90%) 97-98% (lead, not proof; live as safe_deep, first skipped day 25 Dec avoided a loss). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_deep v safe_cal over about 20 skipped days; NHL/NFL/MMA heavy favourites after 1 Jan; late re-check shadow when closing rows allow.
+
+
+## 2026-12-26 (review): is the depth gate's lead out of sample? Split table added
+
+Measured:
+- Ticket 77 (Sydney Kings, 25 Dec, 71%) lost; real safe singles since 10 Dec 12 of 15. The live safe_deep shadow skipped 25 Dec; on 26 Dec it has a bet (Celtic, 1.18). AI v no-AI: still no AI days (Gemini 429), prompts unchanged. Odds credits 693 (fine; month resets 1 Jan).
+- NEW split table in fav_replay.md (51 settled days): first half real 24/25, gate 24/25; second half real 23/26, gate 21/21; on the 5 days the gate skips the real rule won only 2 of 5. So the gate's lead sits in the later days and on thin days, not in one early lucky stretch. Still found on the same days, so a lead, not proof; the live shadow is the real test.
+Researched: web search (titles only): sports-betting Python toolbox (georgedouzas), soccer-draws-bettor, nickel5 write-up on betting models; none uses abstention on thin days, none gives new data. ESPN blocked in this sandbox (cached results), add_repo not available (cloned with gh).
+Ideas considered (6 with the backlog): split table (built), late re-check shadow from closing moves (wait for rows), NHL/NFL/MMA after 1 Jan, Brier-weighted blend, Kelly-style abstention, two-day rule.
+Built: fav_replay.split_table + 2 tests. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: real safe single (replay 92%; live 12 of 15); abstention gates 97-98% (lead, not proof; live as safe_deep, 25 Dec skipped day avoided a loss). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_deep v safe_cal over about 20 skipped days; NHL/NFL/MMA heavy favourites after 1 Jan.

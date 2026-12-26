@@ -1120,3 +1120,7 @@ Impact 2, confidence 4, effort 1. Depth 2+/3+/5+ at 85% give 97.9%/97.8%/97.4% o
 - NEW (prediction markets): compare the exchange (Betfair/Matchbook) price with the sharp book as a gate (2/2/3).
 - NEW: Brier-weighted source blend (2/2/2); Shin de-vig stays dropped.
 - NEW: two-day rule, abstain after a lost banker day (1/1/1, probably noise).
+
+## Brainstorm 26 Dec 2026 review (impact/confidence/effort)
+- BUILT (replay): split table for the depth gate: halves and skipped days (measurement, 2/4/1). Result: second half 21/21 v 23/26 real; real rule 2 of 5 on skipped days. Status: measuring via live safe_deep.
+- Unchanged backlog: late re-check shadow (wait for closing rows), NHL/NFL/MMA after 1 Jan (2/2/2), Brier-weighted blend, Kelly-style abstention, two-day rule.
