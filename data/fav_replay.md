@@ -139,7 +139,7 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | 1.07 to under 1.12 | 137 | 84.7% | 88.4% | -8.7% |
 | 1.12 to under 1.18 | 186 | 80.6% | 84.2% | -9.5% |
 | 1.18 to under 1.25 | 201 | 80.6% | 79.4% | -4.9% |
-| 1.25 to under 1.60 | 378 | 72.5% | 73.6% | -8.6% |
+| 1.25 to under 1.60 | 379 | 72.3% | 73.6% | -8.8% |
 
 ## Are the chances right? Every settled favourite
 
@@ -147,8 +147,8 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 1066 | 80.3% | -1.2 (-1.0) | -2.2 (-1.9) | +0.3 (+0.2) | +0.7 (+0.6) |
-| 70%-80% | 502 | 74.5% | -0.2 (-0.1) | -0.8 (-0.4) | +1.0 (+0.5) | +1.3 (+0.7) |
+| all favourites 70%+ | 1067 | 80.2% | -1.3 (-1.1) | -2.3 (-2.0) | +0.2 (+0.2) | +0.6 (+0.5) |
+| 70%-80% | 503 | 74.4% | -0.4 (-0.2) | -1.0 (-0.5) | +0.8 (+0.4) | +1.2 (+0.6) |
 | 80%-85% | 210 | 79.0% | -3.5 (-1.3) | -4.6 (-1.8) | -2.1 (-0.8) | -1.6 (-0.6) |
 | 85%-90% | 172 | 85.5% | -1.9 (-0.8) | -3.4 (-1.4) | -0.1 (-0.1) | +0.3 (+0.1) |
 | 90%-101% | 182 | 92.9% | -0.6 (-0.3) | -2.1 (-1.3) | +1.7 (+0.8) | +2.1 (+1.0) |
@@ -157,5 +157,3 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 | soccer, 80%+ | 108 | 83.3% | -2.9 (-0.9) | -2.9 (-0.9) | +0.0 (+0.0) | +1.0 (+0.3) |
 | handball, 80%+ | 11 | 90.9% | +4.0 (+0.4) | +4.0 (+0.4) | +10.3 (+0.9) | +8.9 (+0.8) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
-
-Failed ESPN requests in the last run: 15
