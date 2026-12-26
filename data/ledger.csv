@@ -75,3 +75,4 @@ ticket_no,date,picks,total_odds,stake,result,payout,tax,net_profit,bankroll_afte
 74,2026-12-21,Al-Riyadh v Al-Hilal: Al-Hilal to win @1.07 (won),1.07,100,won,107.0,1.05,5.95,-1004.5,paper
 75,2026-12-22,Seattle Redhawks v UC Davis Aggies: Seattle Redhawks to win @1.06 (won),1.06,100,won,106.0,0.9,5.1,-999.4,paper
 76,2026-12-23,SG Flensburg-Handewitt v Bergischer HC: SG Flensburg-Handewitt to win @1.05 (won),1.05,100,won,105.0,0.75,4.25,-995.15,paper
+77,2026-12-25,Sydney Kings v Illawarra Hawks: Sydney Kings to win @1.31 (lost),1.31,100,lost,0.0,0.0,-100,-1095.15,paper
