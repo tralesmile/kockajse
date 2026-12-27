@@ -1643,3 +1643,17 @@ d60e7fc0690e4dff121a086395e24de4,basketball_nba,Boston Celtics,Miami Heat,2026-1
 2b7218aa25cf98318a40e6f2469a5c5d,basketball_nba,Minnesota Timberwolves,Oklahoma City Thunder,2026-12-26T01:00:00Z,107,114,,espn,2026-12-26
 85a2379bc49135f2759709e55af0c4c6,basketball_nba,Golden State Warriors,Denver Nuggets,2026-12-26T03:30:00Z,108,116,,espn,2026-12-26
 e5f81612089ea2b792405e98633bc293,soccer_belgium_first_div,Club Brugge,Charleroi,2026-12-26T12:30:00Z,2,2,,espn,2026-12-26
+2caa9b855ce533c02bbd92cf2045e0b7,soccer_england_league1,Leicester City,Wimbledon,2026-12-26T15:00:00Z,4,1,,espn,2026-12-27
+349745043b05effe34569290eedc0ba8,soccer_spl,Celtic,Motherwell,2026-12-26T15:00:00Z,1,1,,espn,2026-12-27
+6d0433730adc381acea2b710a2a813d1,soccer_england_league2,Chesterfield FC,Northampton Town,2026-12-26T15:00:00Z,3,0,,espn,2026-12-27
+9f478edaec4fc063be0265735992857e,soccer_efl_champ,Wolverhampton Wanderers,Swansea City,2026-12-26T15:00:00Z,2,2,,espn,2026-12-27
+af9a1f698e37f88871e6429707c2c3dd,soccer_england_league1,Huddersfield Town,Blackpool,2026-12-26T15:00:00Z,1,1,,espn,2026-12-27
+ca0a9c9653ecde0d617341e8cf7004a7,soccer_england_league2,Barnet,Colchester United,2026-12-26T15:00:00Z,2,0,,espn,2026-12-27
+ca6a4b229dcd0334375cec5c0f041345,soccer_england_league1,Luton,Bromley FC,2026-12-26T15:00:00Z,5,0,,espn,2026-12-27
+680ffa7384c1137e4ff2049506e55af2,soccer_epl,Hull City,Liverpool,2026-12-26T17:30:00Z,1,1,,espn,2026-12-27
+f5d0874606c7b1c0bcdac98381ad518c,soccer_spl,Kilmarnock,Rangers,2026-12-26T17:45:00Z,1,4,,espn,2026-12-27
+de67d90d643a0a3e7b6c41da95a1a0a5,basketball_nba,Washington Wizards,Portland Trail Blazers,2026-12-26T18:10:00Z,123,113,,espn,2026-12-27
+569dbddc1d73b986d8446260d3da387e,soccer_belgium_first_div,Standard Liege,Union Saint-Gilloise,2026-12-26T19:45:00Z,0,3,,espn,2026-12-27
+9309de3312832381732f0c61d63dbf50,basketball_nba,Atlanta Hawks,Charlotte Hornets,2026-12-26T20:40:00Z,107,111,,espn,2026-12-27
+3301eda55963f5f3b07831c63daf38c8,basketball_nba,Chicago Bulls,Detroit Pistons,2026-12-27T01:10:00Z,106,115,,espn,2026-12-27
+ad4f1f78f5241039e680fcc2104ac48d,soccer_spl,Hearts,Hibernian,2026-12-27T12:00:00Z,1,0,,espn,2026-12-27
