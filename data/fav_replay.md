@@ -40,6 +40,8 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | deep days, 5+ matches at 85%+ (threshold check, else no bet) | 39 of 55 | 38 | 97.4% | 91.7% | +2.6% | 0 | - |
 | deep days at a higher bar: 2+ matches at 90%+ (floor check, else no bet) | 40 of 55 | 39 | 97.5% | 91.7% | +2.7% | 0 | - |
 | deep days across sports: 2+ matches at 85%+ in at least 2 different sports (else no bet) | 34 of 55 | 33 | 97.1% | 91.6% | +2.4% | 0 | - |
+| sure pick: the day's best favourite only if its own chance is 85%+ (else no bet) | 49 of 55 | 47 | 95.9% | 91.3% | +1.1% | 0 | - |
+| sure pick, football and tennis need 90%+ (else no bet) | 50 of 55 | 48 | 96.0% | 91.2% | +1.3% | 0 | - |
 | earliest kick-off within 2 points of the top chance | 53 of 55 | 48 | 90.6% | 90.2% | -4.5% | 6 | 6 v 6 |
 | latest kick-off within 2 points of the top chance | 50 of 55 | 45 | 90.0% | 90.0% | -5.0% | 11 | 11 v 11 |
 | well covered: priced by 12+ bookmakers | 49 of 55 | 43 | 87.8% | 87.6% | -4.2% | 30 | 26 v 28 |
@@ -125,6 +127,8 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | deep days, 5+ matches at 85%+ (threshold check, else no bet) | 6 of 11 | 6 | 100.0% | 92.4% | +5.0% | 0 | - |
 | deep days at a higher bar: 2+ matches at 90%+ (floor check, else no bet) | 7 of 11 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
 | deep days across sports: 2+ matches at 85%+ in at least 2 different sports (else no bet) | 7 of 11 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
+| sure pick: the day's best favourite only if its own chance is 85%+ (else no bet) | 7 of 11 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
+| sure pick, football and tennis need 90%+ (else no bet) | 7 of 11 | 7 | 100.0% | 92.3% | +4.9% | 0 | - |
 | earliest kick-off within 2 points of the top chance | 9 of 11 | 7 | 77.8% | 88.2% | -18.6% | 1 | 1 v 1 |
 | latest kick-off within 2 points of the top chance | 9 of 11 | 7 | 77.8% | 88.4% | -18.2% | 3 | 3 v 3 |
 | well covered: priced by 12+ bookmakers | 8 of 11 | 7 | 87.5% | 89.5% | -6.3% | 4 | 4 v 4 |
@@ -157,3 +161,5 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 | soccer, 80%+ | 109 | 82.6% | -3.7 (-1.1) | -3.7 (-1.1) | -0.7 (-0.2) | +0.3 (+0.1) |
 | handball, 80%+ | 11 | 90.9% | +4.0 (+0.4) | +4.0 (+0.4) | +10.3 (+0.9) | +8.9 (+0.8) |
 | tennis, 80%+ | 9 | 66.7% | -16.7 (-1.4) | -16.7 (-1.4) | -15.1 (-1.2) | -13.5 (-1.0) |
+
+Failed ESPN requests in the last run: 12

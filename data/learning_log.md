@@ -2004,3 +2004,16 @@ Ideas considered (5 with the backlog): pick-level 85% gate (built, shadow), dept
 Built: shadow "safe_sure" (safe_cal pick, no bet if its own chance is under 85%; SURE_FLOOR), audit pair safe_sure v safe_cal, tests/test_safe_sure.py, test_power exclusion list. All tests pass. Real ticket, stake, tax and paper mode unchanged; no preview. Not a CHANGES.md-worthy change to the real ticket (shadow only), so no email.
 LEADERS: win rate: abstention at 85%+ on the pick (live 12/12, replay 95.9-97.8%; now live as safe_sure) and depth gate 97% (replay; Celtic was a miss live); real safe single replay 92%, live 12 of 16. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_sure v safe_cal and safe_deep v safe_cal over about 20 skipped days; recommend to the owner abstaining under 85% if safe_sure keeps winning; NHL/NFL/MMA after 1 Jan.
+
+
+## 2026-12-27 (evening review): sport-specific bar for the pick-level gate checked; no added value
+
+Measured:
+- No new settled tickets since the morning (ledger ends at 78, Celtic lost; real safe singles since 10 Dec 12 of 16). Today's single and safe_sure pick: Houston Rockets (87%, 1.08), above the 85% bar, so safe_sure bets today. AI v no-AI: still no AI days (Gemini 429), prompts unchanged. Odds credits 647.
+- NEW replay rules (55 days, cached results): pick-level 85% gate 47/49 (95.9%, +1.1% after tax, bets 49 of 55 days) v real rule 47/52 (90.4%, -4.7%); with a 90% bar for football and tennis 48/50 (96.0%, +1.3%). One extra win on one extra day: no added value, the single 85% bar is enough. Dropped; do not repeat without 20+ differing days.
+- Reason tried: football 80%+ favourites won 82.6% and tennis 66.7% against 86% for basketball in the favourite replay.
+Researched: one web search on sport-specific calibration of heavy favourites (titles only: Polymarket-vs-bookmaker calibration write-up, calibration-for-betting paper in Annals of OR); nothing new beyond what the bot does (calibrated chance, abstention). ESPN is blocked in this sandbox (cached results); add_repo not available, cloned with gh.
+Ideas considered (6 with the backlog): sport-specific bar (built in replay, dropped), late re-check from closing moves (still too few rows), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, Kelly-style abstention, two-day rule.
+Built: two replay rules + 4 checks in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: pick-level 85% gate (live safe_sure 12/12 above the bar, 0/4 below; replay 95.9%) and depth gate 97.8% (lead, not proof); real safe single replay 90.4%, live 12 of 16. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_sure v safe_cal over about 20 skipped days; NHL/NFL/MMA heavy favourites after 1 Jan.

@@ -4,6 +4,10 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 27 Dec evening review (impact/confidence/effort)
+- BUILT in the replay, DROPPED (selection; 1/2/1): sport-specific bar, football and tennis favourites need 90%+ on top of the 85% pick gate. 55 days: 48/50 (96.0%) v 47/49 (95.9%) for the single 85% bar. No added value; do not repeat without 20+ differing days.
+- Backlog unchanged: late re-check, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, Kelly-style abstention.
+
 ## 27 Dec review (impact/confidence/effort)
 - BUILT, LIVE as shadow (selection; 3/4/1): safe_sure, the safe single only when the pick's own calibrated chance is 85%+. Live 12/12 at 85%+ v 0/4 below (out of sample); replay 47/49 at 85%. Replaces the depth gate as the lead abstention rule: the depth gate let Celtic (82%) through on 26 Dec.
 - Backlog unchanged: late re-check, Brier-weighted blend, NHL/NFL/MMA after 1 Jan, Kelly-style abstention.

@@ -178,3 +178,13 @@ _played = {fr.REAL: {"d1": (_c, 1), "d2": (_c, 0), "d3": (_c, 1), "d4": (_c, 1)}
 _t = "\n".join(fr.split_table(_played))
 check("split table: skipped day shows the real loss and no gate bet", "| days the gate skips | 1 | 0 of 1 | no bet |" in _t)
 check("split table: gate bets 3 of 3", "| days the gate bets | 3 | 3 of 3 | 3 of 3 |" in _t)
+
+# 27 Dec evening: pick-level gate and sport-specific bar
+check("sure-pick rules exist", fr.SURE_NAME in fr.RULES and fr.SURE_SPORT_NAME in fr.RULES)
+_weak = dict(agree, sport_key="basketball_nba")
+check("sure pick: a pick under 85% gives no bet",
+      (bot.calibrated_prob(_weak) or 0) >= 0.85 or fr.choose([_weak], fr.SURE_NAME) is None)
+_soc = dict(agree, sport_key="soccer_epl")
+check("sport bar: football needs 90% when the chance is under it",
+      (bot.calibrated_prob(_soc) or 0) >= 0.90 or fr._sure_sport_floor(_soc) is False)
+check("sport bar: basketball passes at 85%", fr._sure_sport_floor(dict(_weak)) == ((bot.calibrated_prob(_weak) or 0) >= 0.85))

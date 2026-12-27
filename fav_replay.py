@@ -286,6 +286,22 @@ def _mixed_day(pool, floor=0.85):
 
 STACK_NAME = "stacked gates: deep day (3+ at 85%+) and unanimous sources (else no bet)"
 DEPTH_NEED[STACK_NAME] = 3
+def _sure85(c):
+    return (bot.calibrated_prob(c) or 0) >= 0.85
+
+
+def _sure_sport_floor(c, football=0.90):
+    """Sport-specific bar (27 Dec evening): the pick-level 85% gate, but football and tennis
+    favourites need `football` (90%). Football 80%+ favourites won 82.6% and tennis 66.7% in the
+    favourite replay against 86% for basketball, so one bar for all sports may be too low there."""
+    p = bot.calibrated_prob(c) or 0
+    if c["sport_key"].startswith(("soccer", "tennis")):
+        return p >= football
+    return p >= 0.85
+
+
+SURE_NAME = "sure pick: the day's best favourite only if its own chance is 85%+ (else no bet)"
+SURE_SPORT_NAME = "sure pick, football and tennis need 90%+ (else no bet)"
 REAL = "real rule (calibrated chance)"
 # name -> (chance used to rank, price floor, candidate filter)
 RULES = {
@@ -326,6 +342,8 @@ RULES = {
     DEPTH5_NAME: (bot.calibrated_prob, 1.05, None),
     DEPTH90_NAME: (bot.calibrated_prob, 1.05, None),
     MIXED_NAME: (bot.calibrated_prob, 1.05, None),
+    SURE_NAME: (bot.calibrated_prob, 1.05, _sure85),
+    SURE_SPORT_NAME: (bot.calibrated_prob, 1.05, _sure_sport_floor),
     "earliest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, False), 1.05, None),
     "latest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, True), 1.05, None),
     "well covered: priced by 12+ bookmakers": (bot.calibrated_prob, 1.05, _well_covered),
