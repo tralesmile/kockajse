@@ -1237,7 +1237,7 @@ SHADOW_LEGS_CLV = ("market", "power_ticket", "edge_first", "single", "actual_bes
                    "h2h_ticket_best", "lead_ticket", "lead_ticket_best", "old_shortlist",
                    "tight_ticket", "tight_ticket_best", "max_chance", "league_tilt",
                    "close_tilt", "momentum_tilt", "safe_cal", "safe_power", "safe_120", "safe_110",
-                   "safe_momentum", "safe_no_tennis", "safe_maximin", "safe_deep",
+                   "safe_momentum", "safe_no_tennis", "safe_maximin", "safe_deep", "safe_sure",
                    "safe_prop",
                    "safe_nospread")
 SHARP_SHADOWS = ("value_single", "value_ticket", "taxed_value", "power_value", "fav_flat", "fav_wide", "fav_agree", "banker", "banker_double")
@@ -1285,7 +1285,7 @@ def closing_todo(now, captures=None):
 # Bets that must get a closing price: the real ticket (tier 0), then the no-AI ticket tests
 # that decide the next change to it (tier 1). Until 7 Dec the daily closing credits went to
 # whatever started first, so evening legs of the real ticket were mostly never captured.
-CLOSING_TIERS = (("actual",), ("safe_cal", "safe_nospread", "safe_prop", "safe_power", "safe_110", "safe_momentum", "safe_no_tennis", "safe_maximin", "safe_deep", "max_chance", "league_tilt", "close_tilt",
+CLOSING_TIERS = (("actual",), ("safe_cal", "safe_nospread", "safe_prop", "safe_power", "safe_110", "safe_momentum", "safe_no_tennis", "safe_maximin", "safe_deep", "safe_sure", "max_chance", "league_tilt", "close_tilt",
                                "momentum_tilt"))
 
 
@@ -1874,6 +1874,7 @@ SHADOW_NAMES = {
     "safe_maximin": "Maximin safe single: the safe single ranked on the LOWEST chance any source gives (sharp, consensus, power, calibrated), so only favourites every source agrees on qualify (15 Dec, no AI)",
     "safe_110": "Safe single with the old 1.10 price floor: does the 1.05 floor really win more often? (no AI)",
     "safe_deep": "Deep-day safe single: the safe single, bet only when 3+ different matches reach a calibrated 85% (24 Dec; replay 45 of 46 v 47 of 50 for the real rule; no bet on thin days; no AI)",
+    "safe_sure": "Sure-only safe single: the safe single, bet only when its own calibrated chance is 85%+ (27 Dec; all 4 live losses since 10 Dec were below 85%, 12 of 12 at 85%+; replay 47 of 49 at 85%, 45 of 46 at 88%; no bet otherwise; no AI)",
     "safe_no_tennis": "Safe single without tennis: does letting tennis favourites in (14 Dec, evening) win more often? (no AI)",
     "safe_120": "RETIRED 14 Dec. Safe single from the 1.20+ pool only (what the real ticket saw on 9-10 Dec by mistake): is the 1.10-1.20 band better? (no AI)",
     "close_tilt": "Kick-off-adjusted max_chance: each sport's usual move of the favourite's chance from the morning to the start is added before choosing (no AI)",
@@ -2297,6 +2298,9 @@ def build_safe_single(cands, odds_key="odds", chance=None, min_odds=None):
     return [dict(best, odds=best[odds_key], prob=best_prob)]
 
 
+SURE_FLOOR = 0.85  # safe_sure: minimum calibrated chance of the pick itself
+
+
 def deep_day(pool, need=3, floor=0.85):
     """24 Dec 2026 review: pool-level gate from the favourite replay (depth gate: 45 of 46,
     97.8%, v 94% for the real rule; stable at 2+, 3+ and 5+). A day whose best favourite
@@ -2499,13 +2503,16 @@ def shadow_tickets(cands, short=None, ticket=None, wide=None):
                                 ("safe_nospread", "blend", None),
                                 ("safe_110", "calibrated", old_floor),
                                 ("safe_no_tennis", "calibrated", None),
-                                ("safe_deep", "calibrated", None)):
+                                ("safe_deep", "calibrated", None),
+                                ("safe_sure", "calibrated", None)):
         pool_ = settleable(safe_pool(cands, wide))
         if name == "safe_deep" and not deep_day(pool_):
             continue
         if name == "safe_no_tennis":
             pool_ = [c for c in pool_ if not c.get("sport_key", "").startswith("tennis_")]
         sl = build_safe_single(pool_, chance=method, min_odds=floor)
+        if sl and name == "safe_sure" and sl[0]["prob"] < SURE_FLOOR:
+            sl = None  # 27 Dec: the day's best pick is itself under 85%, so no bet
         if sl:
             out.append((name, [dict(l, book="average", sharp=l["prob"]) for l in sl]))
     # "safe_maximin" (15 Dec review): safe single ranked on the lowest chance of any source.

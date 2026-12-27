@@ -1991,3 +1991,16 @@ Ideas considered (5 with the backlog): late re-check shadow (still waiting for ~
 Built: nothing. No tests run (no code change), no CHANGES.md entry, no preview.
 LEADERS: win rate: real safe single (replay 92%; live 12 of 15); abstention gates 97-98% (lead, not proof; live as safe_deep). Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_deep v safe_cal over about 20 skipped days; late re-check shadow when 100 closing rows settle; NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-27 (review): the real single lost again; a pick-level gate (safe_sure) added as a live shadow
+
+Measured:
+- Ticket 78 (Celtic, 26 Dec, calibrated chance 82%, 1.18) LOST 1-1; the safe_deep shadow bet it too (the depth gate looks at the day, not at the pick). Real safe singles since 10 Dec: 12 of 16.
+- Live safe_cal picks since 10 Dec by their own calibrated chance: under 85%: 0 of 4 (Plzen 79%, Tenn-Martin 79%, Sydney 71%, Celtic 82%); 85%+: 12 of 12. Out of sample (the rule was not tuned on these days). Replay agrees: pick chance at 85%+ 47/49 (95.9%), at 88% 45/46, at 90% 40/41.
+- AI v no-AI: still no AI days (Gemini 429), prompts unchanged. Odds credits 647 (fine).
+Researched: no new search (selective prediction work from earlier reviews covers it); ESPN blocked, cached results used; add_repo not available, cloned with gh.
+Ideas considered (5 with the backlog): pick-level 85% gate (built, shadow), depth gate (kept, now seen to miss thin top picks on a deep day), late re-check from closing moves (waiting for rows), NHL/NFL/MMA after 1 Jan, Kelly-style abstention.
+Built: shadow "safe_sure" (safe_cal pick, no bet if its own chance is under 85%; SURE_FLOOR), audit pair safe_sure v safe_cal, tests/test_safe_sure.py, test_power exclusion list. All tests pass. Real ticket, stake, tax and paper mode unchanged; no preview. Not a CHANGES.md-worthy change to the real ticket (shadow only), so no email.
+LEADERS: win rate: abstention at 85%+ on the pick (live 12/12, replay 95.9-97.8%; now live as safe_sure) and depth gate 97% (replay; Celtic was a miss live); real safe single replay 92%, live 12 of 16. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_sure v safe_cal and safe_deep v safe_cal over about 20 skipped days; recommend to the owner abstaining under 85% if safe_sure keeps winning; NHL/NFL/MMA after 1 Jan.
