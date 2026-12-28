@@ -2032,3 +2032,15 @@ Ideas considered (7 with the backlog): rested favourite (built in replay, untest
 Built: one replay rule + 5 checks in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: pick-level 85% gate (12/13 above, 0/4 below, replay 95.9%) and depth gate 97.8% (lead, not proof; both live shadows); real safe single replay 88.7%, live 12 of 17. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_sure and safe_deep v safe_cal on live days (about 20 skipped days); if safe_sure still wins above 85% by mid-January, recommend making the real ticket skip days under 85%; NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-28 (evening review): no new results; selective-prediction literature checked, no change
+
+Measured:
+- Ledger still ends at ticket 79 (Houston, 27 Dec, lost); real safe singles since 10 Dec 12 of 17. Today's pick (Washington Huskies, 91%, 1.07) is pending; safe_cal, safe_deep and safe_sure all bet it, so the three shadows cannot separate today. ESPN is blocked in this sandbox (HTTP 403 from the proxy), so no fresh results; every replay figure is unchanged from this morning (real rule 47/53, 88.7%; deep-day gate 45/46, 97.8%).
+- AI v no-AI: still no AI days (Gemini 429), prompts unchanged. Odds credits 614 (keys 0, 0, 114, 500) for the 3 days left in the month; fine.
+Researched: one web search on conformal / selective prediction with abstention (NeurIPS 2019 SelectiveNet-style work, selective conformal risk control, online conformal abstention); it formalises what safe_sure and safe_deep already do (abstain below a confidence bar, with a coverage trade-off) and gives no new data or bar. Nothing to adapt with 17 live bets.
+Ideas considered (5 with the backlog): conformal-style bar calibrated on a rolling window (equals the 85% bar at this sample size, no), late re-check from closing moves (still about 43 rows), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, Kelly-style abstention. None built: no new evidence, and behaviour should stay stable while the abstention shadows collect days.
+Built: nothing. No code change, so no tests run, no CHANGES.md entry, no preview.
+LEADERS: win rate: pick-level 85% gate (live 12/13 above the bar, 0/4 below; replay 95.9%) and depth gate 97.8% (lead, not proof; both live shadows); real safe single replay 88.7%, live 12 of 17. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_sure and safe_deep v safe_cal on live days (about 20 skipped days); NHL/NFL/MMA heavy favourites after 1 Jan.
