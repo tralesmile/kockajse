@@ -188,3 +188,13 @@ _soc = dict(agree, sport_key="soccer_epl")
 check("sport bar: football needs 90% when the chance is under it",
       (bot.calibrated_prob(_soc) or 0) >= 0.90 or fr._sure_sport_floor(_soc) is False)
 check("sport bar: basketball passes at 85%", fr._sure_sport_floor(dict(_weak)) == ((bot.calibrated_prob(_weak) or 0) >= 0.85))
+
+# 28 Dec: rested-favourite rule
+from datetime import datetime as _dt, timezone as _tz
+check("rested rule exists", fr.REST_NAME in fr.RULES)
+_sched = {"T": [_dt(2026, 12, 20, 1, 0, tzinfo=_tz.utc)]}
+_cx = {"sel": "T", "start": "2026-12-20T20:00:00Z"}
+check("rested: a match 19 hours earlier counts as tired", fr._rested(_cx, schedule=_sched) is False)
+check("rested: a match 3 days earlier counts as rested", fr._rested(dict(_cx, start="2026-12-23T20:00:00Z"), schedule=_sched) is True)
+check("rested: a team with no archived match counts as rested", fr._rested(dict(_cx, sel="Z"), schedule=_sched) is True)
+check("rested: the same match itself is not a previous match", fr._rested(dict(_cx, start="2026-12-20T01:00:00Z"), schedule=_sched) is True)

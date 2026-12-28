@@ -1136,3 +1136,9 @@ Impact 2, confidence 4, effort 1. Depth 2+/3+/5+ at 85% give 97.9%/97.8%/97.4% o
 ## Brainstorm 26 Dec 2026 evening review (impact/confidence/effort)
 - Late re-check of the safe single from closing moves (3/2/3): rechecked, 70%+ at close 36/39 v 86% at morning on 43; only 74 joined rows. Status: new, waiting for ~100 settled rows.
 - Unchanged backlog: NHL/NFL/MMA heavy favourites after 1 Jan (2/2/2), Brier-weighted blend, Kelly-style abstention, two-day rule.
+
+## Brainstorm 28 Dec 2026 review (impact/confidence/effort)
+- BUILT (replay): rested favourite, no own match in the 30 h before kick-off (sports analytics: back-to-back fatigue; 2/1/1). Result: only 12 of 568 favourites at 80%+ are "tired" in the archive (8 won), 2 days differ (2 v 1): untestable, because the archive holds only matches the bot priced. Needs a schedule feed (ESPN, blocked here) before it can say anything. Status: dropped for now; revisit with an ESPN schedule pull.
+- Late re-check from closing moves (3/2/3): rechecked, still the same 43 usable rows (18 of 18 won when the price shortened 1+ point, 10 of 14 when it drifted 1+). Waiting for ~100 rows; the closing log only holds bets the bot chose, so it grows about 1 row a day.
+- Safe_sure (pick-level 85% gate): Houston 87% lost on 27 Dec, so the "12 of 12 at 85%+" is now 12 of 13 since 10 Dec; under 85%: 0 of 4. Still the best-supported abstention; live shadow measuring.
+- Unchanged backlog: NHL/NFL/MMA heavy favourites after 1 Jan (2/2/2), Brier-weighted blend, Kelly-style abstention, exchange-v-sharp gate, two-day rule, cross-strategy agreement vote (new, 1/1/1: Houston was picked by nearly every strategy and lost, so agreement is not independent evidence; dropped).

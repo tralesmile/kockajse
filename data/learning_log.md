@@ -2017,3 +2017,18 @@ Ideas considered (6 with the backlog): sport-specific bar (built in replay, drop
 Built: two replay rules + 4 checks in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: pick-level 85% gate (live safe_sure 12/12 above the bar, 0/4 below; replay 95.9%) and depth gate 97.8% (lead, not proof); real safe single replay 90.4%, live 12 of 16. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_sure v safe_cal over about 20 skipped days; NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-28 (review): three losses in a row; back-to-back rule tested and untestable
+
+Measured:
+- Ticket 79 (Houston Rockets, 27 Dec, 87% calibrated, sharp 89%, 1.08) LOST 102-119 to Oklahoma City. Three real losses in a row (Sydney 71%, Celtic 82%, Houston 87%); real safe singles since 10 Dec 12 of 17. Not foreseeable from the data: sharp, average and power chances all agreed at 87-92%. By the calibrated chance the pick-level 85% gate now stands at 12 of 13 above the bar and 0 of 4 below. Today's pick (Washington Huskies, 91%, 1.07) passes every gate (safe_cal, safe_deep and safe_sure all bet).
+- Replay (56 days, ESPN blocked, cached results): real rule 47/53 (88.7%, -6.5%). Calibration of 80%+ favourites is fine (all favourites 70%+ 80.1% won v 81.5% claimed; z -1.2).
+- NEW rule "rested favourite" (no own match in the 30 hours before kick-off): 48/53 (90.6%, -4.4%), but only 2 days differ and only 12 of 568 favourites at 80%+ are flagged tired (8 won). Untestable with this archive (it holds only matches the bot priced). Not live.
+- Late re-check from closing moves: same 43 usable rows as before (shortened 18/18, drifted 10/14); closing.csv only records chosen bets, so it grows by about one row a day.
+- AI v no-AI: still no AI days (Gemini 429), prompts unchanged; real ticket is a no-AI safe single.
+Researched: web search on NBA back-to-back effects (arXiv 2408.10867, Action Network, Frontiers in Behavioral Economics 2024 on rest and betting-market pricing); the practitioner view is that the market already prices rest, which matches the tiny signal here. ESPN blocked in this sandbox; add_repo not available, cloned with gh.
+Ideas considered (7 with the backlog): rested favourite (built in replay, untestable), late re-check (wait), cross-strategy agreement vote (dropped: strategies share one pick), safe_sure (kept), NHL/NFL/MMA after 1 Jan, Brier-weighted blend, Kelly-style abstention.
+Built: one replay rule + 5 checks in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: pick-level 85% gate (12/13 above, 0/4 below, replay 95.9%) and depth gate 97.8% (lead, not proof; both live shadows); real safe single replay 88.7%, live 12 of 17. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_sure and safe_deep v safe_cal on live days (about 20 skipped days); if safe_sure still wins above 85% by mid-January, recommend making the real ticket skip days under 85%; NHL/NFL/MMA heavy favourites after 1 Jan.

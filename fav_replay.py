@@ -300,6 +300,33 @@ def _sure_sport_floor(c, football=0.90):
     return p >= 0.85
 
 
+REST_NAME = "rested favourite: no match of its own in the 30 hours before kick-off (else next best, sports analytics: back-to-back fatigue)"
+_SCHEDULE = None
+
+
+def _schedule():
+    """{team: sorted start times} of every settled match in results_all.csv (28 Dec 2026)."""
+    global _SCHEDULE
+    if _SCHEDULE is None:
+        _SCHEDULE = {}
+        for r in read_results().values():
+            for team in (r["home"], r["away"]):
+                _SCHEDULE.setdefault(team, []).append(bot.parse_time(r["start"]))
+        for v in _SCHEDULE.values():
+            v.sort()
+    return _SCHEDULE
+
+
+def _rested(c, hours=30, schedule=None):
+    """Fatigue view (sports analytics: back-to-back and short-rest games cost the tired side a few
+    points): the favourite's own previous match, if the archive has one, must have started more
+    than `hours` before this kick-off. Only matches the bot priced and ESPN settled are known, so
+    a missing match counts as rest: the rule can only remove picks, never add one."""
+    sched = (schedule if schedule is not None else _schedule()).get(c["sel"], [])
+    start = bot.parse_time(c["start"])
+    return not any(timedelta(0) < start - t < timedelta(hours=hours) for t in sched)
+
+
 SURE_NAME = "sure pick: the day's best favourite only if its own chance is 85%+ (else no bet)"
 SURE_SPORT_NAME = "sure pick, football and tennis need 90%+ (else no bet)"
 REAL = "real rule (calibrated chance)"
@@ -342,6 +369,7 @@ RULES = {
     DEPTH5_NAME: (bot.calibrated_prob, 1.05, None),
     DEPTH90_NAME: (bot.calibrated_prob, 1.05, None),
     MIXED_NAME: (bot.calibrated_prob, 1.05, None),
+    REST_NAME: (bot.calibrated_prob, 1.05, _rested),
     SURE_NAME: (bot.calibrated_prob, 1.05, _sure85),
     SURE_SPORT_NAME: (bot.calibrated_prob, 1.05, _sure_sport_floor),
     "earliest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, False), 1.05, None),
