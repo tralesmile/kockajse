@@ -1,26 +1,4 @@
 {
-  "date": "2026-12-27",
-  "slots": [
-    {
-      "id": "soccer_italy_serie_b@2026-12-27T14:00:00Z",
-      "sport_key": "soccer_italy_serie_b",
-      "first": "2026-12-27T14:00:00Z",
-      "last": "2026-12-27T14:00:00Z",
-      "events": 6
-    },
-    {
-      "id": "soccer_belgium_first_div@2026-12-27T17:30:00Z",
-      "sport_key": "soccer_belgium_first_div",
-      "first": "2026-12-27T17:30:00Z",
-      "last": "2026-12-27T18:15:00Z",
-      "events": 2
-    },
-    {
-      "id": "basketball_nba@2026-12-28T02:10:00Z",
-      "sport_key": "basketball_nba",
-      "first": "2026-12-28T02:10:00Z",
-      "last": "2026-12-28T02:10:00Z",
-      "events": 2
-    }
-  ]
+  "date": "2026-12-28",
+  "slots": []
 }
