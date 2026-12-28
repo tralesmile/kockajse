@@ -145,7 +145,7 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | 1.07 to under 1.12 | 138 | 84.1% | 88.4% | -9.4% |
 | 1.12 to under 1.18 | 186 | 80.6% | 84.2% | -9.5% |
 | 1.18 to under 1.25 | 207 | 80.2% | 79.4% | -5.4% |
-| 1.25 to under 1.60 | 383 | 72.1% | 73.6% | -9.2% |
+| 1.25 to under 1.60 | 386 | 72.0% | 73.6% | -9.2% |
 
 ## Are the chances right? Every settled favourite
 
@@ -153,8 +153,8 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 1078 | 80.0% | -1.5 (-1.3) | -2.5 (-2.2) | -0.0 (-0.0) | +0.4 (+0.3) |
-| 70%-80% | 510 | 74.1% | -0.6 (-0.3) | -1.2 (-0.6) | +0.6 (+0.3) | +0.9 (+0.5) |
+| all favourites 70%+ | 1081 | 79.9% | -1.5 (-1.3) | -2.5 (-2.2) | -0.0 (-0.0) | +0.4 (+0.3) |
+| 70%-80% | 513 | 74.1% | -0.7 (-0.3) | -1.2 (-0.7) | +0.5 (+0.3) | +0.9 (+0.4) |
 | 80%-85% | 213 | 78.9% | -3.7 (-1.4) | -4.7 (-1.9) | -2.3 (-0.9) | -1.8 (-0.7) |
 | 85%-90% | 173 | 85.0% | -2.4 (-1.0) | -3.9 (-1.6) | -0.6 (-0.2) | -0.2 (-0.1) |
 | 90%-101% | 182 | 92.9% | -0.6 (-0.3) | -2.1 (-1.3) | +1.7 (+0.8) | +2.1 (+1.0) |
