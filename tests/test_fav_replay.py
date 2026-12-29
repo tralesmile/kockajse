@@ -207,3 +207,12 @@ check("brier table: header, divider, five sources and the mean", len(_bt) == 2 +
 check("brier table: 0.9 against one win and one loss scores (0.01 + 0.81) / 2 = 0.4100",
       any(line.startswith("| average of all bookmakers") is False and "0.4100" in line for line in _bt) or any("0.4100" in line for line in _bt))
 check("brier table: rows without every source are skipped", len(fr.brier_table([(dict(agree, lead_prob=None), True)], floor=0.0)) == 8)
+
+# 29 Dec evening: random-skipping null for gates
+_an = lambda eid, won: ({"event_id": eid, "sel": "S"}, won)
+_real = {f"d{i}": _an(f"e{i}", i >= 2) for i in range(10)}      # losses on d0, d1
+_played = {fr.REAL: _real, "gate": {d: v for d, v in _real.items() if d not in ("d0", "d1")},
+           "bet elsewhere": {"d2": ({"event_id": "x", "sel": "S"}, True)}}
+_nl = fr.abstention_null(_played)
+check("abstention null: only the pure gate is listed", len(_nl) == 3 and _nl[2].startswith("| gate |"))
+check("abstention null: skipping exactly the 2 losses of 10 by luck is 1/45 = 0.022", "0.022" in _nl[2])

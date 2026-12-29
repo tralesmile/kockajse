@@ -2059,3 +2059,15 @@ Built: fav_replay.brier_table (new section "Which source predicts best?" in data
 Caution for later reviews: the replay now holds about 40 rules scored on the same 56 days; some lead is expected by chance (best of 40). Only live shadow days count (safe_sure, safe_deep).
 LEADERS: win rate: pick-level 85% gate (live 13 of 14 above the bar, 0 of 4 below; in-sample) and depth gate 97.8% (replay; both live shadows); real safe single replay 88.7%, live 13 of 18. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_sure and safe_deep v safe_cal on live skipped days; NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-29 (evening review): the abstention lead survives a random-skipping null
+
+Measured:
+- No new settled results since the morning (ledger ends at ticket 80, Huskies won; real safe singles since 10 Dec 13 of 18). Northwestern (92%, 1.05) is pending and passes every gate. AI v no-AI: still no AI days (Gemini 429), prompts unchanged.
+- NEW test for the morning's multiple-comparisons worry (fav_replay.abstention_null, section "Is a skipping rule's lead more than luck?"): on the 54 settled days the real rule lost 6. The depth gate (3+ at 85%) skips 7 days holding 5 of those 6 losses; skipping 7 random days would do that with chance under 0.001. After allowing for the 6 pure gates tried: 2+ at 85% 0.000, 5+ at 85% 0.019, 2+ at 90% 0.013, sure-pick gate (85% on the pick) 0.005; the cross-sport gate 0.101 (not significant). Even a Bonferroni factor of 40 for all rules ever tried leaves the depth and sure-pick gates at or under about 0.2 to 0.04, so the lead is not just best-of-40 luck; it is still found on the same days, and the live shadows (safe_deep, safe_sure) remain the real test.
+Researched: no new search (selective prediction, open-source betting projects and Brier work covered 25-29 Dec); ESPN blocked in this sandbox, cached results used; add_repo not available, cloned with gh.
+Ideas considered (5 with the backlog): permutation null (built), drawdown/regime filter (wait for 40+ bets), extremised pool (blocked: monotone), late re-check (about 43 rows), NHL/NFL/MMA after 1 Jan.
+Built: fav_replay.abstention_null + 2 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
+LEADERS: win rate: pick-level 85% gate and depth gates (replay 95-98%, random-skip null p under 0.02 after correction; live shadows safe_sure, safe_deep); real safe single replay 88.9%, live 13 of 18. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_sure and safe_deep v safe_cal on live skipped days; if they hold by mid-January recommend the real ticket skips thin days; NHL/NFL/MMA heavy favourites after 1 Jan.

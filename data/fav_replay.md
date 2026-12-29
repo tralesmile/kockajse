@@ -73,6 +73,19 @@ The real rule and the depth gate (3+ matches at 85%+) on the first and second ha
 | days the gate skips | 7 | 2 of 7 | no bet |
 | days the gate bets | 47 | 46 of 47 | 46 of 47 |
 
+## Is a skipping rule's lead more than luck?
+
+Pure gates only (same bet as the real rule, or no bet). If skipping days at random would often dodge as many losses, the lead is not evidence.
+
+| Gate | Days skipped | Real-rule losses on them | Chance random skipping does as well | After allowing for 6 gates |
+|---|---|---|---|---|
+| deep days only: 3+ different matches at 85%+ (else no bet) | 7 | 5 of 6 | 0.000 | 0.000 |
+| deep days, 2+ matches at 85%+ (threshold check, else no bet) | 5 | 5 of 6 | 0.000 | 0.000 |
+| deep days, 5+ matches at 85%+ (threshold check, else no bet) | 14 | 5 of 6 | 0.003 | 0.019 |
+| deep days at a higher bar: 2+ matches at 90%+ (floor check, else no bet) | 13 | 5 of 6 | 0.002 | 0.013 |
+| deep days across sports: 2+ matches at 85%+ in at least 2 different sports (else no bet) | 19 | 5 of 6 | 0.017 | 0.101 |
+| sure pick: the day's best favourite only if its own chance is 85%+ (else no bet) | 3 | 3 of 6 | 0.001 | 0.005 |
+
 ## Learned abstention (walk-forward)
 
 The real rule's pick, skipped when favourites of 70%+ in the same sport group on earlier days won clearly less than claimed (needs 30 of them). No day looks at its own or later results.

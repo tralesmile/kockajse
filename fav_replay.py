@@ -436,6 +436,29 @@ def split_table(played, gate_name=None):
     return lines
 
 
+def abstention_null(played):
+    """Is a skipping rule's lead more than luck? For each rule that only drops days of the real
+    rule (a pure gate), the chance that skipping that many days AT RANDOM would have dodged at
+    least as many of the real rule's losses (hypergeometric), and the same chance after allowing
+    for the number of gates tried (Bonferroni)."""
+    from math import comb
+    real = played[REAL]
+    days = sorted(real)
+    n, losses = len(days), sum(1 for d in days if not real[d][1])
+    gates = [(name, p) for name, p in played.items() if name != REAL and p
+             and set(p) < set(real) and all(c["event_id"] == real[d][0]["event_id"]
+                                            and c["sel"] == real[d][0]["sel"] for d, (c, _) in p.items())]
+    lines = ["| Gate | Days skipped | Real-rule losses on them | Chance random skipping does as well | After allowing for "
+             f"{len(gates)} gates |", "|---|---|---|---|---|"]
+    for name, p in gates:
+        skipped = [d for d in days if d not in p]
+        k = sum(1 for d in skipped if not real[d][1])
+        tail = sum(comb(losses, i) * comb(n - losses, len(skipped) - i)
+                   for i in range(k, min(losses, len(skipped)) + 1)) / comb(n, len(skipped))
+        lines.append(f"| {name} | {len(skipped)} | {k} of {losses} | {tail:.3f} | {min(1.0, tail * len(gates)):.3f} |")
+    return lines
+
+
 GATES = (0.0, 0.85, 0.88, 0.90, 0.92, 0.93)
 
 
@@ -716,6 +739,10 @@ def report(pools, results, logged, errors=()):
               "of the settled days, and on the days the gate skips or bets. If the real rule "
               "loses mainly on skipped days, abstaining there is what lifts the rate.", ""]
     lines += split_table(played)
+    lines += ["", "## Is a skipping rule's lead more than luck?", "",
+              "Pure gates only (same bet as the real rule, or no bet). If skipping days at random "
+              "would often dodge as many losses, the lead is not evidence.", ""]
+    lines += abstention_null(played)
     lines += ["", "## Learned abstention (walk-forward)", "",
               "The real rule's pick, skipped when favourites of 70%+ in the same sport group on "
               "earlier days won clearly less than claimed (needs 30 of them). No day looks at "

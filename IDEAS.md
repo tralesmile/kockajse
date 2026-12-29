@@ -4,6 +4,10 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 29 Dec evening review (impact/confidence/effort)
+- BUILT as a measurement (3/4/1): random-skipping null for abstention gates (fav_replay.abstention_null). Depth gate skips 7 days holding 5 of the real rule's 6 losses (p < 0.001; 0.000-0.019 after allowing for 6 gates; sure-pick gate 0.005); cross-sport gate 0.101 (dropped already). The abstention lead is not best-of-40 luck; live shadows still decide.
+- Backlog unchanged: drawdown filter (40+ bets), late re-check (about 43 rows), NHL/NFL/MMA after 1 Jan.
+
 ## 29 Dec review (impact/confidence/effort)
 - BUILT as a table, DROPPED (maths; 1/5/1): Brier-weighted blend of sources. 1,732 favourites: Brier 0.1812 to 0.1819 across calibrated, sharp, power, average, lead books; nothing to weight. New section in data/fav_replay.md keeps it measured. Do not repeat.
 - NEW (measurement; 3/4/1): multiple-comparisons caveat. About 40 ranking and gate rules are scored on the same 56 days, so the best-of-40 lead is partly luck. Judge only live shadow days (safe_sure, safe_deep v safe_cal); consider a permutation null in a later review.
