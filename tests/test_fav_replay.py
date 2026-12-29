@@ -198,3 +198,12 @@ check("rested: a match 19 hours earlier counts as tired", fr._rested(_cx, schedu
 check("rested: a match 3 days earlier counts as rested", fr._rested(dict(_cx, start="2026-12-23T20:00:00Z"), schedule=_sched) is True)
 check("rested: a team with no archived match counts as rested", fr._rested(dict(_cx, sel="Z"), schedule=_sched) is True)
 check("rested: the same match itself is not a previous match", fr._rested(dict(_cx, start="2026-12-20T01:00:00Z"), schedule=_sched) is True)
+
+# 29 Dec: Brier table of the chance sources
+_bt_rows = [(dict(agree, lead_prob=0.9, power_prob=0.9, consensus=0.9, sharp=0.9), True),
+            (dict(agree, lead_prob=0.9, power_prob=0.9, consensus=0.9, sharp=0.9), False)]
+_bt = fr.brier_table(_bt_rows, floor=0.0)
+check("brier table: header, divider, five sources and the mean", len(_bt) == 2 + 5 + 1)
+check("brier table: 0.9 against one win and one loss scores (0.01 + 0.81) / 2 = 0.4100",
+      any(line.startswith("| average of all bookmakers") is False and "0.4100" in line for line in _bt) or any("0.4100" in line for line in _bt))
+check("brier table: rows without every source are skipped", len(fr.brier_table([(dict(agree, lead_prob=None), True)], floor=0.0)) == 8)

@@ -648,6 +648,31 @@ def calibration_table(rows):
     return lines
 
 
+def brier_table(rows, floor=0.80):
+    """Which chance source predicts best? Brier score (mean squared error, lower is better) of each
+    source and of their plain mean on every settled favourite, and on those at 'floor' or more.
+    A Brier-weighted blend can only beat the best source by about the gap between them; if the gaps
+    are in the fourth decimal there is nothing to weight (27 Dec 2026: 1,732 favourites, 0.1812 to
+    0.1819), and picking among near-identical sources only adds selection noise."""
+    sources = METHODS + [("lead books", lambda c: c.get("lead_prob"))]
+
+    def mean4(c):
+        vals = [f(c) for _, f in sources]
+        return sum(vals) / len(vals)
+
+    rows = [(c, w) for c, w in rows if all(f(c) for _, f in sources)]
+    lines = ["| Source | All favourites: Brier | " + f"{floor:.0%}+ favourites: Brier | Mean claimed | Won |",
+             "|---|---|---|---|---|"]
+    top = [(c, w) for c, w in rows if (bot.calibrated_prob(c) or 0) >= floor]
+    for name, f in sources + [("plain mean of the five", mean4)]:
+        b_all = sum((f(c) - w) ** 2 for c, w in rows) / len(rows) if rows else float("nan")
+        b_top = sum((f(c) - w) ** 2 for c, w in top) / len(top) if top else float("nan")
+        claimed = sum(f(c) for c, _ in top) / len(top) if top else float("nan")
+        won = sum(w for _, w in top) / len(top) if top else float("nan")
+        lines.append(f"| {name} | {b_all:.4f} | {b_top:.4f} | {claimed:.1%} | {won:.1%} |")
+    return lines
+
+
 PRICE_BANDS = ((1.0, 1.07), (1.07, 1.12), (1.12, 1.18), (1.18, 1.25), (1.25, 1.6))
 
 
@@ -712,6 +737,10 @@ def report(pools, results, logged, errors=()):
               "Positive: favourites won more often than the method said. z beyond 2 either "
               "way deserves a look.", ""]
     lines += calibration_table(rows)
+    lines += ["", "## Which source predicts best? Brier scores", "",
+              "Lower is better. If the sources differ only in the fourth decimal, a blend weighted by "
+              "past accuracy has nothing to add.", ""]
+    lines += brier_table(rows)
     if errors:
         lines += ["", f"Failed ESPN requests in the last run: {len(errors)}"]
     return "\n".join(lines) + "\n"

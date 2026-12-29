@@ -2044,3 +2044,18 @@ Ideas considered (5 with the backlog): conformal-style bar calibrated on a rolli
 Built: nothing. No code change, so no tests run, no CHANGES.md entry, no preview.
 LEADERS: win rate: pick-level 85% gate (live 12/13 above the bar, 0/4 below; replay 95.9%) and depth gate 97.8% (lead, not proof; both live shadows); real safe single replay 88.7%, live 12 of 17. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_sure and safe_deep v safe_cal on live days (about 20 skipped days); NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-29 (review): Huskies won; Brier test says no source to weight, blend idea dropped
+
+Measured:
+- Ticket 80 (Washington Huskies, 28 Dec, 91%, 1.07) WON 85-64. Real safe singles since 10 Dec: 13 of 18. Today's pick (Northwestern, 92%, 1.05, pending) passes every gate, so safe_cal, safe_deep and safe_sure all bet it and cannot separate.
+- Live abstention evidence: of the 18 real singles, 4 had a calibrated chance under 85% and all 4 lost (0 of 4); 85%+ went 13 of 14. One-sided chance that all 4 below-bar bets would be among the 5 losses: p = 0.0016, but the bar was set on 27 Dec after 3 of those 4 losses, so it is in-sample. Out of sample since 27 Dec (Houston 87% lost, Huskies 91% won) is only 2 bets.
+- NEW (Brier-weighted blend, 1,732 settled favourites at 60%+): Brier calibrated 0.1812, sharp 0.1814, power 0.1817, average 0.1817, lead books 0.1819; at 80%+ (570): 0.1220 to 0.1232, all five sources won 85.3% against 85.3-88.8% claimed. The gaps are in the fourth decimal: nothing to weight, a blend cannot add a point. The calibrated chance claims 87.5% where 85.3% won (z about -1.5): a mild over-claim at 80%+ only, no action.
+- AI v no-AI: still no AI days (Gemini 429 on 29 Dec), prompts unchanged. Ledger 80 tickets.
+Researched: one web search for open-source betting models with abstention and closing-line checks (mlb-kalshi-bot, georgedouzas/sports-betting, value-bet-model and similar; titles only, nothing new beyond what the bot already does: de-vig, calibration, closing-line check). ESPN blocked in this sandbox (cached results); add_repo not available, cloned with gh.
+Ideas considered (9 with the backlog; see IDEAS.md): Brier-weighted blend (built as a table, dropped), multiple-comparisons caveat on the replay's 40 rules, late re-check (still about 43 rows), NHL/NFL/MMA after 1 Jan, Kelly-style abstention, rolling conformal bar, rested favourite, cross-strategy vote, per-sport isotonic fit.
+Built: fav_replay.brier_table (new section "Which source predicts best?" in data/fav_replay.md) and 3 checks in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, so no CHANGES.md entry, no preview.
+Caution for later reviews: the replay now holds about 40 rules scored on the same 56 days; some lead is expected by chance (best of 40). Only live shadow days count (safe_sure, safe_deep).
+LEADERS: win rate: pick-level 85% gate (live 13 of 14 above the bar, 0 of 4 below; in-sample) and depth gate 97.8% (replay; both live shadows); real safe single replay 88.7%, live 13 of 18. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: safe_sure and safe_deep v safe_cal on live skipped days; NHL/NFL/MMA heavy favourites after 1 Jan.

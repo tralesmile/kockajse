@@ -4,6 +4,13 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 29 Dec review (impact/confidence/effort)
+- BUILT as a table, DROPPED (maths; 1/5/1): Brier-weighted blend of sources. 1,732 favourites: Brier 0.1812 to 0.1819 across calibrated, sharp, power, average, lead books; nothing to weight. New section in data/fav_replay.md keeps it measured. Do not repeat.
+- NEW (measurement; 3/4/1): multiple-comparisons caveat. About 40 ranking and gate rules are scored on the same 56 days, so the best-of-40 lead is partly luck. Judge only live shadow days (safe_sure, safe_deep v safe_cal); consider a permutation null in a later review.
+- NEW (unconventional, forecasting tournaments; 2/3/2): extremised pool of the five sources (Satopaa-style). Same blocker as the dropped extremised average: monotone change cannot alter a one-bet-a-day ranking, only the claimed chance.
+- NEW (unconventional, quant finance; 2/2/3): regime check, skip when the previous 5 real singles lost 3+ (drawdown filter). Streaks on 18 bets are noise; wait for 40+.
+- Considered, no change: sharp-book-only bets, late re-check (about 43 rows), NHL/NFL/MMA after 1 Jan, Kelly-style abstention, rolling conformal bar.
+
 ## 28 Dec evening review (impact/confidence/effort)
 - DROPPED for now (maths; 2/2/2): rolling-window conformal bar for abstention. At 17 live bets it reproduces the fixed 85% bar; revisit with 50+ live abstention days.
 - No new results (ESPN blocked); backlog unchanged: late re-check (about 43 rows), Brier-weighted blend, NHL/NFL/MMA after 1 Jan, Kelly-style abstention.
