@@ -16,8 +16,8 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | lowest chance any source gives | 53 of 57 | 46 | 86.8% | 88.0% | -8.6% | 13 | 12 v 13 |
 | at most 2 points above the average bookmaker | 54 of 57 | 48 | 88.9% | 89.7% | -6.3% | 9 | 9 v 9 |
 | handball without the power step | 53 of 57 | 47 | 88.7% | 90.4% | -6.5% | 1 | 1 v 1 |
-| shortest average price | 53 of 57 | 46 | 86.8% | 93.4% | -8.6% | 11 | 10 v 11 |
-| lead bookmakers' tilt | 54 of 57 | 47 | 87.0% | 91.9% | -7.7% | 13 | 12 v 13 |
+| shortest average price | 54 of 57 | 47 | 87.0% | 93.4% | -8.4% | 12 | 11 v 12 |
+| lead bookmakers' tilt | 55 of 57 | 48 | 87.3% | 91.9% | -7.4% | 14 | 13 v 14 |
 | college basketball left out | 49 of 57 | 40 | 81.6% | 87.9% | -11.2% | 28 | 23 v 26 |
 | handball left out | 53 of 57 | 47 | 88.7% | 90.4% | -6.5% | 1 | 1 v 1 |
 | home favourites only | 54 of 57 | 48 | 88.9% | 90.4% | -6.3% | 5 | 5 v 5 |
@@ -46,7 +46,7 @@ Morning prices of each archived day; one bet a day; average price; 15% tax. The 
 | earliest kick-off within 2 points of the top chance | 55 of 57 | 49 | 89.1% | 90.2% | -6.0% | 6 | 6 v 6 |
 | latest kick-off within 2 points of the top chance | 52 of 57 | 46 | 88.5% | 89.9% | -6.6% | 11 | 11 v 11 |
 | well covered: priced by 12+ bookmakers | 51 of 57 | 44 | 86.3% | 87.7% | -5.9% | 30 | 26 v 28 |
-| real rule, floor 1.02 | 47 of 57 | 42 | 89.4% | 93.1% | -8.2% | 34 | 33 v 32 |
+| real rule, floor 1.02 | 48 of 57 | 43 | 89.6% | 93.2% | -8.0% | 35 | 34 v 33 |
 | real rule, floor 1.10 | 54 of 57 | 41 | 75.9% | 86.3% | -16.3% | 48 | 39 v 46 |
 
 ## Betting only on strong days
@@ -104,8 +104,8 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | lowest chance any source gives | 11 of 13 | 8 | 72.7% | 86.5% | -23.9% | 4 | 4 v 4 |
 | at most 2 points above the average bookmaker | 11 of 13 | 8 | 72.7% | 87.9% | -23.8% | 3 | 3 v 3 |
 | handball without the power step | 11 of 13 | 8 | 72.7% | 88.9% | -23.6% | 1 | 1 v 1 |
-| shortest average price | 10 of 13 | 7 | 70.0% | 91.8% | -26.9% | 2 | 2 v 2 |
-| lead bookmakers' tilt | 10 of 13 | 7 | 70.0% | 90.4% | -25.0% | 5 | 5 v 5 |
+| shortest average price | 11 of 13 | 8 | 72.7% | 92.0% | -23.9% | 3 | 3 v 3 |
+| lead bookmakers' tilt | 11 of 13 | 8 | 72.7% | 90.5% | -22.2% | 6 | 6 v 6 |
 | college basketball left out | 11 of 13 | 8 | 72.7% | 87.7% | -22.0% | 4 | 4 v 4 |
 | handball left out | 11 of 13 | 8 | 72.7% | 88.9% | -23.6% | 1 | 1 v 1 |
 | home favourites only | 11 of 13 | 8 | 72.7% | 88.5% | -23.8% | 2 | 2 v 2 |
@@ -134,17 +134,17 @@ Each day multiplies every chance by (wins + 30) / (claimed + 30) of earlier favo
 | earliest kick-off within 2 points of the top chance | 11 of 13 | 8 | 72.7% | 88.3% | -23.8% | 1 | 1 v 1 |
 | latest kick-off within 2 points of the top chance | 11 of 13 | 8 | 72.7% | 88.4% | -23.4% | 3 | 3 v 3 |
 | well covered: priced by 12+ bookmakers | 10 of 13 | 8 | 80.0% | 89.4% | -14.5% | 4 | 4 v 4 |
-| real rule, floor 1.02 | 8 of 13 | 5 | 62.5% | 89.3% | -36.2% | 5 | 5 v 5 |
+| real rule, floor 1.02 | 9 of 13 | 6 | 66.7% | 89.9% | -31.9% | 6 | 6 v 6 |
 | real rule, floor 1.10 | 11 of 13 | 9 | 81.8% | 84.2% | -8.8% | 9 | 9 v 8 |
 
 ## Every settled favourite by average price
 
 | Average price | Matches | Won | Calibrated chance | Return after tax |
 |---|---|---|---|---|
-| 1.00 to under 1.07 | 163 | 94.5% | 93.7% | -2.8% |
-| 1.07 to under 1.12 | 140 | 84.3% | 88.4% | -9.2% |
+| 1.00 to under 1.07 | 165 | 94.5% | 93.8% | -2.7% |
+| 1.07 to under 1.12 | 142 | 84.5% | 88.4% | -9.0% |
 | 1.12 to under 1.18 | 186 | 80.6% | 84.2% | -9.5% |
-| 1.18 to under 1.25 | 208 | 80.3% | 79.4% | -5.2% |
+| 1.18 to under 1.25 | 209 | 80.4% | 79.4% | -5.1% |
 | 1.25 to under 1.60 | 386 | 72.0% | 73.6% | -9.2% |
 
 ## Are the chances right? Every settled favourite
@@ -153,12 +153,12 @@ Positive: favourites won more often than the method said. z beyond 2 either way 
 
 | Group (calibrated chance) | Matches | Won | Won minus calibrated (z) | Won minus power (z) | Won minus sharp (z) | Won minus average (z) |
 |---|---|---|---|---|---|---|
-| all favourites 70%+ | 1084 | 80.0% | -1.5 (-1.3) | -2.5 (-2.2) | +0.0 (+0.0) | +0.4 (+0.4) |
-| 70%-80% | 514 | 74.1% | -0.6 (-0.3) | -1.2 (-0.6) | +0.6 (+0.3) | +0.9 (+0.5) |
+| all favourites 70%+ | 1089 | 80.1% | -1.4 (-1.2) | -2.4 (-2.1) | +0.1 (+0.1) | +0.5 (+0.4) |
+| 70%-80% | 515 | 74.2% | -0.6 (-0.3) | -1.2 (-0.6) | +0.6 (+0.3) | +1.0 (+0.5) |
 | 80%-85% | 213 | 78.9% | -3.7 (-1.4) | -4.7 (-1.9) | -2.3 (-0.9) | -1.8 (-0.7) |
-| 85%-90% | 174 | 85.1% | -2.4 (-0.9) | -3.8 (-1.6) | -0.6 (-0.2) | -0.1 (-0.0) |
-| 90%-101% | 183 | 92.9% | -0.6 (-0.3) | -2.1 (-1.3) | +1.7 (+0.8) | +2.1 (+1.0) |
-| basketball_ncaab, 80%+ | 387 | 86.0% | -2.4 (-1.5) | -4.1 (-2.7) | -0.9 (-0.5) | -0.5 (-0.3) |
+| 85%-90% | 176 | 85.2% | -2.2 (-0.9) | -3.6 (-1.5) | -0.4 (-0.2) | +0.0 (+0.0) |
+| 90%-101% | 185 | 93.0% | -0.5 (-0.3) | -2.0 (-1.3) | +1.8 (+0.8) | +2.2 (+1.0) |
+| basketball_ncaab, 80%+ | 391 | 86.2% | -2.3 (-1.5) | -4.0 (-2.7) | -0.8 (-0.5) | -0.4 (-0.3) |
 | basketball_nba, 80%+ | 47 | 85.1% | +1.0 (+0.2) | -0.9 (-0.2) | +1.0 (+0.2) | +1.7 (+0.3) |
 | soccer, 80%+ | 110 | 82.7% | -3.5 (-1.1) | -3.5 (-1.1) | -0.6 (-0.2) | +0.4 (+0.1) |
 | handball, 80%+ | 11 | 90.9% | +4.0 (+0.4) | +4.0 (+0.4) | +10.3 (+0.9) | +8.9 (+0.8) |
@@ -170,9 +170,9 @@ Lower is better. If the sources differ only in the fourth decimal, a blend weigh
 
 | Source | All favourites: Brier | 80%+ favourites: Brier | Mean claimed | Won |
 |---|---|---|---|---|
-| calibrated | 0.1538 | 0.1226 | 87.5% | 85.3% |
-| power | 0.1544 | 0.1232 | 88.8% | 85.3% |
-| sharp | 0.1539 | 0.1220 | 85.7% | 85.3% |
-| average | 0.1542 | 0.1223 | 85.3% | 85.3% |
-| lead books | 0.1546 | 0.1232 | 88.7% | 85.3% |
-| plain mean of the five | 0.1540 | 0.1224 | 87.2% | 85.3% |
+| calibrated | 0.1531 | 0.1218 | 87.6% | 85.4% |
+| power | 0.1538 | 0.1224 | 88.9% | 85.4% |
+| sharp | 0.1533 | 0.1212 | 85.8% | 85.4% |
+| average | 0.1535 | 0.1216 | 85.3% | 85.4% |
+| lead books | 0.1539 | 0.1224 | 88.7% | 85.4% |
+| plain mean of the five | 0.1533 | 0.1216 | 87.3% | 85.4% |
