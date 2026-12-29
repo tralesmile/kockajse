@@ -78,3 +78,4 @@ ticket_no,date,picks,total_odds,stake,result,payout,tax,net_profit,bankroll_afte
 77,2026-12-25,Sydney Kings v Illawarra Hawks: Sydney Kings to win @1.31 (lost),1.31,100,lost,0.0,0.0,-100,-1095.15,paper
 78,2026-12-26,Celtic v Motherwell: Celtic to win @1.18 (lost),1.18,100,lost,0.0,0.0,-100,-1195.15,paper
 79,2026-12-27,Houston Rockets v Oklahoma City Thunder: Houston Rockets to win @1.08 (lost),1.08,100,lost,0.0,0.0,-100,-1295.15,paper
+80,2026-12-28,Washington Huskies v Cornell Big Red: Washington Huskies to win @1.07 (won),1.07,100,won,107.0,1.05,5.95,-1289.2,paper
