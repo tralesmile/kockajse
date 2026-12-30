@@ -2084,3 +2084,14 @@ Ideas considered (6 with the backlog): NHL heavy-favourite shadow (wait for 1 Ja
 Built: nothing. No code change, so no tests, no CHANGES.md entry, no preview.
 LEADERS: win rate: pick-level 85% gate (live 14 of 15 above the bar, 0 of 4 below; in-sample) and depth gate 97.8% (replay; live shadows); real safe single replay ~89%, live 14 of 19. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: Rangers separates safe_sure from safe_deep tonight; NHL/NFL/MMA heavy favourites from 1 Jan; recommend skipping sub-85% days around mid-January if the shadows hold.
+
+
+## 2026-12-30 (evening review): no new results; prediction-market price looked at as a third source, not buildable yet
+
+Measured:
+- Ledger still ends at ticket 81 (Northwestern, 29 Dec, won); real safe singles since 10 Dec 14 of 19. Rangers v Dundee (87%, 1.12, kick-off 19:45 UTC) has no result in the archive yet (ESPN blocked in this sandbox), so the safe_sure (bets) v safe_deep (skips) split is not settled. AI v no-AI: still no AI days (Gemini 429), prompts unchanged.
+Researched: one web search on Polymarket/Kalshi sports prices against Pinnacle (titles only: DEV "Polymarket paradox, 2,490 sports markets", oddspapi backtest, arXiv 2602.19520, LessWrong calibration of 7,661 Polymarket markets). The write-ups say prediction-market sports prices track the sharp books closely, with a small favourite-longshot lean at the extremes; none gives a free history we can join to our 70%+ favourites, and the Odds API feed has no such price. Nothing to adapt today.
+Ideas considered (5 with the backlog): prediction-market price as a third source (blocked: no free price history), NHL/NFL/MMA heavy favourites from 1 Jan, late re-check from closing moves (about 43 rows), drawdown filter, Kelly-style abstention. None built: no new settled evidence, and behaviour should stay stable while safe_sure and safe_deep collect days.
+Built: nothing. No code change, so no tests, no CHANGES.md entry, no preview.
+LEADERS: win rate: pick-level 85% gate (live 14 of 15 above the bar, 0 of 4 below; in-sample) and depth gate 97.8% (replay; live shadows); real safe single replay ~89%, live 14 of 19. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: Rangers result separates safe_sure from safe_deep; NHL/NFL/MMA heavy favourites from 1 Jan (odds credits reset); recommend skipping sub-85% days around mid-January if the shadows hold.

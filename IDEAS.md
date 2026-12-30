@@ -1161,3 +1161,7 @@ Impact 2, confidence 4, effort 1. Depth 2+/3+/5+ at 85% give 97.9%/97.8%/97.4% o
 - Late re-check from closing moves (3/2/3): rechecked, still the same 43 usable rows (18 of 18 won when the price shortened 1+ point, 10 of 14 when it drifted 1+). Waiting for ~100 rows; the closing log only holds bets the bot chose, so it grows about 1 row a day.
 - Safe_sure (pick-level 85% gate): Houston 87% lost on 27 Dec, so the "12 of 12 at 85%+" is now 12 of 13 since 10 Dec; under 85%: 0 of 4. Still the best-supported abstention; live shadow measuring.
 - Unchanged backlog: NHL/NFL/MMA heavy favourites after 1 Jan (2/2/2), Brier-weighted blend, Kelly-style abstention, exchange-v-sharp gate, two-day rule, cross-strategy agreement vote (new, 1/1/1: Houston was picked by nearly every strategy and lost, so agreement is not independent evidence; dropped).
+
+## Brainstorm 30 Dec 2026 evening review (impact/confidence/effort)
+- Prediction-market (Polymarket/Kalshi) price as a third sharp source (prediction markets, 2/2/3): web check shows prices track Pinnacle closely, no free joinable history; status blocked, revisit only if a free price API with history appears.
+- Unchanged backlog: NHL/NFL/MMA heavy favourites from 1 Jan (2/2/2), late re-check from closing moves (3/2/3, about 43 rows), drawdown filter (wait for 40+ bets), Kelly-style abstention, exchange-v-sharp gate.
