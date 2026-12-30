@@ -1,9 +1,9 @@
 {
-  "measured": "2026-12-30T07:15:53+00:00",
+  "measured": "2026-12-30T07:52:25+00:00",
   "private": false,
   "cycle_start": "2026-12-01",
   "minutes": 26536,
-  "closing_today": 151,
+  "closing_today": 188,
   "day": "2026-12-30",
   "per_workflow": {
     "Closing prices": 26007,
