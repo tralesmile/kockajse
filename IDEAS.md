@@ -4,6 +4,10 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 30 Dec review (impact/confidence/effort)
+- LIVE TEST: Rangers (87%, pending) is the first day safe_sure bets and safe_deep skips (thin day); the result separates them.
+- Considered, no build: NHL heavy-favourite shadow (3/2/2; literature on a reverse favourite-longshot bias in the NHL supports it, start 1 Jan when odds credits reset), late re-check (about 43 rows), drawdown filter (40+ bets), rolling conformal bar, Kelly-style abstention.
+
 ## 29 Dec evening review (impact/confidence/effort)
 - BUILT as a measurement (3/4/1): random-skipping null for abstention gates (fav_replay.abstention_null). Depth gate skips 7 days holding 5 of the real rule's 6 losses (p < 0.001; 0.000-0.019 after allowing for 6 gates; sure-pick gate 0.005); cross-sport gate 0.101 (dropped already). The abstention lead is not best-of-40 luck; live shadows still decide.
 - Backlog unchanged: drawdown filter (40+ bets), late re-check (about 43 rows), NHL/NFL/MMA after 1 Jan.

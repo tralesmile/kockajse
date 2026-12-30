@@ -2071,3 +2071,16 @@ Ideas considered (5 with the backlog): permutation null (built), drawdown/regime
 Built: fav_replay.abstention_null + 2 tests in tests/test_fav_replay.py. All tests pass. Bot behaviour unchanged, no CHANGES.md entry, no preview.
 LEADERS: win rate: pick-level 85% gate and depth gates (replay 95-98%, random-skip null p under 0.02 after correction; live shadows safe_sure, safe_deep); real safe single replay 88.9%, live 13 of 18. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: safe_sure and safe_deep v safe_cal on live skipped days; if they hold by mid-January recommend the real ticket skips thin days; NHL/NFL/MMA heavy favourites after 1 Jan.
+
+
+## 2026-12-30 (review): Northwestern won, Rangers pending; safe_deep skips today, no change
+
+Measured:
+- Ticket 81 (Northwestern, 29 Dec, 92%, 1.05) WON. Real safe singles since 10 Dec: 14 of 19. By calibrated chance: 85%+ 14 of 15 (only loss Houston 87%), below 85% 0 of 4 (in-sample bar). Ledger 81 tickets, paper bankroll -1,285.
+- Today's pick (Rangers v Dundee, 87%, 1.12, pending) passes the 85% pick gate (safe_sure bets) but safe_deep SKIPS today (fewer than 3 matches at 85%+). First live day where the two abstention shadows differ; the result of Rangers will separate them. Live safe_deep 2/3 settled, safe_sure 2/2, both tiny.
+- AI v no-AI: still no AI days (Gemini 429 on keys 1, 2 and 4 for 3.5-flash-lite; 2.5-flash 404 on keys 3 and 4). Prompts unchanged. Odds credits 531 (keys 0, 0, 31, 500) with the month ending tomorrow; the quota resets on 1 Jan, so the 1 Jan NHL/NFL/MMA test is affordable.
+Researched: web search on NHL favourite-longshot bias (titles only: emich "reverse favorite-longshot bias in the NHL", Aalto thesis, NBER paper, thescore weekly guides). The literature points to a reverse bias in NHL (heavy favourites not overbet), which supports testing NHL heavy favourites as a shadow after 1 Jan; no data of our own yet. ESPN blocked in this sandbox; add_repo not available, cloned with gh.
+Ideas considered (6 with the backlog): NHL heavy-favourite shadow (wait for 1 Jan), late re-check from closing moves (about 43 rows), drawdown filter (wait for 40+ bets), rolling conformal bar (no), Kelly-style abstention, rested favourite (untestable). None built: the only open question is live safe_sure/safe_deep days, and changing behaviour now would only reduce the sample.
+Built: nothing. No code change, so no tests, no CHANGES.md entry, no preview.
+LEADERS: win rate: pick-level 85% gate (live 14 of 15 above the bar, 0 of 4 below; in-sample) and depth gate 97.8% (replay; live shadows); real safe single replay ~89%, live 14 of 19. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: Rangers separates safe_sure from safe_deep tonight; NHL/NFL/MMA heavy favourites from 1 Jan; recommend skipping sub-85% days around mid-January if the shadows hold.
