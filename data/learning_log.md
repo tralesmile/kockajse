@@ -2109,3 +2109,14 @@ Ideas considered (8 with the backlog): stacked sure+deep gate (built, dropped), 
 Built: fav_replay rule SURE_DEEP2_NAME and 2 tests. Bot behaviour unchanged: no CHANGES.md entry, no preview.
 LEADERS: win rate: pick-level 85% gate (live 15 of 16 above the bar, 0 of 4 below; in-sample bar, 3 of 3 since) and depth gates 97-98% (replay); real safe single replay 89%, live 15 of 20. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: Sam Houston St (92%); sure v deep on live skipped days; if the 85% bar holds to mid-January recommend the real ticket skips sub-85% days.
+
+
+## 2026-12-31 (evening review): nothing new settled; no change
+
+Measured:
+- Ledger still ends at ticket 82 (Rangers, won); real safe singles since 10 Dec 15 of 20 (85%+ at the pick: 15 of 16, below 85%: 0 of 4, in-sample bar). Sam Houston St (92%, 1.05, kick-off after 20:00 UTC) is unsettled, so nothing separates safe_sure from safe_deep today. AI v no-AI: still no AI days (Gemini 429/404), prompts unchanged. All tests in tests/ pass.
+Researched: one web search on selective prediction and calibration in betting models (titles only: georgedouzas/sports-betting, the "accuracy or calibration" paper in Machine Learning with Applications 2024, arXiv 2604.17194, the Polymarket sports-markets write-up). It repeats earlier findings: model selection by calibration (not accuracy) matters for betting, which the bot already does (de-vig, calibrated chance, Brier table); no new method to adapt.
+Ideas considered (6 with the backlog): NHL/NFL/MMA heavy favourites on 1 Jan once the odds credits reset (waiting, cannot be tested sooner), late re-check from closing moves (about 43 rows), drawdown filter (needs 40+ bets), Kelly-style abstention, exchange-v-sharp gate, calibration-versus-accuracy selection (already how the chance is chosen). None built: no new settled evidence, and changing behaviour now would only shrink the live safe_sure/safe_deep sample.
+Built: nothing. No code change, no CHANGES.md entry, no preview. ESPN blocked in this sandbox; add_repo not available, repo already cloned with gh.
+LEADERS: win rate: pick-level 85% gate (live 15 of 16 above the bar, 0 of 4 below; in-sample) and depth gates (replay 97-98%; live shadows tiny); real safe single replay ~89%, live 15 of 20. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: Sam Houston St result; NHL/NFL/MMA heavy-favourite shadow from 1 Jan; recommend skipping sub-85% days around mid-January if the shadows hold.

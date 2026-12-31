@@ -1171,3 +1171,7 @@ Impact 2, confidence 4, effort 1. Depth 2+/3+/5+ at 85% give 97.9%/97.8%/97.4% o
 ## Brainstorm 30 Dec 2026 evening review (impact/confidence/effort)
 - Prediction-market (Polymarket/Kalshi) price as a third sharp source (prediction markets, 2/2/3): web check shows prices track Pinnacle closely, no free joinable history; status blocked, revisit only if a free price API with history appears.
 - Unchanged backlog: NHL/NFL/MMA heavy favourites from 1 Jan (2/2/2), late re-check from closing moves (3/2/3, about 43 rows), drawdown filter (wait for 40+ bets), Kelly-style abstention, exchange-v-sharp gate.
+
+## Brainstorm 31 Dec 2026 evening review (impact/confidence/effort)
+- Calibration-over-accuracy model selection (literature check, 1/3/1): already how the bot picks its chance (Brier table in fav_replay.md). Status: confirmed, nothing to build.
+- Unchanged backlog: NHL/NFL/MMA heavy favourites from 1 Jan (2/2/2, odds credits reset), late re-check from closing moves (3/2/3, about 43 rows), drawdown filter (wait for 40+ bets), Kelly-style abstention, exchange-v-sharp gate, prediction-market third source (blocked).
