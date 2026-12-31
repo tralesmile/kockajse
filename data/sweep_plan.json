@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "slots": [
     {
-      "id": "basketball_ncaab@2026-12-31T01:00:00Z",
+      "id": "basketball_ncaab@2026-12-31T22:00:00Z",
       "sport_key": "basketball_ncaab",
-      "first": "2026-12-31T01:00:00Z",
-      "last": "2026-12-31T01:00:00Z",
-      "events": 7
+      "first": "2026-12-31T22:00:00Z",
+      "last": "2026-12-31T22:00:00Z",
+      "events": 6
     }
   ]
 }
