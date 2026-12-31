@@ -1716,3 +1716,38 @@ d01079de3518b357b16a3f9d20d7258a,basketball_ncaab,Saint Mary's Gaels,Princeton T
 aac71b496263ce2637259cbac589d7bd,basketball_nba,Portland Trail Blazers,Brooklyn Nets,2026-12-30T03:10:00Z,132,118,,espn,2026-12-30
 c8bd3a929fd86a39fe412323fdc811af,basketball_nba,Sacramento Kings,Philadelphia 76ers,2026-12-30T03:10:00Z,85,128,,espn,2026-12-30
 434026630f5695054655b034d942c7f4,basketball_nbl,Brisbane Bullets,Adelaide 36ers,2026-12-30T08:36:00Z,83,93,,espn,2026-12-30
+08e77b553fb4b5de101f719cc9f75643,basketball_ncaab,Holy Cross Crusaders,Army Knights,2026-12-30T19:00:00Z,56,75,,espn,2026-12-31
+3bf5567076eaaa5d77a8cb018669847b,basketball_ncaab,Notre Dame Fighting Irish,Stanford Cardinal,2026-12-30T19:00:00Z,60,49,,espn,2026-12-31
+690daf178d311ddb8c22afa08abb374d,basketball_ncaab,Loyola (MD) Greyhounds,Boston Univ. Terriers,2026-12-30T19:00:00Z,70,77,,espn,2026-12-31
+dd26c58d8d16d61459d2f466db206ed5,soccer_epl,Fulham,Arsenal,2026-12-30T19:30:00Z,1,2,,espn,2026-12-31
+f75d58e41afc77de7f5e1fbf892a579d,soccer_epl,Manchester United,Sunderland,2026-12-30T19:30:00Z,2,0,,espn,2026-12-31
+17aa0a8fc30c9f26db7f7b3036ad89e1,soccer_spl,Dundee United,Celtic,2026-12-30T19:45:00Z,1,2,,espn,2026-12-31
+1ab7c73655a4bd8084c599fdfed40988,soccer_spl,Rangers,Dundee FC,2026-12-30T19:45:00Z,3,0,,espn,2026-12-31
+790a640b1f3643b34515321d27c49149,soccer_spl,St Johnstone,Hearts,2026-12-30T19:45:00Z,0,0,,espn,2026-12-31
+0cff87c57d74df82fc0789de3999da67,basketball_ncaab,North Carolina Tar Heels,California Golden Bears,2026-12-30T21:00:00Z,79,62,,espn,2026-12-31
+4b988155bd3c386c683efb2ccea42783,basketball_ncaab,Ohio State Buckeyes,Oregon Ducks,2026-12-30T21:00:00Z,94,76,,espn,2026-12-31
+86b43b2b0e29d05060cbbaba86e76dea,basketball_ncaab,DePaul Blue Demons,Seton Hall Pirates,2026-12-30T21:00:00Z,73,64,,espn,2026-12-31
+2764240820c0c005cef65215754e7a2a,basketball_ncaab,Providence Friars,St. John's Red Storm,2026-12-30T23:00:00Z,79,58,,espn,2026-12-31
+836f799712f830b9b358c7b5be9b69ef,basketball_ncaab,Wofford Terriers,Tennessee Tech Golden Eagles,2026-12-30T23:00:00Z,79,81,,espn,2026-12-31
+c12c5da2115b0e271701aaddfc8defad,basketball_ncaab,Massachusetts Minutemen,Akron Zips,2026-12-30T23:00:00Z,70,81,,espn,2026-12-31
+deccfbce2c7a184ec3803890ef7b91da,basketball_ncaab,VMI Keydets,Furman Paladins,2026-12-30T23:00:00Z,78,83,,espn,2026-12-31
+66b2e5d222ec90e82c91cf4d4666afd8,basketball_ncaab,UNC Greensboro Spartans,The Citadel Bulldogs,2026-12-31T00:00:00Z,77,69,,espn,2026-12-31
+84b6cccc3ed513496d9f898f63022dbd,basketball_ncaab,George Mason Patriots,Richmond Spiders,2026-12-31T00:00:00Z,87,74,,espn,2026-12-31
+9ff8549dec644c513535e258297155bc,basketball_ncaab,Saint Joseph's Hawks,Rhode Island Rams,2026-12-31T00:00:00Z,75,62,,espn,2026-12-31
+ae9b64d0b616bb0978ab3a2382e9d788,basketball_ncaab,Cleveland St Vikings,Wright St Raiders,2026-12-31T00:00:00Z,66,100,,espn,2026-12-31
+b3c8f58056fd5598d4112165c6e6546b,basketball_ncaab,Fordham Rams,Saint Louis Billikens,2026-12-31T00:00:00Z,91,82,,espn,2026-12-31
+c2c9b60cd7575501352c9509eb74c523,basketball_ncaab,Detroit Mercy Titans,Milwaukee Panthers,2026-12-31T00:00:00Z,80,86,,espn,2026-12-31
+c530b1b65a99ac9c576bb470de3571bd,basketball_ncaab,Dayton Flyers,La Salle Explorers,2026-12-31T00:00:00Z,81,66,,espn,2026-12-31
+9a72878e17a23550f37b45ef493181a6,basketball_nba,Detroit Pistons,New Orleans Pelicans,2026-12-31T00:10:00Z,115,97,,espn,2026-12-31
+ee61d6b96d1d5e521c6beed90d57b651,basketball_ncaab,UAB Blazers,Tulane Green Wave,2026-12-31T00:30:00Z,80,81,,espn,2026-12-31
+4e10de9a396f152d6bb6b718c7a30d2f,basketball_nba,Toronto Raptors,Washington Wizards,2026-12-31T00:40:00Z,113,100,,espn,2026-12-31
+21e3ee7b8471f99224a410b92d4d22c8,basketball_ncaab,St. Bonaventure Bonnies,VCU Rams,2026-12-31T01:00:00Z,78,64,,espn,2026-12-31
+a84c7be9c69125bf8407245768bb0ea5,basketball_ncaab,Tulsa Golden Hurricane,South Florida Bulls,2026-12-31T01:00:00Z,87,88,,espn,2026-12-31
+b6f65630e4960c711e5b181abe56a337,basketball_ncaab,Wisconsin Badgers,Colorado St Rams,2026-12-31T01:00:00Z,69,61,,espn,2026-12-31
+79a6bc9f88e9fe5c3bd2da5b741ff0b6,basketball_nba,Chicago Bulls,Boston Celtics,2026-12-31T01:10:00Z,100,115,,espn,2026-12-31
+05fba81f657a7476a1c21368034063a0,basketball_ncaab,SIU-Edwardsville Cougars,Lindenwood Lions,2026-12-31T02:00:00Z,74,62,,espn,2026-12-31
+fdb88538dbdb99b3b20d4597662d98dc,basketball_ncaab,Tenn-Martin Skyhawks,Morehead St Eagles,2026-12-31T02:00:00Z,84,67,,espn,2026-12-31
+2067f17f6f4960ab53cebd83111bac60,basketball_nba,Phoenix Suns,Philadelphia 76ers,2026-12-31T02:10:00Z,123,117,,espn,2026-12-31
+3a1916abebfd93832e2e4509c09135a8,basketball_nba,Utah Jazz,New York Knicks,2026-12-31T02:10:00Z,111,115,,espn,2026-12-31
+9391e1cfef8d16e9f36568a37301f825,basketball_nba,Golden State Warriors,Houston Rockets,2026-12-31T03:10:00Z,106,105,,espn,2026-12-31
+4d7f8788cd88334846908982599d323e,basketball_nbl,Cairns Taipans,New Zealand Breakers,2026-12-31T08:36:00Z,83,104,,espn,2026-12-31
