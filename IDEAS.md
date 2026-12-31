@@ -4,6 +4,12 @@ Every idea the review task considers, with its status and result. Statuses: new,
 live, measuring, dropped. Newest additions at the top of each section.
 Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 
+## 31 Dec review (impact/confidence/effort)
+- BUILT in the replay, DROPPED (selection; 1/5/1): sure pick AND 2+ matches at 85%+ stacked. 49 of 50 (98.0%), identical to the plain 2+ depth gate (every sure pick on a 2-deep day is already the same bet); no added value. Do not repeat.
+- LIVE: Rangers (86.5%, 1.12) WON on 30 Dec: safe_sure bet and won, safe_deep skipped (a missed win, not a saved loss). Live since 10 Dec by calibrated chance: below 85% 0 of 4 (Bournemouth, Tenn-Martin, Sydney, Celtic), 85%+ 15 of 16 (only loss Houston 87%), Sam Houston St (92%, 1.05) pending and passes both pick gates but safe_deep skips (thin day).
+- Considered, no build: NHL/NFL heavy-favourite shadow (3/2/2): NHL favourites rarely pass 75%, below the 85% bar, so it cannot raise the win rate; kept only as a data question. Darts (PDC worlds to 3 Jan), snooker, volleyball heavy favourites (unconventional pool widening; 2/2/4: needs a free result source). Late re-check (about 43 rows), drawdown filter (40+ bets), Kelly-style abstention.
+- Unconventional, new: pre-registration (freeze the 85% pick gate and judge only days after 27 Dec, a clinical-trial style hold-out; 3/4/1, running: 2 sure bets-and-skips settled out of sample so far).
+
 ## 30 Dec review (impact/confidence/effort)
 - LIVE TEST: Rangers (87%, pending) is the first day safe_sure bets and safe_deep skips (thin day); the result separates them.
 - Considered, no build: NHL heavy-favourite shadow (3/2/2; literature on a reverse favourite-longshot bias in the NHL supports it, start 1 Jan when odds credits reset), late re-check (about 43 rows), drawdown filter (40+ bets), rolling conformal bar, Kelly-style abstention.

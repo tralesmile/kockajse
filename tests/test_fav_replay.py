@@ -216,3 +216,6 @@ _played = {fr.REAL: _real, "gate": {d: v for d, v in _real.items() if d not in (
 _nl = fr.abstention_null(_played)
 check("abstention null: only the pure gate is listed", len(_nl) == 3 and _nl[2].startswith("| gate |"))
 check("abstention null: skipping exactly the 2 losses of 10 by luck is 1/45 = 0.022", "0.022" in _nl[2])
+
+check("sure+deep2 rule exists", fr.SURE_DEEP2_NAME in fr.RULES)
+check("sure+deep2: no bet on a one-match day", fr.choose(_pool[:1], fr.SURE_DEEP2_NAME) is None)

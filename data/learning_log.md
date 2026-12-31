@@ -2095,3 +2095,17 @@ Ideas considered (5 with the backlog): prediction-market price as a third source
 Built: nothing. No code change, so no tests, no CHANGES.md entry, no preview.
 LEADERS: win rate: pick-level 85% gate (live 14 of 15 above the bar, 0 of 4 below; in-sample) and depth gate 97.8% (replay; live shadows); real safe single replay ~89%, live 14 of 19. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: Rangers result separates safe_sure from safe_deep; NHL/NFL/MMA heavy favourites from 1 Jan (odds credits reset); recommend skipping sub-85% days around mid-January if the shadows hold.
+
+
+## 2026-12-31 (review): Rangers won; stacking the two gates adds nothing
+
+Measured:
+- Ticket 82 (Rangers, 30 Dec, 86.5%, 1.12) WON. Real safe singles since 10 Dec: 15 of 20. By calibrated chance at the pick: 85%+ 15 of 16 (only loss Houston 87%), below 85% 0 of 4. Ledger 82 tickets, paper bankroll -1,274.75. Rangers was a safe_sure bet that won and a safe_deep skip (a missed win): out of sample since the 27 Dec bar, safe_sure is 3 of 3 settled, safe_deep 2 of 2.
+- Today's pick (Sam Houston St v Missouri St, 92%, 1.05, pending) passes the 85% bar; safe_deep skips (thin day).
+- NEW replay rule "sure pick on a 2+ deep day" (stacked gates): 49 of 50 (98.0%), the same as the plain 2+ depth gate; no added information, dropped. All tests pass.
+- AI v no-AI: still no AI days (Gemini 429/404), prompts unchanged. Odds credits 497 (key 3 only) until the 1 Jan reset.
+Researched: one web search on selective prediction/abstention in betting (titles only: arXiv 2603.08907, 2604.17194, 2602.04714, a Glasgow thesis, AI-pick-confidence blogs, a prediction-market agents write-up); no method beyond what the bot already does (de-vig, calibration, abstention gates, closing-line check). ESPN blocked in this sandbox (cached results, 12 failed requests); add_repo not available, cloned from the existing checkout.
+Ideas considered (8 with the backlog): stacked sure+deep gate (built, dropped), NHL/NFL heavy-favourite shadow (cannot lift the win rate: favourites rarely above 75%), darts/snooker/volleyball pool widening (needs a free result source), pre-registered hold-out of the 85% gate (running), late re-check (about 43 rows), drawdown filter, Kelly-style abstention, extremised pool. None changes the bot.
+Built: fav_replay rule SURE_DEEP2_NAME and 2 tests. Bot behaviour unchanged: no CHANGES.md entry, no preview.
+LEADERS: win rate: pick-level 85% gate (live 15 of 16 above the bar, 0 of 4 below; in-sample bar, 3 of 3 since) and depth gates 97-98% (replay); real safe single replay 89%, live 15 of 20. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: Sam Houston St (92%); sure v deep on live skipped days; if the 85% bar holds to mid-January recommend the real ticket skips sub-85% days.

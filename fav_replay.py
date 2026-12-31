@@ -327,6 +327,8 @@ def _rested(c, hours=30, schedule=None):
     return not any(timedelta(0) < start - t < timedelta(hours=hours) for t in sched)
 
 
+SURE_DEEP2_NAME = "sure pick on a day with 2+ matches at 85%+ (31 Dec: both gates stacked, else no bet)"
+DEPTH_NEED[SURE_DEEP2_NAME] = 2
 SURE_NAME = "sure pick: the day's best favourite only if its own chance is 85%+ (else no bet)"
 SURE_SPORT_NAME = "sure pick, football and tennis need 90%+ (else no bet)"
 REAL = "real rule (calibrated chance)"
@@ -371,6 +373,7 @@ RULES = {
     MIXED_NAME: (bot.calibrated_prob, 1.05, None),
     REST_NAME: (bot.calibrated_prob, 1.05, _rested),
     SURE_NAME: (bot.calibrated_prob, 1.05, _sure85),
+    SURE_DEEP2_NAME: (bot.calibrated_prob, 1.05, _sure85),
     SURE_SPORT_NAME: (bot.calibrated_prob, 1.05, _sure_sport_floor),
     "earliest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, False), 1.05, None),
     "latest kick-off within 2 points of the top chance": (lambda c: _bucketed(c, True), 1.05, None),
