@@ -2133,3 +2133,15 @@ Ideas considered (7 with the backlog): NHL/NFL/MMA heavy-favourite shadow (decid
 Built: nothing. No code change, no tests needed, no CHANGES.md entry, no preview.
 LEADERS: win rate: pick-level 85% gate (live 15 of 17 above the bar, 0 of 4 below) and depth gates 97-98% (replay; live deep shadow 2 of 2 and one saved loss); real safe single replay ~89%, live 15 of 21. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: Marist today (both shadows bet); a 1 Jan-onwards count of saved losses v missed wins for safe_deep; recommend skipping sub-85% and thin days around mid-January only if the deep gate keeps its edge.
+
+
+## 2027-01-01 (evening review): nothing new settled; no change
+
+Measured:
+- Ledger still ends at ticket 83 (Sam Houston St, lost); Marist (87.5%, 1.09) is pending, so nothing new separates safe_sure from safe_deep. Real safe singles since 10 Dec 15 of 21 (85%+ at the pick: 15 of 17, below 85%: 0 of 4). Replay (fav_replay.md, 57 of 60 days settled): real rule 87.7%, deep-day gate 97.9% (47 of 48, +3.2% after tax in-sample), unanimous-source gate 92.5%. AI v no-AI: still no AI days (Gemini 429/404), prompts unchanged. tests/test_fav_replay.py, test_markets.py and test_tracking.py pass.
+- Break-even arithmetic kept in view: at 1.05-1.12 with 15% tax on winnings, a single needs roughly 93-96% wins to break even, so even the 97.9% deep-day gate only just clears it, on a small sample.
+Researched: one web search on heavy-favourite strategies (titles only: gambling.com low-risk multiples, scores24 favourite study, two CEPR discussion papers, a 2018 arXiv paper). Nothing beyond what the bot already does; no free data to join. ESPN blocked in this sandbox; add_repo not available, repo cloned with gh.
+Ideas considered (5 with the backlog): NHL/NFL/MMA heavy-favourite shadow (declined again, favourites rarely reach 85%), late re-check (about 43 rows), drawdown filter, Kelly-style abstention, prediction-market third source (no free history). None built: no new settled evidence, and changing behaviour would shrink the live shadow sample.
+Built: nothing. No code change, no CHANGES.md entry, no preview.
+LEADERS: win rate: deep-day gate 97.9% and pick-level 85% gate (replay; live 15 of 17 above the bar, 0 of 4 below); real safe single replay 87.7%, live 15 of 21. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
+To measure next: Marist result; safe_deep saved losses v missed wins; recommend skipping thin/sub-85% days around mid-January only if the deep gate keeps its edge.
