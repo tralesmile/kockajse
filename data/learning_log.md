@@ -2145,3 +2145,16 @@ Ideas considered (5 with the backlog): NHL/NFL/MMA heavy-favourite shadow (decli
 Built: nothing. No code change, no CHANGES.md entry, no preview.
 LEADERS: win rate: deep-day gate 97.9% and pick-level 85% gate (replay; live 15 of 17 above the bar, 0 of 4 below); real safe single replay 87.7%, live 15 of 21. Return after tax at close: late tax-proof singles -1.7%, late wide favourites -2.1%; NOTHING beats the tax; go/no-go NO-GO.
 To measure next: Marist result; safe_deep saved losses v missed wins; recommend skipping thin/sub-85% days around mid-January only if the deep gate keeps its edge.
+
+## 2027-01-02 (review): Sam Houston lost at 92%; the depth gate saved it, the 85% bar did not
+
+Measured:
+- Ticket 83 (Sam Houston St, 31 Dec, 92%, 1.05) LOST; ticket 84 (Marist, 1 Jan, 1.09) WON. Ledger 84 tickets, paper bankroll -1,367.10. Real safe singles since 10 Dec: about 16 of 22.
+- Live shadows: safe_sure (85% pick bar) 4 of 5 (since 28 Dec also 4 of 5: the Sam Houston loss passed the bar); safe_deep (3+ deep days) 3 of 4, and 3 of 3 since 28 Dec; it skipped Sam Houston (a saved loss) and Rangers (a missed win), bet Marist (won). Sample is tiny; the depth gate now leads the pick-level bar on live days since the bar was frozen.
+- Favourite replay (all settled favourites): 90%+ won 92.7% (193), 85-90% 85.1% (181), 80-85% 80.6% (232). Calibration is about right, about 1-2 points high for 80-90%, z under 2 everywhere. Brier: all sources within 0.0007, no blend worth building.
+- Today's pick (American Eagles, 1.05) is pending; safe_deep also bets it.
+- Still no AI days (Gemini 429); prompts unchanged. Nothing beats the tax (NO-GO).
+Researched: one search on calibration versus accuracy for betting models (Walsh and Joshi, Machine Learning with Applications 2024: pick models by calibration, which the bot already does) and selective prediction (arXiv 2604.17194): no new method.
+Ideas considered: keep depth gate as the lead candidate for the real rule, pre-registered hold-out (running), NHL/NFL favourites (cannot pass 85%), darts/snooker pools (no free results source), drawdown filter, Kelly abstention. None built; bot unchanged, no CHANGES.md entry.
+LEADERS: win rate: depth gate (replay 98%, live 3 of 4) then 85% bar (live 4 of 5, in-sample); real safe single live about 16 of 22. Return after tax at close: late tax-proof singles -1.7%; nothing beats the tax.
+To measure next: American Eagles result; depth v sure on more live days; if the depth gate stays ahead to mid-January recommend it for the real ticket.

@@ -9,6 +9,10 @@ Scores: impact / confidence / effort, each 1 (low) to 5 (high).
 - Considered, no build: NHL/NFL/MMA heavy favourites after the credit reset (3/2/2: cannot lift the win rate, favourites rarely pass 85%, NFL season ends 3 Jan, widens the credit budget), drawdown filter (6 losses in 21 is still noise), late re-check (about 43 rows), Kelly-style abstention, extremised pool, prediction-market third source (no free history), darts/snooker pool widening (no free results).
 - Unconventional, new (quant finance; 2/3/2): treat the 85% gate as a fixed-width confidence band and re-test it by a sequential likelihood ratio on live picks only (claimed chance v result); needs about 40 live picks, at 17 now.
 
+## 2 Jan review (impact/confidence/effort)
+- LIVE: Sam Houston St (92%) lost: the 85% pick bar missed it, safe_deep skipped it (thin day). Live since 28 Dec: sure 4 of 5, deep 3 of 3 bets. Depth gate now the lead candidate for the real rule (4/3/1); keep measuring.
+- Considered, no build: calibration-over-accuracy model selection (Walsh and Joshi 2024; already how the bot works), selective prediction papers (no new method), Brier blend (sources within 0.0007).
+
 ## 31 Dec review (impact/confidence/effort)
 - BUILT in the replay, DROPPED (selection; 1/5/1): sure pick AND 2+ matches at 85%+ stacked. 49 of 50 (98.0%), identical to the plain 2+ depth gate (every sure pick on a 2-deep day is already the same bet); no added value. Do not repeat.
 - LIVE: Rangers (86.5%, 1.12) WON on 30 Dec: safe_sure bet and won, safe_deep skipped (a missed win, not a saved loss). Live since 10 Dec by calibrated chance: below 85% 0 of 4 (Bournemouth, Tenn-Martin, Sydney, Celtic), 85%+ 15 of 16 (only loss Houston 87%), Sam Houston St (92%, 1.05) pending and passes both pick gates but safe_deep skips (thin day).
