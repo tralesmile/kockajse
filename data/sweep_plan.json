@@ -1,12 +1,40 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "slots": [
     {
-      "id": "soccer_england_league1@2027-01-01T15:00:00Z",
+      "id": "soccer_italy_serie_a@2027-01-02T14:00:00Z",
+      "sport_key": "soccer_italy_serie_a",
+      "first": "2027-01-02T14:00:00Z",
+      "last": "2027-01-02T14:00:00Z",
+      "events": 2
+    },
+    {
+      "id": "soccer_england_league1@2027-01-02T15:00:00Z",
       "sport_key": "soccer_england_league1",
-      "first": "2027-01-01T15:00:00Z",
-      "last": "2027-01-01T15:00:00Z",
-      "events": 9
+      "first": "2027-01-02T15:00:00Z",
+      "last": "2027-01-02T15:00:00Z",
+      "events": 3
+    },
+    {
+      "id": "soccer_spl@2027-01-02T15:00:00Z",
+      "sport_key": "soccer_spl",
+      "first": "2027-01-02T15:00:00Z",
+      "last": "2027-01-02T15:00:00Z",
+      "events": 3
+    },
+    {
+      "id": "soccer_france_ligue_one@2027-01-02T20:00:00Z",
+      "sport_key": "soccer_france_ligue_one",
+      "first": "2027-01-02T20:00:00Z",
+      "last": "2027-01-02T20:00:00Z",
+      "events": 4
+    },
+    {
+      "id": "basketball_nba@2027-01-03T00:10:00Z",
+      "sport_key": "basketball_nba",
+      "first": "2027-01-03T00:10:00Z",
+      "last": "2027-01-03T00:40:00Z",
+      "events": 3
     }
   ]
 }
